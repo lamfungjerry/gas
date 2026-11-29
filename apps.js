@@ -34,6 +34,13 @@ const apps = [
         icon: "icons/macau-weather.png"
       },
       {
+        pos: [2, 2],
+        title: "院內感染",
+        url: "https://sites.google.com/view/macau-cmm/full-page-embed",
+        icon: "icons/macau-cmm.png"
+      },
+      
+      {
         pos: [6, 1],
         title: "PDF>PNG",
         url: "https://lamfungjerry.github.io/gas/other/pdftopng.html",
