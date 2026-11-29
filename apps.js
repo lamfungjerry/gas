@@ -36,7 +36,7 @@ const apps = [
       {
         pos: [2, 2],
         title: "院內感染",
-        url: "https://lamfungjerry.github.io/gas/other/macau-cmm.html",
+        url: "https://lamfungjerry.github.io/gas/macau-cmm/",
         icon: "icons/macau-cmm.png"
       },
       
