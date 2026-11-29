@@ -1,1578 +1,1440 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>協和澳門醫學中心｜院感筆試智能題庫</title>
-  <style>
-    :root {
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --primary: #0f4c81;
-      --primary-light: #e8f1fa;
-      --primary-dark: #093256;
-      --accent: #0d9488;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --success: #15803d;
-      --success-bg: #dcfce7;
-      --danger: #b91c1c;
-      --danger-bg: #fee2e2;
-      --warn: #b45309;
-      --warn-bg: #fef3c7;
-      --radius: 14px;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding-bottom: calc(28px + env(safe-area-inset-bottom));
-    }
-
-    header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #fff;
-      padding: 18px 16px 20px;
-      box-shadow: 0 2px 12px rgba(9, 50, 86, 0.18);
-    }
-
-    .header-inner {
-      max-width: 980px;
-      margin: 0 auto;
-    }
-
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-    }
-
-    header p {
-      margin: 6px 0 0;
-      font-size: 13px;
-      opacity: 0.9;
-    }
-
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-
-    .ui-error-box {
-      background: var(--danger-bg);
-      border: 2px solid var(--danger);
-      color: #7f1d1d;
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-
-    .ui-error-box h3 {
-      margin: 0 0 8px;
-      font-size: 16px;
-      color: var(--danger);
-    }
-
-    .ui-error-box p {
-      margin: 4px 0;
-      font-size: 14px;
-      word-break: break-all;
-    }
-
-    .ui-error-box code {
-      background: rgba(185, 28, 28, 0.1);
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-size: 13px;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    @media (max-width: 680px) {
-      .stats-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .stat-card {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 12px 10px;
-      text-align: center;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-    }
-
-    .stat-val {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .stat-val.green { color: var(--success); }
-    .stat-val.red { color: var(--danger); }
-
-    .stat-label {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-success {
-      background: var(--success);
-      color: #fff;
-      border-color: var(--success);
-    }
-
-    .btn-danger {
-      background: var(--danger);
-      color: #fff;
-      border-color: var(--danger);
-    }
-
-    .btn-outline-danger {
-      color: var(--danger);
-      border-color: #fca5a5;
-      background: #fff;
-    }
-
-    .btn-sm {
-      padding: 6px 11px;
-      font-size: 13px;
-    }
-
-    .cat-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    @media (max-width: 720px) {
-      .cat-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .cat-card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 16px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-
-    .cat-card:hover {
-      border-color: var(--primary);
-    }
-
-    .cat-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .badge-blue {
-      background: var(--primary-light);
-      color: var(--primary);
-    }
-
-    .badge-gray {
-      background: #f1f5f9;
-      color: var(--muted);
-    }
-
-    .badge-green {
-      background: var(--success-bg);
-      color: var(--success);
-    }
-
-    .badge-red {
-      background: var(--danger-bg);
-      color: var(--danger);
-    }
-
-    .badge-warn {
-      background: var(--warn-bg);
-      color: var(--warn);
-    }
-
-    .cat-title {
-      margin: 0 0 6px;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .cat-desc {
-      margin: 0 0 12px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .progress-bar-wrap {
-      width: 100%;
-      height: 8px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 8px;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      background: var(--accent);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
-    .cat-metrics {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    .cat-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .cat-actions .btn {
-      flex: 1;
-    }
-
-    .loading-card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 36px 20px;
-      text-align: center;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-    }
-
-    .spinner {
-      width: 36px;
-      height: 36px;
-      border: 4px solid var(--primary-light);
-      border-top-color: var(--primary);
-      border-radius: 50%;
-      margin: 0 auto 12px;
-      animation: spin 0.8s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    .practice-topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .filter-tabs {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .tab-btn {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .q-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      background: var(--card);
-      padding: 12px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      margin-bottom: 14px;
-    }
-
-    .q-pill {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .q-pill.correct {
-      background: var(--success-bg);
-      border-color: #86efac;
-      color: var(--success);
-    }
-
-    .q-pill.wrong {
-      background: var(--danger-bg);
-      border-color: #fca5a5;
-      color: var(--danger);
-    }
-
-    .q-pill.current {
-      outline: 2.5px solid var(--primary);
-      outline-offset: 1px;
-    }
-
-    .question-card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 18px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-    }
-
-    .q-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .q-stem {
-      font-size: 17px;
-      font-weight: 600;
-      color: var(--text);
-      margin: 0 0 16px;
-      white-space: pre-line;
-    }
-
-    .option-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .option-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: #fff;
-      cursor: pointer;
-      font-size: 15px;
-      text-align: left;
-      transition: all 0.12s ease;
-    }
-
-    .option-item:hover {
-      border-color: var(--primary);
-      background: #f8fafc;
-    }
-
-    .option-item.selected {
-      border-color: var(--primary);
-      background: var(--primary-light);
-      font-weight: 600;
-    }
-
-    .option-item.opt-correct {
-      border-color: var(--success);
-      background: var(--success-bg);
-      color: #14532d;
-      font-weight: 700;
-    }
-
-    .option-item.opt-wrong {
-      border-color: var(--danger);
-      background: var(--danger-bg);
-      color: #7f1d1d;
-    }
-
-    input[type="text"], textarea {
-      width: 100%;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      font-size: 16px;
-      font-family: inherit;
-      color: var(--text);
-      background: #fff;
-      margin-bottom: 12px;
-    }
-
-    input[type="text"]:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-
-    textarea {
-      min-height: 110px;
-      resize: vertical;
-    }
-
-    .answer-panel {
-      margin-top: 18px;
-      padding: 16px;
-      border-radius: 12px;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-    }
-
-    .answer-section {
-      margin-bottom: 14px;
-    }
-
-    .answer-section:last-child {
-      margin-bottom: 0;
-    }
-
-    .answer-label {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 4px;
-      display: block;
-    }
-
-    .answer-content {
-      font-size: 14.5px;
-      color: var(--text);
-      white-space: pre-line;
-    }
-
-    .model-box {
-      background: #fff;
-      border-left: 4px solid var(--accent);
-      padding: 12px 14px;
-      border-radius: 8px;
-      font-size: 14.5px;
-      white-space: pre-line;
-      border-top: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .rubric-list {
-      margin: 4px 0 0;
-      padding-left: 20px;
-      font-size: 14px;
-    }
-
-    .rubric-list li {
-      margin-bottom: 4px;
-    }
-
-    .ref-link {
-      display: inline-block;
-      margin-top: 4px;
-      color: var(--primary);
-      font-weight: 600;
-      text-decoration: underline;
-      word-break: break-all;
-      font-size: 13.5px;
-    }
-
-    .self-grade-bar {
-      display: flex;
-      gap: 10px;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px dashed #cbd5e1;
-      flex-wrap: wrap;
-    }
-
-    .self-grade-bar .btn {
-      flex: 1;
-      min-width: 140px;
-    }
-
-    .nav-footer {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 16px;
-      flex-wrap: wrap;
-    }
-
-    .nav-footer .btn {
-      flex: 1;
-      min-width: 110px;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>協和澳門醫學中心｜院感筆試練習</title>
+<style>
+:root {
+--bg: #f4f6f9;
+--card: #ffffff;
+--primary: #0f4c81;
+--primary-light: #e8f1fa;
+--primary-dark: #093256;
+--accent: #0d9488;
+--text: #1e293b;
+--muted: #64748b;
+--border: #e2e8f0;
+--success: #15803d;
+--success-bg: #dcfce7;
+--danger: #b91c1c;
+--danger-bg: #fee2e2;
+--warn: #b45309;
+--warn-bg: #fef3c7;
+--radius: 14px;
+--shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+* {
+box-sizing: border-box;
+-webkit-tap-highlight-color: transparent;
+}
+body {
+margin: 0;
+padding: 0;
+font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+background-color: var(--bg);
+color: var(--text);
+line-height: 1.6;
+padding-bottom: calc(32px + env(safe-area-inset-bottom));
+}
+header {
+background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+color: #fff;
+padding: 18px 16px 20px;
+box-shadow: 0 2px 12px rgba(9, 50, 86, 0.18);
+}
+.header-inner {
+max-width: 920px;
+margin: 0 auto;
+}
+.header-top {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 12px;
+}
+header h1 {
+margin: 0;
+font-size: 19px;
+font-weight: 700;
+letter-spacing: 0.3px;
+}
+header p {
+margin: 5px 0 0;
+font-size: 12.5px;
+opacity: 0.9;
+}
+.container {
+max-width: 920px;
+margin: 0 auto;
+padding: 16px;
+}
+.ui-error-box {
+background: var(--danger-bg);
+border: 2px solid var(--danger);
+color: #7f1d1d;
+border-radius: var(--radius);
+padding: 16px;
+margin-bottom: 16px;
+}
+.ui-error-box h3 {
+margin: 0 0 8px;
+font-size: 16px;
+color: var(--danger);
+}
+.ui-error-box p {
+margin: 4px 0;
+font-size: 14px;
+word-break: break-all;
+}
+.ui-error-box code {
+background: rgba(185, 28, 28, 0.1);
+padding: 2px 6px;
+border-radius: 4px;
+font-size: 13px;
+}
+/* Clean 4-card Overview */
+.stats-grid {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 10px;
+margin-bottom: 14px;
+}
+@media (max-width: 560px) {
+.stats-grid {
+grid-template-columns: repeat(2, 1fr);
+}
+}
+.stat-card {
+background: var(--card);
+border-radius: 12px;
+padding: 12px 10px;
+text-align: center;
+border: 1px solid var(--border);
+box-shadow: var(--shadow);
+}
+.stat-val {
+font-size: 20px;
+font-weight: 800;
+color: var(--primary);
+}
+.stat-val.green { color: var(--success); }
+.stat-val.red { color: var(--danger); }
+.stat-label {
+font-size: 12px;
+color: var(--muted);
+margin-top: 2px;
+}
+/* Quick Smart Actions */
+.quick-actions {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 10px;
+margin-bottom: 16px;
+}
+@media (max-width: 560px) {
+.quick-actions {
+grid-template-columns: 1fr;
+}
+}
+.btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 6px;
+padding: 10px 14px;
+border-radius: 10px;
+border: 1px solid var(--border);
+background: var(--card);
+color: var(--text);
+font-size: 14px;
+font-weight: 600;
+cursor: pointer;
+transition: all 0.15s ease;
+}
+.btn:active {
+transform: scale(0.98);
+}
+.btn:disabled {
+opacity: 0.45;
+cursor: not-allowed;
+transform: none;
+}
+.btn-primary {
+background: var(--primary);
+color: #fff;
+border-color: var(--primary);
+}
+.btn-primary:hover:not(:disabled) {
+background: var(--primary-dark);
+}
+.btn-accent {
+background: var(--accent);
+color: #fff;
+border-color: var(--accent);
+}
+.btn-success {
+background: var(--success);
+color: #fff;
+border-color: var(--success);
+}
+.btn-danger {
+background: var(--danger);
+color: #fff;
+border-color: var(--danger);
+}
+.btn-outline-danger {
+color: var(--danger);
+border-color: #fca5a5;
+background: #fff;
+}
+.btn-sm {
+padding: 6px 11px;
+font-size: 13px;
+}
+/* Category Grid */
+.cat-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 14px;
+}
+@media (max-width: 720px) {
+.cat-grid {
+grid-template-columns: 1fr;
+}
+}
+.cat-card {
+background: var(--card);
+border-radius: var(--radius);
+padding: 16px;
+border: 1px solid var(--border);
+box-shadow: var(--shadow);
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+transition: border-color 0.15s ease;
+}
+.cat-card:hover {
+border-color: var(--primary);
+}
+.cat-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 8px;
+margin-bottom: 8px;
+}
+.badge {
+display: inline-block;
+padding: 3px 9px;
+border-radius: 999px;
+font-size: 12px;
+font-weight: 700;
+}
+.badge-blue {
+background: var(--primary-light);
+color: var(--primary);
+}
+.badge-gray {
+background: #f1f5f9;
+color: var(--muted);
+}
+.badge-green {
+background: var(--success-bg);
+color: var(--success);
+}
+.badge-red {
+background: var(--danger-bg);
+color: var(--danger);
+}
+.badge-warn {
+background: var(--warn-bg);
+color: var(--warn);
+}
+.cat-title {
+margin: 0 0 6px;
+font-size: 16px;
+font-weight: 700;
+color: var(--text);
+}
+.cat-desc {
+margin: 0 0 12px;
+font-size: 13px;
+color: var(--muted);
+}
+.progress-bar-wrap {
+width: 100%;
+height: 8px;
+background: #e2e8f0;
+border-radius: 999px;
+overflow: hidden;
+margin-bottom: 8px;
+}
+.progress-bar-fill {
+height: 100%;
+background: var(--accent);
+border-radius: 999px;
+transition: width 0.25s ease;
+}
+.cat-metrics {
+display: flex;
+justify-content: space-between;
+font-size: 12px;
+color: var(--muted);
+margin-bottom: 12px;
+}
+.cat-actions {
+display: flex;
+gap: 8px;
+}
+.cat-actions .btn {
+flex: 1;
+}
+/* Subtle Footer Drawer for Advanced Reset/Backup */
+.advanced-drawer {
+margin-top: 24px;
+background: var(--card);
+border: 1px solid var(--border);
+border-radius: 12px;
+padding: 12px 14px;
+font-size: 13px;
+color: var(--muted);
+}
+.advanced-drawer summary {
+cursor: pointer;
+font-weight: 600;
+user-select: none;
+}
+.advanced-drawer-body {
+margin-top: 12px;
+padding-top: 12px;
+border-top: 1px solid var(--border);
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+}
+/* Loading Panel */
+.loading-card {
+background: var(--card);
+border-radius: var(--radius);
+padding: 36px 20px;
+text-align: center;
+border: 1px solid var(--border);
+box-shadow: var(--shadow);
+}
+.spinner {
+width: 36px;
+height: 36px;
+border: 4px solid var(--primary-light);
+border-top-color: var(--primary);
+border-radius: 50%;
+margin: 0 auto 12px;
+animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+to { transform: rotate(360deg); }
+}
+/* Practice View */
+.practice-topbar {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+flex-wrap: wrap;
+margin-bottom: 12px;
+}
+.filter-tabs {
+display: flex;
+gap: 6px;
+flex-wrap: wrap;
+margin-bottom: 12px;
+}
+.tab-btn {
+padding: 6px 12px;
+border-radius: 999px;
+border: 1px solid var(--border);
+background: var(--card);
+font-size: 13px;
+font-weight: 600;
+color: var(--muted);
+cursor: pointer;
+}
+.tab-btn.active {
+background: var(--primary);
+color: #fff;
+border-color: var(--primary);
+}
+.q-pills {
+display: flex;
+flex-wrap: wrap;
+gap: 6px;
+background: var(--card);
+padding: 12px;
+border-radius: var(--radius);
+border: 1px solid var(--border);
+margin-bottom: 14px;
+}
+.q-pill {
+min-width: 34px;
+height: 34px;
+padding: 0 6px;
+border-radius: 8px;
+border: 1px solid var(--border);
+background: #f8fafc;
+font-size: 12.5px;
+font-weight: 700;
+color: var(--text);
+cursor: pointer;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+}
+.q-pill.correct {
+background: var(--success-bg);
+border-color: #86efac;
+color: var(--success);
+}
+.q-pill.wrong {
+background: var(--danger-bg);
+border-color: #fca5a5;
+color: var(--danger);
+}
+.q-pill.current {
+outline: 2.5px solid var(--primary);
+outline-offset: 1px;
+}
+.question-card {
+background: var(--card);
+border-radius: var(--radius);
+padding: 18px;
+border: 1px solid var(--border);
+box-shadow: var(--shadow);
+}
+.q-meta {
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 8px;
+margin-bottom: 12px;
+padding-bottom: 10px;
+border-bottom: 1px solid var(--border);
+}
+.q-stem {
+font-size: 17px;
+font-weight: 600;
+color: var(--text);
+margin: 0 0 16px;
+white-space: pre-line;
+}
+.option-list {
+display: flex;
+flex-direction: column;
+gap: 10px;
+margin-bottom: 14px;
+}
+.option-item {
+display: flex;
+align-items: flex-start;
+gap: 10px;
+padding: 13px 14px;
+border-radius: 10px;
+border: 1.5px solid var(--border);
+background: #fff;
+cursor: pointer;
+font-size: 15px;
+text-align: left;
+transition: all 0.12s ease;
+}
+.option-item:hover {
+border-color: var(--primary);
+background: #f8fafc;
+}
+.option-item.selected {
+border-color: var(--primary);
+background: var(--primary-light);
+font-weight: 600;
+}
+.option-item.opt-correct {
+border-color: var(--success);
+background: var(--success-bg);
+color: #14532d;
+font-weight: 700;
+}
+.option-item.opt-wrong {
+border-color: var(--danger);
+background: var(--danger-bg);
+color: #7f1d1d;
+}
+input[type="text"], textarea {
+width: 100%;
+padding: 12px;
+border-radius: 10px;
+border: 1.5px solid var(--border);
+font-size: 16px;
+font-family: inherit;
+color: var(--text);
+background: #fff;
+margin-bottom: 12px;
+}
+input[type="text"]:focus, textarea:focus {
+outline: none;
+border-color: var(--primary);
+}
+textarea {
+min-height: 100px;
+resize: vertical;
+}
+.answer-panel {
+margin-top: 16px;
+padding: 16px;
+border-radius: 12px;
+background: #f8fafc;
+border: 1px solid #cbd5e1;
+}
+.answer-section {
+margin-bottom: 14px;
+}
+.answer-section:last-child {
+margin-bottom: 0;
+}
+.answer-label {
+font-size: 13px;
+font-weight: 800;
+color: var(--primary);
+margin-bottom: 4px;
+display: block;
+}
+.answer-content {
+font-size: 14.5px;
+color: var(--text);
+white-space: pre-line;
+}
+.model-box {
+background: #fff;
+border-left: 4px solid var(--accent);
+padding: 12px 14px;
+border-radius: 8px;
+font-size: 14.5px;
+white-space: pre-line;
+border-top: 1px solid var(--border);
+border-right: 1px solid var(--border);
+border-bottom: 1px solid var(--border);
+}
+.rubric-list {
+margin: 4px 0 0;
+padding-left: 20px;
+font-size: 14px;
+}
+.rubric-list li {
+margin-bottom: 4px;
+}
+.ref-link {
+display: inline-block;
+margin-top: 4px;
+color: var(--primary);
+font-weight: 600;
+text-decoration: underline;
+word-break: break-all;
+font-size: 13.5px;
+}
+.self-grade-bar {
+display: flex;
+gap: 10px;
+margin-top: 14px;
+padding-top: 14px;
+border-top: 1px dashed #cbd5e1;
+flex-wrap: wrap;
+}
+.self-grade-bar .btn {
+flex: 1;
+min-width: 140px;
+}
+.nav-footer {
+display: flex;
+justify-content: space-between;
+gap: 10px;
+margin-top: 16px;
+}
+.nav-footer .btn {
+flex: 1;
+}
+.hidden {
+display: none !important;
+}
+</style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <div class="header-top">
-        <div>
-          <h1 id="app-title">載入中...</h1>
-          <p id="app-subtitle"></p>
-        </div>
-        <button id="btn-home-top" class="btn btn-sm hidden" type="button">返回分類總覽</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <div id="runtime-error-container"></div>
-
-    <!-- VIEW 1: CATEGORY DASHBOARD -->
-    <section id="view-dashboard">
-      <div class="stats-grid" id="overall-stats"></div>
-
-      <div class="toolbar">
-        <button class="btn btn-sm" id="btn-export-backup" type="button">匯出進度備份 (.json)</button>
-        <button class="btn btn-sm" id="btn-import-backup" type="button">匯入進度備份</button>
-        <input type="file" id="file-import-backup" accept=".json,application/json" class="hidden" />
-        <button class="btn btn-sm" id="btn-export-wrong-md" type="button">匯出已載入錯題筆記 (.md)</button>
-        <button class="btn btn-sm btn-outline-danger" id="btn-reset-all" type="button">重置全部紀錄</button>
-      </div>
-
-      <div class="cat-grid" id="category-grid"></div>
-    </section>
-
-    <!-- VIEW 2: LOADING -->
-    <section id="view-loading" class="hidden">
-      <div class="loading-card">
-        <div class="spinner"></div>
-        <h3 id="loading-title" style="margin:0 0 6px;">正在從 GitHub 載入題庫 JSON...</h3>
-        <p id="loading-path" style="margin:0;color:var(--muted);font-size:13px;"></p>
-      </div>
-    </section>
-
-    <!-- VIEW 3: PRACTICE -->
-    <section id="view-practice" class="hidden">
-      <div class="practice-topbar">
-        <div>
-          <strong id="practice-cat-title" style="font-size:16px;"></strong>
-          <span id="practice-cat-count" class="badge badge-blue" style="margin-left:6px;"></span>
-        </div>
-        <div style="display:flex;gap:8px;">
-          <button class="btn btn-sm btn-outline-danger" id="btn-reset-cat" type="button">重置本類進度</button>
-          <button class="btn btn-sm" id="btn-back-dashboard" type="button">返回分類</button>
-        </div>
-      </div>
-
-      <div class="filter-tabs" id="filter-tabs">
-        <button class="tab-btn active" data-filter="all" type="button">全部題目</button>
-        <button class="tab-btn" data-filter="unanswered" type="button">未做題目</button>
-        <button class="tab-btn" data-filter="wrong" type="button">錯題重練</button>
-        <button class="tab-btn" data-filter="correct" type="button">已掌握</button>
-      </div>
-
-      <div class="q-pills" id="q-pills"></div>
-
-      <div id="empty-filter-box" class="loading-card hidden">
-        <h3 style="margin:0 0 8px;">此篩選條件下暫無題目</h3>
-        <p style="margin:0 0 14px;color:var(--muted);font-size:14px;">你可以切換上方其他篩選標籤（例如「全部題目」），或返回分類總覽。</p>
-        <button class="btn btn-primary btn-sm" id="btn-show-all-filter" type="button">顯示本類全部題目</button>
-      </div>
-
-      <div class="question-card" id="question-card">
-        <div class="q-meta">
-          <div>
-            <span class="badge badge-blue" id="q-id-badge"></span>
-            <span class="badge badge-gray" id="q-type-badge" style="margin-left:6px;"></span>
-          </div>
-          <span class="badge" id="q-status-badge"></span>
-        </div>
-
-        <div class="q-stem" id="q-stem"></div>
-
-        <div id="q-input-area"></div>
-
-        <div id="q-submit-wrap" style="margin-top:12px;">
-          <button class="btn btn-primary" id="btn-submit-answer" type="button" style="width:100%;">提交答案</button>
-        </div>
-
-        <div class="answer-panel hidden" id="answer-panel">
-          <div class="answer-section" id="sec-result-banner"></div>
-
-          <div class="answer-section">
-            <span class="answer-label">【標準答案】</span>
-            <div class="answer-content" id="ans-standard"></div>
-          </div>
-
-          <div class="answer-section hidden" id="sec-terminology">
-            <span class="answer-label">【專業術語對照（港澳先行／內地補充）】</span>
-            <div class="answer-content" id="ans-terminology"></div>
-          </div>
-
-          <div class="answer-section hidden" id="sec-rubric">
-            <span class="answer-label">【評分關鍵要點（Marking Scheme）】</span>
-            <ul class="rubric-list" id="ans-rubric"></ul>
-          </div>
-
-          <div class="answer-section hidden" id="sec-model">
-            <span class="answer-label">【高分回答建議／標準範本】</span>
-            <div class="model-box" id="ans-model"></div>
-          </div>
-
-          <div class="answer-section">
-            <span class="answer-label">【法規依據與詳細解析】</span>
-            <div class="answer-content" id="ans-explanation"></div>
-          </div>
-
-          <div class="answer-section">
-            <span class="answer-label">【官方參考來源與 Ref Link】</span>
-            <div id="ans-unofficial-tag" class="hidden" style="margin:4px 0;">
-              <span class="badge badge-warn">【註：此題補充參考非澳門／國家官方機構之國際權威臨床指引】</span>
-            </div>
-            <div class="answer-content" id="ans-source-name"></div>
-            <a id="ans-ref-link" class="ref-link" href="#" target="_blank" rel="noopener noreferrer"></a>
-          </div>
-
-          <div class="self-grade-bar" id="self-grade-bar"></div>
-        </div>
-
-        <div class="nav-footer">
-          <button class="btn" id="btn-prev-q" type="button">⬅ 上一題</button>
-          <button class="btn btn-primary" id="btn-next-q" type="button">下一題 ➡</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Global iPhone-friendly Error Guard (isolated from config.js & main script) -->
-  <script>
-    window.showFatalConfigError = function (source, missingKey, fixHint) {
-      var existing = document.getElementById("fatal-config-alert");
-      if (existing) return;
-      var banner = document.createElement("div");
-      banner.id = "fatal-config-alert";
-      banner.style.cssText =
-        "position:fixed;inset:0;z-index:999999;background:#b91c1c;color:#fff;" +
-        "padding:24px;font-family:system-ui,sans-serif;overflow:auto;";
-      banner.innerHTML =
-        "<h2 style=\"margin:0 0 12px;font-size:20px;\">設定或腳本載入失敗 (" + source + ")</h2>" +
-        "<p style=\"margin:0 0 8px;font-size:16px;\"><strong>異常位置：</strong><code>" + missingKey + "</code></p>" +
-        "<p style=\"margin:0;font-size:14px;opacity:0.95;\"><strong>修正建議：</strong>" + fixHint + "</p>";
-      document.body.prepend(banner);
-    };
-    window.addEventListener("error", function (ev) {
-      window.showFatalConfigError(
-        "前端腳本執行異常",
-        (ev && ev.message) ? ev.message : "Script Error",
-        "請檢查 index.html 或 config.js 檔案是否完整上傳且無語法錯誤"
-      );
-    });
-  </script>
-
-  <!-- Load Single Source of Truth Config -->
-  <script src="./config.js" onerror="window.showFatalConfigError('前端 config.js 缺失', './config.js (404 Not Found)', '請確認 config.js 已上傳至與 index.html 相同的 GitHub 根目錄')"></script>
-
-  <script>
-    (function () {
-      "use strict";
-
-      // ======================================================================
-      // 1. FAIL-FAST SINGLE-SOURCE-OF-TRUTH CONFIG VALIDATION
-      // ======================================================================
-      function isInvalidConfigValue(val) {
-        if (val === undefined || val === null) return true;
-        if (typeof val === "string") {
-          const trimmed = val.trim();
-          if (!trimmed) return true;
-          if (/^(YOUR_|TODO|REPLACE_)|example\.com/i.test(trimmed)) return true;
-        }
-        return false;
-      }
-
-      function getConfig(path) {
-        if (typeof window.CONFIG !== "object" || window.CONFIG === null) {
-          window.showFatalConfigError("前端 config.js 缺失", "window.CONFIG", "請確認 config.js 已正確上傳至 GitHub 根目錄且無語法錯誤");
-          throw new Error("[CONFIG_MISSING] window.CONFIG is undefined");
-        }
-        const value = path.split(".").reduce((obj, key) => (obj !== undefined && obj !== null ? obj[key] : undefined), window.CONFIG);
-        if (isInvalidConfigValue(value)) {
-          window.showFatalConfigError("前端 config.js 缺失", `CONFIG.${path}`, "請於主 GitHub Repo 的 config.js 補上此設定");
-          throw new Error(`[CONFIG_MISSING] CONFIG.${path}`);
-        }
-        return value;
-      }
-
-      function validateAllConfigs() {
-        const requiredTopKeys = ["APP_TITLE", "APP_SUBTITLE", "STORAGE_PREFIX", "FETCH_CACHE_MODE", "CATEGORIES"];
-        requiredTopKeys.forEach((k) => getConfig(k));
-
-        const categories = getConfig("CATEGORIES");
-        if (!Array.isArray(categories) || categories.length === 0) {
-          window.showFatalConfigError("前端 config.js 缺失", "CONFIG.CATEGORIES", "CATEGORIES 必須為非空陣列");
-          throw new Error("[CONFIG_MISSING] CONFIG.CATEGORIES must be a non-empty array");
-        }
-
-        const catKeys = ["id", "code", "title", "desc", "targetCount", "jsonPath"];
-        categories.forEach((cat, idx) => {
-          catKeys.forEach((ck) => {
-            getConfig(`CATEGORIES.${idx}.${ck}`);
-          });
-        });
-      }
-
-      validateAllConfigs();
-
-      // ======================================================================
-      // 2. APPLICATION STATE & STORAGE (STRICTLY USING STORAGE_PREFIX)
-      // ======================================================================
-      const STORAGE_PREFIX = getConfig("STORAGE_PREFIX");
-      const PROGRESS_STORAGE_KEY = `${STORAGE_PREFIX}_records`;
-      const CATEGORIES = getConfig("CATEGORIES");
-      const FETCH_CACHE_MODE = getConfig("FETCH_CACHE_MODE");
-
-      document.title = getConfig("APP_TITLE");
-      document.getElementById("app-title").textContent = getConfig("APP_TITLE");
-      document.getElementById("app-subtitle").textContent = getConfig("APP_SUBTITLE");
-
-      const loadedQuestionsByCat = {};
-      let records = loadRecordsFromStorage();
-
-      let currentCatId = null;
-      let currentFilter = "all";
-      let currentFilteredList = [];
-      let currentIndex = 0;
-      let tempSelectedOptions = [];
-
-      function showRuntimeError(title, detail, hint) {
-        const container = document.getElementById("runtime-error-container");
-        container.innerHTML =
-          `<div class="ui-error-box">` +
-          `<h3>⚠️ ${escapeHtml(title)}</h3>` +
-          `<p><strong>詳細原因：</strong><code>${escapeHtml(detail)}</code></p>` +
-          `<p><strong>建議處理：</strong>${escapeHtml(hint)}</p>` +
-          `</div>`;
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      function clearRuntimeError() {
-        document.getElementById("runtime-error-container").innerHTML = "";
-      }
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#039;");
-      }
-
-      function loadRecordsFromStorage() {
-        try {
-          const raw = window.localStorage.getItem(PROGRESS_STORAGE_KEY);
-          if (!raw) return {};
-          const parsed = JSON.parse(raw);
-          if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
-            return {};
-          }
-          return parsed;
-        } catch (err) {
-          showRuntimeError(
-            "無法讀取本地作答紀錄 (localStorage)",
-            err.message,
-            "請確認瀏覽器未停用網站儲存空間，或嘗試匯出備份後重置。"
-          );
-          return {};
-        }
-      }
-
-      function saveRecordsToStorage() {
-        try {
-          window.localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(records));
-        } catch (err) {
-          showRuntimeError(
-            "儲存作答紀錄失敗 (localStorage)",
-            err.message,
-            "可能因私人瀏覽模式或本機儲存空間已滿，建議立即點擊「匯出進度備份 (.json)」。"
-          );
-        }
-      }
-
-      // ======================================================================
-      // 3. VIEW SWITCHING & DASHBOARD RENDERING
-      // ======================================================================
-      function switchView(viewName) {
-        document.getElementById("view-dashboard").classList.toggle("hidden", viewName !== "dashboard");
-        document.getElementById("view-loading").classList.toggle("hidden", viewName !== "loading");
-        document.getElementById("view-practice").classList.toggle("hidden", viewName !== "practice");
-        document.getElementById("btn-home-top").classList.toggle("hidden", viewName === "dashboard");
-      }
-
-      function computeCategoryStats(cat) {
-        const targetTotal = Number(cat.targetCount);
-        const catRecords = Object.values(records).filter((r) => r && r.catId === cat.id);
-        const answered = catRecords.length;
-        const correct = catRecords.filter((r) => r.status === "correct").length;
-        const wrong = catRecords.filter((r) => r.status === "wrong").length;
-        const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
-        const completion = targetTotal > 0 ? Math.min(100, Math.round((answered / targetTotal) * 100)) : 0;
-        return { targetTotal, answered, correct, wrong, accuracy, completion };
-      }
-
-      function renderDashboard() {
-        clearRuntimeError();
-        currentCatId = null;
-        switchView("dashboard");
-
-        let grandTarget = 0;
-        let grandAnswered = 0;
-        let grandCorrect = 0;
-        let grandWrong = 0;
-
-        CATEGORIES.forEach((cat) => {
-          const st = computeCategoryStats(cat);
-          grandTarget += st.targetTotal;
-          grandAnswered += st.answered;
-          grandCorrect += st.correct;
-          grandWrong += st.wrong;
-        });
-
-        const grandAcc = grandAnswered > 0 ? Math.round((grandCorrect / grandAnswered) * 100) : 0;
-
-        document.getElementById("overall-stats").innerHTML = `
-          <div class="stat-card"><div class="stat-val">${grandTarget}</div><div class="stat-label">總題庫規劃</div></div>
-          <div class="stat-card"><div class="stat-val">${grandAnswered}</div><div class="stat-label">累計已做</div></div>
-          <div class="stat-card"><div class="stat-val green">${grandCorrect}</div><div class="stat-label">答對題數</div></div>
-          <div class="stat-card"><div class="stat-val red">${grandWrong}</div><div class="stat-label">錯題累計</div></div>
-          <div class="stat-card"><div class="stat-val">${grandAcc}%</div><div class="stat-label">總體正確率</div></div>
-        `;
-
-        const grid = document.getElementById("category-grid");
-        grid.innerHTML = "";
-
-        CATEGORIES.forEach((cat) => {
-          const st = computeCategoryStats(cat);
-          const isLoaded = Array.isArray(loadedQuestionsByCat[cat.id]);
-          const loadedLabel = isLoaded
-            ? `<span class="badge badge-green">已載入 (${loadedQuestionsByCat[cat.id].length} 題)</span>`
-            : `<span class="badge badge-gray">點擊按需載入</span>`;
-
-          const card = document.createElement("div");
-          card.className = "cat-card";
-          card.innerHTML = `
-            <div>
-              <div class="cat-header">
-                <span class="badge badge-blue">${escapeHtml(cat.code)} · ${st.targetTotal} 題</span>
-                ${loadedLabel}
-              </div>
-              <h3 class="cat-title">${escapeHtml(cat.title)}</h3>
-              <p class="cat-desc">${escapeHtml(cat.desc)}</p>
-            </div>
-            <div>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar-fill" style="width:${st.completion}%"></div>
-              </div>
-              <div class="cat-metrics">
-                <span>已做：<strong>${st.answered}/${st.targetTotal}</strong></span>
-                <span style="color:var(--success);">對：<strong>${st.correct}</strong></span>
-                <span style="color:var(--danger);">錯：<strong>${st.wrong}</strong></span>
-                <span>正確率：<strong>${st.accuracy}%</strong></span>
-              </div>
-              <div class="cat-actions">
-                <button class="btn btn-primary btn-sm" data-open-cat="${escapeHtml(cat.id)}" data-mode="all" type="button">
-                  ${st.answered > 0 ? "繼續練習" : "匯入並開始"}
-                </button>
-                ${
-                  st.wrong > 0
-                    ? `<button class="btn btn-outline-danger btn-sm" data-open-cat="${escapeHtml(cat.id)}" data-mode="wrong" type="button">重練錯題 (${st.wrong})</button>`
-                    : ""
-                }
-              </div>
-            </div>
-          `;
-          grid.appendChild(card);
-        });
-
-        grid.querySelectorAll("[data-open-cat]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const catId = btn.getAttribute("data-open-cat");
-            const mode = btn.getAttribute("data-mode");
-            openCategory(catId, mode);
-          });
-        });
-      }
-
-      // ======================================================================
-      // 4. ON-DEMAND JSON FETCHING PER CATEGORY
-      // ======================================================================
-      async function openCategory(catId, initialFilter) {
-        clearRuntimeError();
-        const cat = CATEGORIES.find((c) => c.id === catId);
-        if (!cat) {
-          showRuntimeError("找不到指定分類", `catId=${catId}`, "請檢查 config.js 中的 CATEGORIES 設定。");
-          return;
-        }
-
-        currentCatId = catId;
-        currentFilter = initialFilter;
-
-        if (Array.isArray(loadedQuestionsByCat[catId])) {
-          enterPracticeView(cat);
-          return;
-        }
-
-        switchView("loading");
-        document.getElementById("loading-title").textContent = `正在載入「${cat.code}：${cat.title}」...`;
-        document.getElementById("loading-path").textContent = `目標路徑：${cat.jsonPath}`;
-
-        try {
-          const response = await fetch(cat.jsonPath, { cache: FETCH_CACHE_MODE });
-          if (!response.ok) {
-            throw new Error(`HTTP ${response.status} ${response.statusText} (${cat.jsonPath})`);
-          }
-          const rawJson = await response.json();
-          const questions = Array.isArray(rawJson) ? rawJson : rawJson.questions;
-
-          if (!Array.isArray(questions) || questions.length === 0) {
-            throw new Error(`JSON 檔案內容格式不符或題目陣列為空 (${cat.jsonPath})`);
-          }
-
-          questions.forEach((q, i) => {
-            if (!q.id || !q.type || !q.question) {
-              throw new Error(`第 ${i + 1} 題缺少必要欄位 (id / type / question)`);
-            }
-          });
-
-          loadedQuestionsByCat[catId] = questions;
-          enterPracticeView(cat);
-        } catch (err) {
-          switchView("dashboard");
-          showRuntimeError(
-            `無法載入「${cat.code}」題庫 JSON`,
-            err.message,
-            `請確認已將該分類的 JSON 檔案上傳至 GitHub 對應路徑（${cat.jsonPath}），且 JSON 語法正確無誤。`
-          );
-        }
-      }
-
-      // ======================================================================
-      // 5. PRACTICE VIEW & QUESTION RENDERING
-      // ======================================================================
-      function enterPracticeView(cat) {
-        switchView("practice");
-        const questions = loadedQuestionsByCat[cat.id];
-        document.getElementById("practice-cat-title").textContent = `${cat.code}：${cat.title}`;
-        document.getElementById("practice-cat-count").textContent = `已載入 ${questions.length} / 規劃 ${cat.targetCount} 題`;
-
-        updateFilterTabsUI();
-        applyFilterAndJumpFirst();
-      }
-
-      function updateFilterTabsUI() {
-        document.querySelectorAll("#filter-tabs .tab-btn").forEach((btn) => {
-          btn.classList.toggle("active", btn.getAttribute("data-filter") === currentFilter);
-        });
-      }
-
-      function applyFilterAndJumpFirst() {
-        const allQ = loadedQuestionsByCat[currentCatId];
-        currentFilteredList = allQ.filter((q) => {
-          const rec = records[q.id];
-          if (currentFilter === "unanswered") return !rec;
-          if (currentFilter === "wrong") return rec && rec.status === "wrong";
-          if (currentFilter === "correct") return rec && rec.status === "correct";
-          return true;
-        });
-
-        renderQuestionPills();
-
-        if (currentFilteredList.length === 0) {
-          document.getElementById("empty-filter-box").classList.remove("hidden");
-          document.getElementById("question-card").classList.add("hidden");
-          return;
-        }
-
-        document.getElementById("empty-filter-box").classList.add("hidden");
-        document.getElementById("question-card").classList.remove("hidden");
-
-        if (currentFilter === "all") {
-          const firstUnansweredIdx = currentFilteredList.findIndex((q) => !records[q.id]);
-          currentIndex = firstUnansweredIdx >= 0 ? firstUnansweredIdx : 0;
-        } else {
-          currentIndex = 0;
-        }
-
-        renderCurrentQuestion();
-      }
-
-      function renderQuestionPills() {
-        const pillsWrap = document.getElementById("q-pills");
-        pillsWrap.innerHTML = "";
-        const allQ = loadedQuestionsByCat[currentCatId];
-
-        currentFilteredList.forEach((q, idx) => {
-          const originalNum = allQ.findIndex((item) => item.id === q.id) + 1;
-          const rec = records[q.id];
-          const pill = document.createElement("button");
-          pill.type = "button";
-          pill.className = "q-pill";
-          if (rec && rec.status === "correct") pill.classList.add("correct");
-          if (rec && rec.status === "wrong") pill.classList.add("wrong");
-          if (idx === currentIndex) pill.classList.add("current");
-          pill.textContent = String(originalNum);
-          pill.title = `${q.id}`;
-          pill.addEventListener("click", () => {
-            currentIndex = idx;
-            renderCurrentQuestion();
-          });
-          pillsWrap.appendChild(pill);
-        });
-      }
-
-      function getTypeLabel(type) {
-        const map = {
-          single: "單項選擇題",
-          multiple: "多項選擇題",
-          fill: "填充題",
-          short: "簡答題",
-          long: "長答題（情景分析／標準範本）"
-        };
-        return map[type] ? map[type] : type;
-      }
-
-      function renderCurrentQuestion() {
-        renderQuestionPills();
-        const q = currentFilteredList[currentIndex];
-        const rec = records[q.id];
-        tempSelectedOptions = [];
-
-        document.getElementById("q-id-badge").textContent = `${q.id}（第 ${currentIndex + 1} / ${currentFilteredList.length} 題）`;
-        document.getElementById("q-type-badge").textContent = getTypeLabel(q.type);
-
-        const statusBadge = document.getElementById("q-status-badge");
-        if (!rec) {
-          statusBadge.className = "badge badge-gray";
-          statusBadge.textContent = "未作答";
-        } else if (rec.status === "correct") {
-          statusBadge.className = "badge badge-green";
-          statusBadge.textContent = "✓ 已掌握（答對）";
-        } else {
-          statusBadge.className = "badge badge-red";
-          statusBadge.textContent = "✗ 錯題本（需重溫）";
-        }
-
-        document.getElementById("q-stem").textContent = q.question;
-
-        const inputArea = document.getElementById("q-input-area");
-        inputArea.innerHTML = "";
-        const submitBtn = document.getElementById("btn-submit-answer");
-        const answerPanel = document.getElementById("answer-panel");
-        answerPanel.classList.add("hidden");
-
-        if (q.type === "single" || q.type === "multiple") {
-          submitBtn.textContent = q.type === "multiple" ? "提交多選答案" : "提交答案";
-          const list = document.createElement("div");
-          list.className = "option-list";
-
-          if (rec && Array.isArray(rec.userAnswer)) {
-            tempSelectedOptions = [...rec.userAnswer];
-          } else if (rec && typeof rec.userAnswer === "string" && rec.userAnswer) {
-            tempSelectedOptions = [rec.userAnswer];
-          }
-
-          (q.options || []).forEach((optText) => {
-            const letter = optText.trim().charAt(0).toUpperCase();
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "option-item";
-            btn.setAttribute("data-letter", letter);
-            if (tempSelectedOptions.includes(letter)) {
-              btn.classList.add("selected");
-            }
-            btn.textContent = optText;
-            btn.addEventListener("click", () => {
-              if (q.type === "single") {
-                tempSelectedOptions = [letter];
-                list.querySelectorAll(".option-item").forEach((el) => el.classList.remove("selected"));
-                btn.classList.add("selected");
-              } else {
-                if (tempSelectedOptions.includes(letter)) {
-                  tempSelectedOptions = tempSelectedOptions.filter((x) => x !== letter);
-                  btn.classList.remove("selected");
-                } else {
-                  tempSelectedOptions.push(letter);
-                  btn.classList.add("selected");
-                }
-              }
-            });
-            list.appendChild(btn);
-          });
-          inputArea.appendChild(list);
-        } else if (q.type === "fill") {
-          submitBtn.textContent = "提交填充答案";
-          const inp = document.createElement("input");
-          inp.type = "text";
-          inp.id = "fill-input";
-          inp.placeholder = "請輸入答案（例如：24小時 / 2/2004）...";
-          if (rec && typeof rec.userAnswer === "string") {
-            inp.value = rec.userAnswer;
-          }
-          inputArea.appendChild(inp);
-        } else {
-          submitBtn.textContent = q.type === "long" ? "對照評分要點與高分範本" : "對照標準答案";
-          const ta = document.createElement("textarea");
-          ta.id = "text-input";
-          ta.placeholder =
-            q.type === "long"
-              ? "可在此先擬寫你的回答架構與要點（選填），再點擊下方按鈕對照考官評分標準及高分範本..."
-              : "可在此輸入你的簡答內容（選填），再點擊下方按鈕對照標準答案...";
-          if (rec && typeof rec.userAnswer === "string") {
-            ta.value = rec.userAnswer;
-          }
-          inputArea.appendChild(ta);
-        }
-
-        if (rec) {
-          revealAnswerPanel(q, rec.status, rec.userAnswer);
-        }
-
-        document.getElementById("btn-prev-q").disabled = currentIndex === 0;
-        document.getElementById("btn-next-q").disabled = currentIndex >= currentFilteredList.length - 1;
-      }
-
-      // ======================================================================
-      // 6. GRADING & ANSWER PANEL RENDERING
-      // ======================================================================
-      function normalizeText(str) {
-        return String(str)
-          .trim()
-          .toLowerCase()
-          .replace(/[\s，。、；：「」『』（）()【】\[\]\-_/]/g, "");
-      }
-
-      function handleSubmitAnswer() {
-        const q = currentFilteredList[currentIndex];
-        if (!q) return;
-
-        if (q.type === "single") {
-          if (tempSelectedOptions.length === 0) {
-            showRuntimeError("請先選擇一個選項", "未點選 A / B / C / D 選項", "點選選項後再按「提交答案」。");
-            return;
-          }
-          clearRuntimeError();
-          const chosen = tempSelectedOptions[0];
-          const correctLetter = String(q.answer).trim().toUpperCase();
-          const isCorrect = chosen === correctLetter;
-          recordResult(q, isCorrect ? "correct" : "wrong", chosen);
-          revealAnswerPanel(q, isCorrect ? "correct" : "wrong", chosen);
-        } else if (q.type === "multiple") {
-          if (tempSelectedOptions.length === 0) {
-            showRuntimeError("請至少選擇一個選項", "多選題未點選任何選項", "勾選所有正確選項後再按「提交多選答案」。");
-            return;
-          }
-          clearRuntimeError();
-          const chosenSorted = [...tempSelectedOptions].sort().join(",");
-          const expectedArr = Array.isArray(q.answer)
-            ? q.answer.map((x) => String(x).trim().toUpperCase())
-            : String(q.answer).split(/[,，\s]+/).map((x) => x.trim().toUpperCase()).filter(Boolean);
-          const expectedSorted = [...new Set(expectedArr)].sort().join(",");
-          const isCorrect = chosenSorted === expectedSorted;
-          recordResult(q, isCorrect ? "correct" : "wrong", [...tempSelectedOptions].sort());
-          revealAnswerPanel(q, isCorrect ? "correct" : "wrong", [...tempSelectedOptions].sort());
-        } else if (q.type === "fill") {
-          clearRuntimeError();
-          const val = document.getElementById("fill-input").value.trim();
-          const acceptedList = Array.isArray(q.answer) ? q.answer : [q.answer];
-          const normUser = normalizeText(val);
-          const isCorrect = normUser.length > 0 && acceptedList.some((ans) => normalizeText(ans) === normUser);
-          recordResult(q, isCorrect ? "correct" : "wrong", val);
-          revealAnswerPanel(q, isCorrect ? "correct" : "wrong", val);
-        } else {
-          clearRuntimeError();
-          const val = document.getElementById("text-input").value.trim();
-          const existing = records[q.id];
-          const status = existing ? existing.status : "ungraded";
-          revealAnswerPanel(q, status, val);
-        }
-      }
-
-      function recordResult(q, status, userAnswer) {
-        records[q.id] = {
-          catId: currentCatId,
-          status: status,
-          userAnswer: userAnswer,
-          updatedAt: new Date().toISOString()
-        };
-        saveRecordsToStorage();
-        renderQuestionPills();
-
-        const statusBadge = document.getElementById("q-status-badge");
-        if (status === "correct") {
-          statusBadge.className = "badge badge-green";
-          statusBadge.textContent = "✓ 已掌握（答對）";
-        } else if (status === "wrong") {
-          statusBadge.className = "badge badge-red";
-          statusBadge.textContent = "✗ 錯題本（需重溫）";
-        }
-      }
-
-      function revealAnswerPanel(q, status, userAnswer) {
-        const panel = document.getElementById("answer-panel");
-        panel.classList.remove("hidden");
-
-        if (q.type === "single" || q.type === "multiple") {
-          const correctSet = Array.isArray(q.answer)
-            ? q.answer.map((x) => String(x).trim().toUpperCase())
-            : [String(q.answer).trim().toUpperCase()];
-          const userSet = Array.isArray(userAnswer)
-            ? userAnswer.map((x) => String(x).trim().toUpperCase())
-            : userAnswer
-            ? [String(userAnswer).trim().toUpperCase()]
-            : [];
-
-          document.querySelectorAll("#q-input-area .option-item").forEach((el) => {
-            const letter = el.getAttribute("data-letter");
-            el.classList.remove("opt-correct", "opt-wrong");
-            if (correctSet.includes(letter)) {
-              el.classList.add("opt-correct");
-            } else if (userSet.includes(letter)) {
-              el.classList.add("opt-wrong");
-            }
-          });
-        }
-
-        const resBanner = document.getElementById("sec-result-banner");
-        if (status === "correct") {
-          resBanner.innerHTML = `<span class="badge badge-green" style="font-size:14px;padding:5px 12px;">✅ 回答正確！已記錄為「已掌握」</span>`;
-        } else if (status === "wrong") {
-          resBanner.innerHTML = `<span class="badge badge-red" style="font-size:14px;padding:5px 12px;">❌ 回答錯誤！已自動加入「錯題本」</span>`;
-        } else {
-          resBanner.innerHTML = `<span class="badge badge-warn" style="font-size:14px;padding:5px 12px;">📝 請對照下方評分要點與標準範本，並點選下方自評按鈕記錄進度</span>`;
-        }
-
-        const stdText = Array.isArray(q.answer) ? q.answer.join("、") : String(q.answer);
-        document.getElementById("ans-standard").textContent = stdText;
-
-        const secTerm = document.getElementById("sec-terminology");
-        if (q.terminology && String(q.terminology).trim()) {
-          secTerm.classList.remove("hidden");
-          document.getElementById("ans-terminology").textContent = q.terminology;
-        } else {
-          secTerm.classList.add("hidden");
-        }
-
-        const secRubric = document.getElementById("sec-rubric");
-        const ulRubric = document.getElementById("ans-rubric");
-        if (Array.isArray(q.markingScheme) && q.markingScheme.length > 0) {
-          secRubric.classList.remove("hidden");
-          ulRubric.innerHTML = q.markingScheme.map((pt) => `<li>${escapeHtml(pt)}</li>`).join("");
-        } else {
-          secRubric.classList.add("hidden");
-        }
-
-        const secModel = document.getElementById("sec-model");
-        if (q.modelAnswer && String(q.modelAnswer).trim()) {
-          secModel.classList.remove("hidden");
-          document.getElementById("ans-model").textContent = q.modelAnswer;
-        } else {
-          secModel.classList.add("hidden");
-        }
-
-        document.getElementById("ans-explanation").textContent = q.explanation || "（無額外解析）";
-
-        document.getElementById("ans-unofficial-tag").classList.toggle("hidden", !q.isUnofficial);
-        document.getElementById("ans-source-name").textContent = q.sourceName || "";
-        const refEl = document.getElementById("ans-ref-link");
-        if (q.refUrl && String(q.refUrl).trim()) {
-          refEl.href = q.refUrl;
-          refEl.textContent = q.refUrl;
-          refEl.classList.remove("hidden");
-        } else {
-          refEl.classList.add("hidden");
-        }
-
-        const gradeBar = document.getElementById("self-grade-bar");
-        const currentInputVal =
-          q.type === "fill"
-            ? document.getElementById("fill-input").value.trim()
-            : q.type === "short" || q.type === "long"
-            ? document.getElementById("text-input").value.trim()
-            : userAnswer;
-
-        gradeBar.innerHTML = `
-          <button class="btn btn-success btn-sm" id="btn-mark-correct" type="button">✅ 標記為正確（已掌握）</button>
-          <button class="btn btn-danger btn-sm" id="btn-mark-wrong" type="button">❌ 標記為錯誤（加入錯題）</button>
-        `;
-
-        document.getElementById("btn-mark-correct").addEventListener("click", () => {
-          recordResult(q, "correct", currentInputVal);
-          revealAnswerPanel(q, "correct", currentInputVal);
-        });
-
-        document.getElementById("btn-mark-wrong").addEventListener("click", () => {
-          recordResult(q, "wrong", currentInputVal);
-          revealAnswerPanel(q, "wrong", currentInputVal);
-        });
-      }
-
-      // ======================================================================
-      // 7. BACKUP EXPORT / IMPORT & WRONG NOTES MARKDOWN EXPORT
-      // ======================================================================
-      function exportBackupJson() {
-        const payload = {
-          app: getConfig("APP_TITLE"),
-          storagePrefix: STORAGE_PREFIX,
-          exportedAt: new Date().toISOString(),
-          records: records
-        };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `cmm_pumch_ipc_progress_${new Date().toISOString().slice(0, 10)}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-      }
-
-      function importBackupJson(file) {
-        const reader = new FileReader();
-        reader.onload = function (e) {
-          try {
-            const parsed = JSON.parse(e.target.result);
-            const incoming = parsed.records && typeof parsed.records === "object" ? parsed.records : parsed;
-            if (typeof incoming !== "object" || incoming === null || Array.isArray(incoming)) {
-              throw new Error("備份檔案格式不正確，找不到 records 物件");
-            }
-            records = Object.assign({}, records, incoming);
-            saveRecordsToStorage();
-            renderDashboard();
-            alert("進度備份已成功匯入並合併！");
-          } catch (err) {
-            showRuntimeError("匯入進度備份失敗", err.message, "請確認選擇的是先前匯出的進度備份 JSON 檔案。");
-          }
-        };
-        reader.readAsText(file);
-      }
-
-      function exportWrongNotesMarkdown() {
-        const wrongIds = Object.keys(records).filter((qid) => records[qid] && records[qid].status === "wrong");
-        if (wrongIds.length === 0) {
-          showRuntimeError("目前沒有錯題紀錄", "錯題本為空", "練習並標記錯題後，即可一鍵匯出 Markdown 溫習筆記。");
-          return;
-        }
-
-        const lines = [
-          `# ${getConfig("APP_TITLE")} — 錯題溫習筆記`,
-          `匯出時間：${new Date().toLocaleString("zh-HK")}`,
-          `錯題總數：${wrongIds.length} 題`,
-          ""
-        ];
-
-        CATEGORIES.forEach((cat) => {
-          const catWrongIds = wrongIds.filter((qid) => records[qid].catId === cat.id);
-          if (catWrongIds.length === 0) return;
-          lines.push(`## ${cat.code}：${cat.title}`);
-          const loadedList = loadedQuestionsByCat[cat.id] || [];
-          catWrongIds.forEach((qid) => {
-            const qObj = loadedList.find((item) => item.id === qid);
-            if (!qObj) {
-              lines.push(`- **${qid}**（請先在網頁中點開「${cat.code}」載入完整題目內容後再匯出）`);
-              return;
-            }
-            lines.push(`### ${qObj.id}（${getTypeLabel(qObj.type)}）`);
-            lines.push(`**題目：** ${qObj.question}`);
-            if (Array.isArray(qObj.options) && qObj.options.length > 0) {
-              qObj.options.forEach((opt) => lines.push(`- ${opt}`));
-            }
-            const stdAns = Array.isArray(qObj.answer) ? qObj.answer.join("、") : qObj.answer;
-            lines.push(`**標準答案：** ${stdAns}`);
-            if (qObj.terminology) lines.push(`**術語對照：** ${qObj.terminology}`);
-            if (qObj.modelAnswer) lines.push(`**高分回答範本：**\n${qObj.modelAnswer}`);
-            lines.push(`**解析：** ${qObj.explanation}`);
-            lines.push(`**參考來源：** ${qObj.sourceName} (${qObj.refUrl})`);
-            lines.push("");
-          });
-        });
-
-        const blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `cmm_pumch_wrong_notes_${new Date().toISOString().slice(0, 10)}.md`;
-        a.click();
-        URL.revokeObjectURL(url);
-      }
-
-      // ======================================================================
-      // 8. EVENT LISTENERS & INIT
-      // ======================================================================
-      document.getElementById("btn-home-top").addEventListener("click", renderDashboard);
-      document.getElementById("btn-back-dashboard").addEventListener("click", renderDashboard);
-
-      document.getElementById("btn-export-backup").addEventListener("click", exportBackupJson);
-      document.getElementById("btn-import-backup").addEventListener("click", () => {
-        document.getElementById("file-import-backup").click();
-      });
-      document.getElementById("file-import-backup").addEventListener("change", (e) => {
-        if (e.target.files && e.target.files[0]) {
-          importBackupJson(e.target.files[0]);
-          e.target.value = "";
-        }
-      });
-
-      document.getElementById("btn-export-wrong-md").addEventListener("click", exportWrongNotesMarkdown);
-
-      document.getElementById("btn-reset-all").addEventListener("click", () => {
-        if (window.confirm("確定要清空所有 6 個分類的作答進度與錯題紀錄嗎？此操作無法復原。")) {
-          records = {};
-          saveRecordsToStorage();
-          renderDashboard();
-        }
-      });
-
-      document.getElementById("btn-reset-cat").addEventListener("click", () => {
-        if (!currentCatId) return;
-        if (window.confirm("確定要重置本分類的作答紀錄嗎？")) {
-          Object.keys(records).forEach((qid) => {
-            if (records[qid] && records[qid].catId === currentCatId) {
-              delete records[qid];
-            }
-          });
-          saveRecordsToStorage();
-          applyFilterAndJumpFirst();
-        }
-      });
-
-      document.querySelectorAll("#filter-tabs .tab-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          currentFilter = btn.getAttribute("data-filter");
-          updateFilterTabsUI();
-          applyFilterAndJumpFirst();
-        });
-      });
-
-      document.getElementById("btn-show-all-filter").addEventListener("click", () => {
-        currentFilter = "all";
-        updateFilterTabsUI();
-        applyFilterAndJumpFirst();
-      });
-
-      document.getElementById("btn-submit-answer").addEventListener("click", handleSubmitAnswer);
-
-      document.getElementById("btn-prev-q").addEventListener("click", () => {
-        if (currentIndex > 0) {
-          currentIndex--;
-          renderCurrentQuestion();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-      });
-
-      document.getElementById("btn-next-q").addEventListener("click", () => {
-        if (currentIndex < currentFilteredList.length - 1) {
-          currentIndex++;
-          renderCurrentQuestion();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-      });
-
-      // Boot
-      renderDashboard();
-    })();
-  </script>
+<header>
+<div class="header-inner">
+<div class="header-top">
+<div>
+<h1 id="app-title">載入中...</h1>
+<p id="app-subtitle"></p>
+</div>
+<button id="btn-home-top" class="btn btn-sm hidden" type="button">返回首頁</button>
+</div>
+</div>
+</header>
+<main class="container">
+<div id="runtime-error-container"></div>
+<!-- VIEW 1: CATEGORY DASHBOARD -->
+<section id="view-dashboard">
+<div class="stats-grid" id="overall-stats"></div>
+<div class="quick-actions">
+<button class="btn btn-accent" id="btn-smart-resume" type="button">⚡ 自動接力練習（下一條未做題）</button>
+<button class="btn btn-outline-danger" id="btn-review-all-wrong" type="button">📕 錯題本集中複習（0 題）</button>
+</div>
+<div class="cat-grid" id="category-grid"></div>
+<details class="advanced-drawer">
+<summary>⚙️ 進度管理（自動儲存中 · 點此重置或備份紀錄）</summary>
+<p style="margin:8px 0 0;font-size:12.5px;">系統每次作答都會自動儲存進度，無需手動存檔。如需要清空紀錄或更換手機，可使用以下選項：</p>
+<div class="advanced-drawer-body">
+<button class="btn btn-sm btn-outline-danger" id="btn-reset-all" type="button">清空全部作答紀錄</button>
+<button class="btn btn-sm" id="btn-export-backup" type="button">備份紀錄到檔案</button>
+<button class="btn btn-sm" id="btn-import-backup" type="button">從檔案還原紀錄</button>
+<input type="file" id="file-import-backup" accept=".json,application/json" class="hidden" />
+</div>
+</details>
+</section>
+<!-- VIEW 2: LOADING -->
+<section id="view-loading" class="hidden">
+<div class="loading-card">
+<div class="spinner"></div>
+<h3 id="loading-title" style="margin:0 0 6px;">正在準備題目...</h3>
+<p id="loading-path" style="margin:0;color:var(--muted);font-size:13px;"></p>
+</div>
+</section>
+<!-- VIEW 3: PRACTICE -->
+<section id="view-practice" class="hidden">
+<div class="practice-topbar">
+<div>
+<strong id="practice-cat-title" style="font-size:16px;"></strong>
+<span id="practice-cat-count" class="badge badge-blue" style="margin-left:6px;"></span>
+</div>
+<div style="display:flex;gap:8px;">
+<button class="btn btn-sm btn-outline-danger" id="btn-reset-cat" type="button">重置本類</button>
+<button class="btn btn-sm" id="btn-back-dashboard" type="button">返回首頁</button>
+</div>
+</div>
+<div class="filter-tabs" id="filter-tabs">
+<button class="tab-btn active" data-filter="all" type="button">全部題目</button>
+<button class="tab-btn" data-filter="unanswered" type="button">未做</button>
+<button class="tab-btn" data-filter="wrong" type="button">錯題</button>
+<button class="tab-btn" data-filter="correct" type="button">已掌握</button>
+</div>
+<div class="q-pills" id="q-pills"></div>
+<div id="empty-filter-box" class="loading-card hidden">
+<h3 style="margin:0 0 8px;">此篩選條件下暫無題目</h3>
+<p style="margin:0 0 14px;color:var(--muted);font-size:14px;">你可以切換上方其他篩選標籤，或返回首頁選擇其他分類。</p>
+<button class="btn btn-primary btn-sm" id="btn-show-all-filter" type="button">顯示全部題目</button>
+</div>
+<div class="question-card" id="question-card">
+<div class="q-meta">
+<div>
+<span class="badge badge-blue" id="q-id-badge"></span>
+<span class="badge badge-gray" id="q-type-badge" style="margin-left:6px;"></span>
+</div>
+<span class="badge" id="q-status-badge"></span>
+</div>
+<div class="q-stem" id="q-stem"></div>
+<div id="q-input-area"></div>
+<div id="q-submit-wrap" style="margin-top:12px;">
+<button class="btn btn-primary" id="btn-submit-answer" type="button" style="width:100%;">確認答案</button>
+</div>
+<div class="answer-panel hidden" id="answer-panel">
+<div class="answer-section" id="sec-result-banner"></div>
+<div class="answer-section">
+<span class="answer-label">【標準答案】</span>
+<div class="answer-content" id="ans-standard"></div>
+</div>
+<div class="answer-section hidden" id="sec-terminology">
+<span class="answer-label">【專業術語對照（港澳先行／內地補充）】</span>
+<div class="answer-content" id="ans-terminology"></div>
+</div>
+<div class="answer-section hidden" id="sec-rubric">
+<span class="answer-label">【評分關鍵要點（Marking Scheme）】</span>
+<ul class="rubric-list" id="ans-rubric"></ul>
+</div>
+<div class="answer-section hidden" id="sec-model">
+<span class="answer-label">【高分回答建議／標準範本】</span>
+<div class="model-box" id="ans-model"></div>
+</div>
+<div class="answer-section">
+<span class="answer-label">【法規依據與詳細解析】</span>
+<div class="answer-content" id="ans-explanation"></div>
+</div>
+<div class="answer-section">
+<span class="answer-label">【官方參考來源與 Ref Link】</span>
+<div id="ans-unofficial-tag" class="hidden" style="margin:4px 0;">
+<span class="badge badge-warn">【註：此題補充參考非澳門／國家官方機構之國際權威臨床指引】</span>
+</div>
+<div class="answer-content" id="ans-source-name"></div>
+<a id="ans-ref-link" class="ref-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+</div>
+<div class="self-grade-bar" id="self-grade-bar"></div>
+</div>
+<div class="nav-footer">
+<button class="btn" id="btn-prev-q" type="button">⬅ 上一題</button>
+<button class="btn btn-primary" id="btn-next-q" type="button">下一題 ➡</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Global iPhone-friendly Error Guard -->
+<script>
+window.showFatalConfigError = function (source, missingKey, fixHint) {
+var existing = document.getElementById("fatal-config-alert");
+if (existing) return;
+var banner = document.createElement("div");
+banner.id = "fatal-config-alert";
+banner.style.cssText =
+"position:fixed;inset:0;z-index:999999;background:#b91c1c;color:#fff;" +
+"padding:24px;font-family:system-ui,sans-serif;overflow:auto;";
+banner.innerHTML =
+"<h2 style="margin:0 0 12px;font-size:20px;">設定或腳本載入失敗 (" + source + ")</h2>" +
+"<p style="margin:0 0 8px;font-size:16px;"><strong>異常位置：</strong><code>" + missingKey + "</code></p>" +
+"<p style="margin:0;font-size:14px;opacity:0.95;"><strong>修正建議：</strong>" + fixHint + "</p>";
+document.body.prepend(banner);
+};
+window.addEventListener("error", function (ev) {
+window.showFatalConfigError(
+"前端腳本執行異常",
+(ev && ev.message) ? ev.message : "Script Error",
+"請檢查 index.html 或 config.js 檔案是否完整上傳且無語法錯誤"
+);
+});
+</script>
+<!-- Load Single Source of Truth Config -->
+<script src="./config.js" onerror="window.showFatalConfigError('前端 config.js 缺失', './config.js (404 Not Found)', '請確認 config.js 已上傳至與 index.html 相同的 GitHub 根目錄')"></script>
+<script>
+(function () {
+"use strict";
+// ======================================================================
+// 1. FAIL-FAST SINGLE-SOURCE-OF-TRUTH CONFIG VALIDATION
+// ======================================================================
+function isInvalidConfigValue(val) {
+if (val === undefined || val === null) return true;
+if (typeof val === "string") {
+const trimmed = val.trim();
+if (!trimmed) return true;
+if (/^(YOUR_|TODO|REPLACE_)|example.com/i.test(trimmed)) return true;
+}
+return false;
+}
+function getConfig(path) {
+if (typeof window.CONFIG !== "object" || window.CONFIG === null) {
+window.showFatalConfigError("前端 config.js 缺失", "window.CONFIG", "請確認 config.js 已正確上傳至 GitHub 根目錄且無語法錯誤");
+throw new Error("[CONFIG_MISSING] window.CONFIG is undefined");
+}
+const value = path.split(".").reduce((obj, key) => (obj !== undefined && obj !== null ? obj[key] : undefined), window.CONFIG);
+if (isInvalidConfigValue(value)) {
+window.showFatalConfigError("前端 config.js 缺失", CONFIG.${path}, "請於主 GitHub Repo 的 config.js 補上此設定");
+throw new Error([CONFIG_MISSING] CONFIG.${path});
+}
+return value;
+}
+function validateAllConfigs() {
+const requiredTopKeys = ["APP_TITLE", "APP_SUBTITLE", "STORAGE_PREFIX", "FETCH_CACHE_MODE", "CATEGORIES"];
+requiredTopKeys.forEach((k) => getConfig(k));
+const categories = getConfig("CATEGORIES");
+if (!Array.isArray(categories) || categories.length === 0) {
+window.showFatalConfigError("前端 config.js 缺失", "CONFIG.CATEGORIES", "CATEGORIES 必須為非空陣列");
+throw new Error("[CONFIG_MISSING] CONFIG.CATEGORIES must be a non-empty array");
+}
+const catKeys = ["id", "code", "title", "desc", "targetCount", "jsonPath"];
+categories.forEach((cat, idx) => {
+catKeys.forEach((ck) => {
+getConfig(CATEGORIES.${idx}.${ck});
+});
+});
+}
+validateAllConfigs();
+// ======================================================================
+// 2. APPLICATION STATE & STORAGE (STRICTLY USING STORAGE_PREFIX)
+// ======================================================================
+const STORAGE_PREFIX = getConfig("STORAGE_PREFIX");
+const PROGRESS_STORAGE_KEY = ${STORAGE_PREFIX}_records;
+const CATEGORIES = getConfig("CATEGORIES");
+const FETCH_CACHE_MODE = getConfig("FETCH_CACHE_MODE");
+document.title = getConfig("APP_TITLE");
+document.getElementById("app-title").textContent = getConfig("APP_TITLE");
+document.getElementById("app-subtitle").textContent = getConfig("APP_SUBTITLE");
+const loadedQuestionsByCat = {};
+let records = loadRecordsFromStorage();
+// Practice mode can be a category id ("cat1") OR "ALL_WRONG"
+let currentMode = null;
+let currentFilter = "all";
+let currentSourceList = [];
+let currentFilteredList = [];
+let currentIndex = 0;
+let tempSelectedOptions = [];
+function showRuntimeError(title, detail, hint) {
+const container = document.getElementById("runtime-error-container");
+container.innerHTML =
+<div class="ui-error-box"> +
+<h3>⚠️ ${escapeHtml(title)}</h3> +
+<p><strong>詳細原因：</strong><code>${escapeHtml(detail)}</code></p> +
+<p><strong>建議處理：</strong>${escapeHtml(hint)}</p> +
+</div>;
+window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function clearRuntimeError() {
+document.getElementById("runtime-error-container").innerHTML = "";
+}
+function escapeHtml(str) {
+return String(str)
+.replace(/&/g, "&")
+.replace(/</g, "<")
+.replace(/>/g, ">")
+.replace(/"/g, """)
+.replace(/\x27/g, "'");
+}
+function loadRecordsFromStorage() {
+try {
+const raw = window.localStorage.getItem(PROGRESS_STORAGE_KEY);
+if (!raw) return {};
+const parsed = JSON.parse(raw);
+if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+return {};
+}
+return parsed;
+} catch (err) {
+showRuntimeError(
+"無法讀取本地作答紀錄 (localStorage)",
+err.message,
+"請確認瀏覽器未停用網站儲存空間。"
+);
+return {};
+}
+}
+function saveRecordsToStorage() {
+try {
+window.localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(records));
+} catch (err) {
+showRuntimeError(
+"自動儲存進度失敗 (localStorage)",
+err.message,
+"可能因私人瀏覽模式或本機儲存空間已滿。"
+);
+}
+}
+// ======================================================================
+// 3. SILENT BACKGROUND PRE-FETCH (SO CLICKS ARE INSTANT & ZERO-JARGON)
+// ======================================================================
+async function fetchCategoryJson(cat) {
+if (Array.isArray(loadedQuestionsByCat[cat.id])) {
+return loadedQuestionsByCat[cat.id];
+}
+const response = await fetch(cat.jsonPath, { cache: FETCH_CACHE_MODE });
+if (!response.ok) {
+throw new Error(HTTP ${response.status} (${cat.jsonPath}));
+}
+const rawJson = await response.json();
+const questions = Array.isArray(rawJson) ? rawJson : rawJson.questions;
+if (!Array.isArray(questions) || questions.length === 0) {
+throw new Error(題庫內容為空 (${cat.jsonPath}));
+}
+questions.forEach((q, i) => {
+if (!q.id || !q.type || !q.question) {
+throw new Error(第 ${i + 1} 題缺少必要欄位);
+}
+q._catId = cat.id;
+});
+loadedQuestionsByCat[cat.id] = questions;
+return questions;
+}
+function silentPrefetchAllCategories() {
+CATEGORIES.forEach((cat) => {
+fetchCategoryJson(cat).catch(() => {
+// Silent in background; explicit error only shown if user opens a missing category
+});
+});
+}
+// ======================================================================
+// 4. VIEW SWITCHING & CLEAN DASHBOARD RENDERING
+// ======================================================================
+function switchView(viewName) {
+document.getElementById("view-dashboard").classList.toggle("hidden", viewName !== "dashboard");
+document.getElementById("view-loading").classList.toggle("hidden", viewName !== "loading");
+document.getElementById("view-practice").classList.toggle("hidden", viewName !== "practice");
+document.getElementById("btn-home-top").classList.toggle("hidden", viewName === "dashboard");
+}
+function computeCategoryStats(cat) {
+const targetTotal = Number(cat.targetCount);
+const catRecords = Object.values(records).filter((r) => r && r.catId === cat.id);
+const answered = catRecords.length;
+const correct = catRecords.filter((r) => r.status === "correct").length;
+const wrong = catRecords.filter((r) => r.status === "wrong").length;
+const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+const completion = targetTotal > 0 ? Math.min(100, Math.round((answered / targetTotal) * 100)) : 0;
+return { targetTotal, answered, correct, wrong, accuracy, completion };
+}
+function renderDashboard() {
+clearRuntimeError();
+currentMode = null;
+switchView("dashboard");
+let grandTarget = 0;
+let grandAnswered = 0;
+let grandCorrect = 0;
+let grandWrong = 0;
+CATEGORIES.forEach((cat) => {
+const st = computeCategoryStats(cat);
+grandTarget += st.targetTotal;
+grandAnswered += st.answered;
+grandCorrect += st.correct;
+grandWrong += st.wrong;
+});
+const grandAcc = grandAnswered > 0 ? Math.round((grandCorrect / grandAnswered) * 100) : 0;
+document.getElementById("overall-stats").innerHTML = <div class="stat-card"><div class="stat-val">${grandAnswered} / ${grandTarget}</div><div class="stat-label">總練習進度</div></div> <div class="stat-card"><div class="stat-val green">${grandCorrect}</div><div class="stat-label">已掌握（對）</div></div> <div class="stat-card"><div class="stat-val red">${grandWrong}</div><div class="stat-label">錯題本</div></div> <div class="stat-card"><div class="stat-val">${grandAcc}%</div><div class="stat-label">正確率</div></div>;
+const wrongBtn = document.getElementById("btn-review-all-wrong");
+wrongBtn.textContent = 📕 錯題本集中複習（${grandWrong} 題）;
+wrongBtn.disabled = grandWrong === 0;
+const resumeBtn = document.getElementById("btn-smart-resume");
+if (grandAnswered === 0) {
+resumeBtn.textContent = "⚡ 立即開始練習（由第 1 題起）";
+} else if (grandAnswered >= grandTarget) {
+resumeBtn.textContent = "🎉 全部已完成！點擊自由溫習";
+} else {
+resumeBtn.textContent = ⚡ 自動接力練習（繼續第 ${grandAnswered + 1} 題）;
+}
+const grid = document.getElementById("category-grid");
+grid.innerHTML = "";
+CATEGORIES.forEach((cat) => {
+const st = computeCategoryStats(cat);
+let statusBadge = <span class="badge badge-gray">未開始</span>;
+if (st.answered >= st.targetTotal && st.targetTotal > 0) {
+statusBadge = <span class="badge badge-green">已完成 🎉</span>;
+} else if (st.answered > 0) {
+statusBadge = <span class="badge badge-blue">進行中 (${st.answered}/${st.targetTotal})</span>;
+}
+const card = document.createElement("div");
+card.className = "cat-card";
+card.innerHTML = <div> <div class="cat-header"> <span class="badge badge-blue">${escapeHtml(cat.code)} · ${st.targetTotal} 題</span> ${statusBadge} </div> <h3 class="cat-title">${escapeHtml(cat.title)}</h3> <p class="cat-desc">${escapeHtml(cat.desc)}</p> </div> <div> <div class="progress-bar-wrap"> <div class="progress-bar-fill" style="width:${st.completion}%"></div> </div> <div class="cat-metrics"> <span>已做：<strong>${st.answered}/${st.targetTotal}</strong></span> <span style="color:var(--success);">對：<strong>${st.correct}</strong></span> <span style="color:var(--danger);">錯：<strong>${st.wrong}</strong></span> <span>正確率：<strong>${st.accuracy}%</strong></span> </div> <div class="cat-actions"> <button class="btn btn-primary btn-sm" data-open-cat="${escapeHtml(cat.id)}" data-mode="all" type="button"> ${st.answered > 0 ? "繼續練習" : "開始練習"} </button> ${ st.wrong > 0 ?<button class="btn btn-outline-danger btn-sm" data-open-cat="${escapeHtml(cat.id)}" data-mode="wrong" type="button">重練錯題 (${st.wrong})</button>: "" } </div> </div>;
+grid.appendChild(card);
+});
+grid.querySelectorAll("[data-open-cat]").forEach((btn) => {
+btn.addEventListener("click", () => {
+const catId = btn.getAttribute("data-open-cat");
+const mode = btn.getAttribute("data-mode");
+openCategoryPractice(catId, mode);
+});
+});
+}
+// ======================================================================
+// 5. OPEN CATEGORY / SMART RESUME / UNIFIED WRONG REVIEW
+// ======================================================================
+async function openCategoryPractice(catId, initialFilter) {
+clearRuntimeError();
+const cat = CATEGORIES.find((c) => c.id === catId);
+if (!cat) {
+showRuntimeError("找不到指定分類", catId=${catId}, "請檢查 config.js 中的 CATEGORIES 設定。");
+return;
+}
+if (!Array.isArray(loadedQuestionsByCat[catId])) {
+switchView("loading");
+document.getElementById("loading-title").textContent = 正在打開「${cat.code}：${cat.title}」...;
+document.getElementById("loading-path").textContent = "請稍候，題目載入後會自動快取";
+try {
+await fetchCategoryJson(cat);
+} catch (err) {
+switchView("dashboard");
+showRuntimeError(
+無法打開「${cat.code}」題庫,
+err.message,
+請確認 GitHub 倉庫內已上傳 ${cat.jsonPath} 檔案。
+);
+return;
+}
+}
+currentMode = catId;
+currentFilter = initialFilter;
+currentSourceList = loadedQuestionsByCat[catId];
+switchView("practice");
+document.getElementById("practice-cat-title").textContent = ${cat.code}：${cat.title};
+document.getElementById("practice-cat-count").textContent = 共 ${currentSourceList.length} 題;
+document.getElementById("filter-tabs").classList.remove("hidden");
+document.getElementById("btn-reset-cat").classList.remove("hidden");
+updateFilterTabsUI();
+applyFilterAndJumpFirst();
+}
+async function handleSmartResume() {
+clearRuntimeError();
+for (let i = 0; i < CATEGORIES.length; i++) {
+const cat = CATEGORIES[i];
+const st = computeCategoryStats(cat);
+if (st.answered < st.targetTotal) {
+await openCategoryPractice(cat.id, "all");
+return;
+}
+}
+await openCategoryPractice(CATEGORIES[0].id, "all");
+}
+async function handleReviewAllWrong() {
+clearRuntimeError();
+const wrongIds = Object.keys(records).filter((qid) => records[qid] && records[qid].status === "wrong");
+if (wrongIds.length === 0) return;
+const neededCatIds = [...new Set(wrongIds.map((qid) => records[qid].catId).filter(Boolean))];
+const uncachedCats = CATEGORIES.filter((c) => neededCatIds.includes(c.id) && !Array.isArray(loadedQuestionsByCat[c.id]));
+if (uncachedCats.length > 0) {
+switchView("loading");
+document.getElementById("loading-title").textContent = "正在整理全部錯題...";
+document.getElementById("loading-path").textContent = 正在讀取 ${uncachedCats.length} 個分類題庫;
+try {
+await Promise.all(uncachedCats.map((c) => fetchCategoryJson(c)));
+} catch (err) {
+switchView("dashboard");
+showRuntimeError("整理錯題時讀取題庫失敗", err.message, "請確認所有分類 JSON 檔案均已上傳。");
+return;
+}
+}
+const combinedWrongQuestions = [];
+CATEGORIES.forEach((cat) => {
+const qList = loadedQuestionsByCat[cat.id] || [];
+qList.forEach((q) => {
+if (records[q.id] && records[q.id].status === "wrong") {
+combinedWrongQuestions.push(q);
+}
+});
+});
+currentMode = "ALL_WRONG";
+currentFilter = "all";
+currentSourceList = combinedWrongQuestions;
+switchView("practice");
+document.getElementById("practice-cat-title").textContent = "📕 全庫錯題集中複習";
+document.getElementById("practice-cat-count").textContent = 共 ${currentSourceList.length} 題待攻克;
+document.getElementById("filter-tabs").classList.add("hidden");
+document.getElementById("btn-reset-cat").classList.add("hidden");
+applyFilterAndJumpFirst();
+}
+// ======================================================================
+// 6. PRACTICE VIEW & STREAMLINED INTERACTION
+// ======================================================================
+function updateFilterTabsUI() {
+document.querySelectorAll("#filter-tabs .tab-btn").forEach((btn) => {
+btn.classList.toggle("active", btn.getAttribute("data-filter") === currentFilter);
+});
+}
+function applyFilterAndJumpFirst() {
+currentFilteredList = currentSourceList.filter((q) => {
+const rec = records[q.id];
+if (currentMode === "ALL_WRONG") return true;
+if (currentFilter === "unanswered") return !rec;
+if (currentFilter === "wrong") return rec && rec.status === "wrong";
+if (currentFilter === "correct") return rec && rec.status === "correct";
+return true;
+});
+renderQuestionPills();
+if (currentFilteredList.length === 0) {
+document.getElementById("empty-filter-box").classList.remove("hidden");
+document.getElementById("question-card").classList.add("hidden");
+return;
+}
+document.getElementById("empty-filter-box").classList.add("hidden");
+document.getElementById("question-card").classList.remove("hidden");
+if (currentMode !== "ALL_WRONG" && currentFilter === "all") {
+const firstUnansweredIdx = currentFilteredList.findIndex((q) => !records[q.id]);
+currentIndex = firstUnansweredIdx >= 0 ? firstUnansweredIdx : 0;
+} else {
+currentIndex = 0;
+}
+renderCurrentQuestion();
+}
+function renderQuestionPills() {
+const pillsWrap = document.getElementById("q-pills");
+pillsWrap.innerHTML = "";
+currentFilteredList.forEach((q, idx) => {
+const originalNum = currentSourceList.findIndex((item) => item.id === q.id) + 1;
+const rec = records[q.id];
+const pill = document.createElement("button");
+pill.type = "button";
+pill.className = "q-pill";
+if (rec && rec.status === "correct") pill.classList.add("correct");
+if (rec && rec.status === "wrong") pill.classList.add("wrong");
+if (idx === currentIndex) pill.classList.add("current");
+pill.textContent = currentMode === "ALL_WRONG" ? q.id : String(originalNum);
+pill.title = ${q.id};
+pill.addEventListener("click", () => {
+currentIndex = idx;
+renderCurrentQuestion();
+});
+pillsWrap.appendChild(pill);
+});
+}
+function getTypeLabel(type) {
+const map = {
+single: "單選題（點選即自動批改）",
+multiple: "多選題",
+fill: "填充題",
+short: "簡答題",
+long: "長答題（含高分範本）"
+};
+return map[type] ? map[type] : type;
+}
+function renderCurrentQuestion() {
+renderQuestionPills();
+const q = currentFilteredList[currentIndex];
+const rec = records[q.id];
+tempSelectedOptions = [];
+document.getElementById("q-id-badge").textContent = ${q.id}（第 ${currentIndex + 1} / ${currentFilteredList.length} 題）;
+document.getElementById("q-type-badge").textContent = getTypeLabel(q.type);
+const statusBadge = document.getElementById("q-status-badge");
+if (!rec) {
+statusBadge.className = "badge badge-gray";
+statusBadge.textContent = "未作答";
+} else if (rec.status === "correct") {
+statusBadge.className = "badge badge-green";
+statusBadge.textContent = "✓ 已掌握";
+} else {
+statusBadge.className = "badge badge-red";
+statusBadge.textContent = "✗ 錯題本";
+}
+document.getElementById("q-stem").textContent = q.question;
+const inputArea = document.getElementById("q-input-area");
+inputArea.innerHTML = "";
+const submitWrap = document.getElementById("q-submit-wrap");
+const submitBtn = document.getElementById("btn-submit-answer");
+const answerPanel = document.getElementById("answer-panel");
+answerPanel.classList.add("hidden");
+if (q.type === "single") {
+// 1-Tap Instant Auto-Grade for single choice!
+submitWrap.classList.add("hidden");
+const list = document.createElement("div");
+list.className = "option-list";
+if (rec && typeof rec.userAnswer === "string" && rec.userAnswer) {
+tempSelectedOptions = [rec.userAnswer];
+}
+(q.options || []).forEach((optText) => {
+const letter = optText.trim().charAt(0).toUpperCase();
+const btn = document.createElement("button");
+btn.type = "button";
+btn.className = "option-item";
+btn.setAttribute("data-letter", letter);
+if (tempSelectedOptions.includes(letter)) {
+btn.classList.add("selected");
+}
+btn.textContent = optText;
+btn.addEventListener("click", () => {
+clearRuntimeError();
+tempSelectedOptions = [letter];
+list.querySelectorAll(".option-item").forEach((el) => el.classList.remove("selected"));
+btn.classList.add("selected");
+const correctLetter = String(q.answer).trim().toUpperCase();
+const isCorrect = letter === correctLetter;
+recordResult(q, isCorrect ? "correct" : "wrong", letter);
+revealAnswerPanel(q, isCorrect ? "correct" : "wrong", letter);
+});
+list.appendChild(btn);
+});
+inputArea.appendChild(list);
+} else if (q.type === "multiple") {
+submitWrap.classList.remove("hidden");
+submitBtn.textContent = "確認多選答案";
+const list = document.createElement("div");
+list.className = "option-list";
+if (rec && Array.isArray(rec.userAnswer)) {
+tempSelectedOptions = [...rec.userAnswer];
+}
+(q.options || []).forEach((optText) => {
+const letter = optText.trim().charAt(0).toUpperCase();
+const btn = document.createElement("button");
+btn.type = "button";
+btn.className = "option-item";
+btn.setAttribute("data-letter", letter);
+if (tempSelectedOptions.includes(letter)) {
+btn.classList.add("selected");
+}
+btn.textContent = optText;
+btn.addEventListener("click", () => {
+if (tempSelectedOptions.includes(letter)) {
+tempSelectedOptions = tempSelectedOptions.filter((x) => x !== letter);
+btn.classList.remove("selected");
+} else {
+tempSelectedOptions.push(letter);
+btn.classList.add("selected");
+}
+});
+list.appendChild(btn);
+});
+inputArea.appendChild(list);
+} else if (q.type === "fill") {
+submitWrap.classList.remove("hidden");
+submitBtn.textContent = "確認填充答案";
+const inp = document.createElement("input");
+inp.type = "text";
+inp.id = "fill-input";
+inp.placeholder = "輸入答案（直接按確認亦可查看標準答案）...";
+if (rec && typeof rec.userAnswer === "string") {
+inp.value = rec.userAnswer;
+}
+inputArea.appendChild(inp);
+} else {
+submitWrap.classList.remove("hidden");
+submitBtn.textContent = q.type === "long" ? "查看評分要點與標準範本" : "查看標準答案";
+const ta = document.createElement("textarea");
+ta.id = "text-input";
+ta.placeholder =
+q.type === "long"
+? "可先在此簡記你的答題重點（選填），再按下方按鈕對照高分範本..."
+: "可先在此輸入簡答草稿（選填），再按下方按鈕對照標準答案...";
+if (rec && typeof rec.userAnswer === "string") {
+ta.value = rec.userAnswer;
+}
+inputArea.appendChild(ta);
+}
+if (rec) {
+revealAnswerPanel(q, rec.status, rec.userAnswer);
+}
+document.getElementById("btn-prev-q").disabled = currentIndex === 0;
+document.getElementById("btn-next-q").disabled = currentIndex >= currentFilteredList.length - 1;
+}
+// ======================================================================
+// 7. GRADING & ANSWER PANEL RENDERING
+// ======================================================================
+function normalizeText(str) {
+return String(str)
+.trim()
+.toLowerCase()
+.replace(/[\s，。、；：「」『』（）()【】[]-_/]/g, "");
+}
+function handleSubmitAnswer() {
+const q = currentFilteredList[currentIndex];
+if (!q) return;
+if (q.type === "multiple") {
+if (tempSelectedOptions.length === 0) {
+showRuntimeError("請至少選擇一個選項", "多選題尚未勾選任何選項", "請點選所有正確選項後再按「確認多選答案」。");
+return;
+}
+clearRuntimeError();
+const chosenSorted = [...tempSelectedOptions].sort().join(",");
+const expectedArr = Array.isArray(q.answer)
+? q.answer.map((x) => String(x).trim().toUpperCase())
+: String(q.answer).split(/[,，\s]+/).map((x) => x.trim().toUpperCase()).filter(Boolean);
+const expectedSorted = [...new Set(expectedArr)].sort().join(",");
+const isCorrect = chosenSorted === expectedSorted;
+recordResult(q, isCorrect ? "correct" : "wrong", [...tempSelectedOptions].sort());
+revealAnswerPanel(q, isCorrect ? "correct" : "wrong", [...tempSelectedOptions].sort());
+} else if (q.type === "fill") {
+clearRuntimeError();
+const val = document.getElementById("fill-input").value.trim();
+const acceptedList = Array.isArray(q.answer) ? q.answer : [q.answer];
+const normUser = normalizeText(val);
+const isCorrect = normUser.length > 0 && acceptedList.some((ans) => normalizeText(ans) === normUser);
+recordResult(q, isCorrect ? "correct" : "wrong", val);
+revealAnswerPanel(q, isCorrect ? "correct" : "wrong", val);
+} else {
+clearRuntimeError();
+const val = document.getElementById("text-input").value.trim();
+const existing = records[q.id];
+const status = existing ? existing.status : "ungraded";
+revealAnswerPanel(q, status, val);
+}
+}
+function recordResult(q, status, userAnswer) {
+const targetCatId = q._catId || (currentMode !== "ALL_WRONG" ? currentMode : "");
+records[q.id] = {
+catId: targetCatId,
+status: status,
+userAnswer: userAnswer,
+updatedAt: new Date().toISOString()
+};
+saveRecordsToStorage();
+renderQuestionPills();
+const statusBadge = document.getElementById("q-status-badge");
+if (status === "correct") {
+statusBadge.className = "badge badge-green";
+statusBadge.textContent = "✓ 已掌握";
+} else if (status === "wrong") {
+statusBadge.className = "badge badge-red";
+statusBadge.textContent = "✗ 錯題本";
+}
+}
+function revealAnswerPanel(q, status, userAnswer) {
+const panel = document.getElementById("answer-panel");
+panel.classList.remove("hidden");
+if (q.type === "single" || q.type === "multiple") {
+const correctSet = Array.isArray(q.answer)
+? q.answer.map((x) => String(x).trim().toUpperCase())
+: [String(q.answer).trim().toUpperCase()];
+const userSet = Array.isArray(userAnswer)
+? userAnswer.map((x) => String(x).trim().toUpperCase())
+: userAnswer
+? [String(userAnswer).trim().toUpperCase()]
+: [];
+document.querySelectorAll("#q-input-area .option-item").forEach((el) => {
+const letter = el.getAttribute("data-letter");
+el.classList.remove("opt-correct", "opt-wrong");
+if (correctSet.includes(letter)) {
+el.classList.add("opt-correct");
+} else if (userSet.includes(letter)) {
+el.classList.add("opt-wrong");
+}
+});
+}
+const resBanner = document.getElementById("sec-result-banner");
+if (status === "correct") {
+resBanner.innerHTML = <span class="badge badge-green" style="font-size:14px;padding:5px 12px;">✅ 答對了！進度已自動儲存</span>;
+} else if (status === "wrong") {
+resBanner.innerHTML = <span class="badge badge-red" style="font-size:14px;padding:5px 12px;">❌ 答錯了，已自動收錄進「錯題本」</span>;
+} else {
+resBanner.innerHTML = <span class="badge badge-warn" style="font-size:14px;padding:5px 12px;">📝 對照下方範本後，點選按鈕標記掌握程度：</span>;
+}
+const stdText = Array.isArray(q.answer) ? q.answer.join("、") : String(q.answer);
+document.getElementById("ans-standard").textContent = stdText;
+const secTerm = document.getElementById("sec-terminology");
+if (q.terminology && String(q.terminology).trim()) {
+secTerm.classList.remove("hidden");
+document.getElementById("ans-terminology").textContent = q.terminology;
+} else {
+secTerm.classList.add("hidden");
+}
+const secRubric = document.getElementById("sec-rubric");
+const ulRubric = document.getElementById("ans-rubric");
+if (Array.isArray(q.markingScheme) && q.markingScheme.length > 0) {
+secRubric.classList.remove("hidden");
+ulRubric.innerHTML = q.markingScheme.map((pt) => <li>${escapeHtml(pt)}</li>).join("");
+} else {
+secRubric.classList.add("hidden");
+}
+const secModel = document.getElementById("sec-model");
+if (q.modelAnswer && String(q.modelAnswer).trim()) {
+secModel.classList.remove("hidden");
+document.getElementById("ans-model").textContent = q.modelAnswer;
+} else {
+secModel.classList.add("hidden");
+}
+document.getElementById("ans-explanation").textContent = q.explanation || "（無額外解析）";
+document.getElementById("ans-unofficial-tag").classList.toggle("hidden", !q.isUnofficial);
+document.getElementById("ans-source-name").textContent = q.sourceName || "";
+const refEl = document.getElementById("ans-ref-link");
+if (q.refUrl && String(q.refUrl).trim()) {
+refEl.href = q.refUrl;
+refEl.textContent = q.refUrl;
+refEl.classList.remove("hidden");
+} else {
+refEl.classList.add("hidden");
+}
+const gradeBar = document.getElementById("self-grade-bar");
+const currentInputVal =
+q.type === "fill"
+? document.getElementById("fill-input").value.trim()
+: q.type === "short" || q.type === "long"
+? document.getElementById("text-input").value.trim()
+: userAnswer;
+gradeBar.innerHTML = <button class="btn btn-success btn-sm" id="btn-mark-correct" type="button">✅ 已掌握（移出錯題）</button> <button class="btn btn-danger btn-sm" id="btn-mark-wrong" type="button">❌ 還不熟（加入錯題）</button>;
+document.getElementById("btn-mark-correct").addEventListener("click", () => {
+recordResult(q, "correct", currentInputVal);
+revealAnswerPanel(q, "correct", currentInputVal);
+});
+document.getElementById("btn-mark-wrong").addEventListener("click", () => {
+recordResult(q, "wrong", currentInputVal);
+revealAnswerPanel(q, "wrong", currentInputVal);
+});
+}
+// ======================================================================
+// 8. ADVANCED BACKUP / RESTORE (TUCKED IN FOOTER DRAWER)
+// ======================================================================
+function exportBackupJson() {
+const payload = {
+app: getConfig("APP_TITLE"),
+storagePrefix: STORAGE_PREFIX,
+exportedAt: new Date().toISOString(),
+records: records
+};
+const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+const url = URL.createObjectURL(blob);
+const a = document.createElement("a");
+a.href = url;
+a.download = ipc_progress_${new Date().toISOString().slice(0, 10)}.json;
+a.click();
+URL.revokeObjectURL(url);
+}
+function importBackupJson(file) {
+const reader = new FileReader();
+reader.onload = function (e) {
+try {
+const parsed = JSON.parse(e.target.result);
+const incoming = parsed.records && typeof parsed.records === "object" ? parsed.records : parsed;
+if (typeof incoming !== "object" || incoming === null || Array.isArray(incoming)) {
+throw new Error("檔案格式不正確");
+}
+records = Object.assign({}, records, incoming);
+saveRecordsToStorage();
+renderDashboard();
+alert("進度紀錄已成功還原！");
+} catch (err) {
+showRuntimeError("還原進度失敗", err.message, "請確認選擇的是先前備份的進度檔案。");
+}
+};
+reader.readAsText(file);
+}
+// ======================================================================
+// 9. EVENT LISTENERS & BOOT
+// ======================================================================
+document.getElementById("btn-home-top").addEventListener("click", renderDashboard);
+document.getElementById("btn-back-dashboard").addEventListener("click", renderDashboard);
+document.getElementById("btn-smart-resume").addEventListener("click", handleSmartResume);
+document.getElementById("btn-review-all-wrong").addEventListener("click", handleReviewAllWrong);
+document.getElementById("btn-export-backup").addEventListener("click", exportBackupJson);
+document.getElementById("btn-import-backup").addEventListener("click", () => {
+document.getElementById("file-import-backup").click();
+});
+document.getElementById("file-import-backup").addEventListener("change", (e) => {
+if (e.target.files && e.target.files[0]) {
+importBackupJson(e.target.files[0]);
+e.target.value = "";
+}
+});
+document.getElementById("btn-reset-all").addEventListener("click", () => {
+if (window.confirm("確定要清空全部作答進度與錯題紀錄嗎？")) {
+records = {};
+saveRecordsToStorage();
+renderDashboard();
+}
+});
+document.getElementById("btn-reset-cat").addEventListener("click", () => {
+if (!currentMode || currentMode === "ALL_WRONG") return;
+if (window.confirm("確定要重置本分類的作答紀錄嗎？")) {
+Object.keys(records).forEach((qid) => {
+if (records[qid] && records[qid].catId === currentMode) {
+delete records[qid];
+}
+});
+saveRecordsToStorage();
+applyFilterAndJumpFirst();
+}
+});
+document.querySelectorAll("#filter-tabs .tab-btn").forEach((btn) => {
+btn.addEventListener("click", () => {
+currentFilter = btn.getAttribute("data-filter");
+updateFilterTabsUI();
+applyFilterAndJumpFirst();
+});
+});
+document.getElementById("btn-show-all-filter").addEventListener("click", () => {
+currentFilter = "all";
+updateFilterTabsUI();
+applyFilterAndJumpFirst();
+});
+document.getElementById("btn-submit-answer").addEventListener("click", handleSubmitAnswer);
+document.getElementById("btn-prev-q").addEventListener("click", () => {
+if (currentIndex > 0) {
+currentIndex--;
+renderCurrentQuestion();
+window.scrollTo({ top: 0, behavior: "smooth" });
+}
+});
+document.getElementById("btn-next-q").addEventListener("click", () => {
+if (currentIndex < currentFilteredList.length - 1) {
+currentIndex++;
+renderCurrentQuestion();
+window.scrollTo({ top: 0, behavior: "smooth" });
+}
+});
+// Boot dashboard immediately, then silently prefetch JSONs in background
+renderDashboard();
+silentPrefetchAllCategories();
+})();
+</script>
 </body>
 </html>
