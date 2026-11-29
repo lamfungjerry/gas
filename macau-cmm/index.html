@@ -3,26 +3,26 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>協和澳門醫學中心｜院感筆試智能題庫</title>
+<title>協和澳門醫學中心｜院感筆試練習</title>
 <style>
 :root {
---bg: #f4f6f9;
+--bg: #f1f5f9;
 --card: #ffffff;
---primary: #0f4c81;
---primary-light: #e8f1fa;
---primary-dark: #093256;
---accent: #0d9488;
---text: #1e293b;
---muted: #64748b;
---border: #e2e8f0;
---success: #15803d;
---success-bg: #dcfce7;
---danger: #b91c1c;
---danger-bg: #fee2e2;
---warn: #b45309;
---warn-bg: #fef3c7;
---radius: 14px;
---shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+--pri: #0f4c81;
+--pri-d: #093256;
+--pri-l: #e0eefb;
+--acc: #0d9488;
+--txt: #0f172a;
+--mut: #64748b;
+--bdr: #e2e8f0;
+--ok: #15803d;
+--ok-bg: #dcfce7;
+--err: #b91c1c;
+--err-bg: #fee2e2;
+--wrn: #b45309;
+--wrn-bg: #fef3c7;
+--rad: 14px;
+--sh: 0 2px 10px rgba(15, 23, 42, 0.06);
 }
 * {
 box-sizing: border-box;
@@ -30,24 +30,23 @@ box-sizing: border-box;
 }
 body {
 margin: 0;
-padding: 0;
 font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
-background-color: var(--bg);
-color: var(--text);
+background: var(--bg);
+color: var(--txt);
 line-height: 1.6;
-padding-bottom: calc(32px + env(safe-area-inset-bottom));
+padding-bottom: calc(36px + env(safe-area-inset-bottom));
 }
 header {
-background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+background: linear-gradient(135deg, var(--pri-d), var(--pri));
 color: #fff;
-padding: 18px 16px 20px;
-box-shadow: 0 2px 12px rgba(9, 50, 86, 0.18);
+padding: 18px 16px;
+box-shadow: 0 2px 12px rgba(9, 50, 86, 0.16);
 }
-.header-inner {
+.wrap {
 max-width: 920px;
 margin: 0 auto;
 }
-.header-top {
+.htop {
 display: flex;
 justify-content: space-between;
 align-items: center;
@@ -57,98 +56,133 @@ header h1 {
 margin: 0;
 font-size: 19px;
 font-weight: 700;
-letter-spacing: 0.3px;
 }
 header p {
-margin: 5px 0 0;
+margin: 4px 0 0;
 font-size: 12.5px;
 opacity: 0.9;
 }
-.container {
-max-width: 920px;
-margin: 0 auto;
+main {
 padding: 16px;
 }
-.ui-error-box {
-background: var(--danger-bg);
-border: 2px solid var(--danger);
-color: #7f1d1d;
-border-radius: var(--radius);
+.sec-head {
+display: flex;
+justify-content: space-between;
+align-items: baseline;
+gap: 8px;
+margin: 20px 0 10px;
+}
+.sec-head:first-child {
+margin-top: 0;
+}
+.sec-title {
+margin: 0;
+font-size: 15px;
+font-weight: 800;
+color: var(--pri-d);
+letter-spacing: 0.3px;
+}
+.sec-sub {
+font-size: 12px;
+color: var(--mut);
+}
+.part1-card {
+background: var(--card);
+border-radius: var(--rad);
 padding: 16px;
-margin-bottom: 16px;
+border: 1px solid var(--bdr);
+box-shadow: var(--sh);
 }
-.ui-error-box h3 {
-margin: 0 0 8px;
-font-size: 16px;
-color: var(--danger);
+.p1-top {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 10px;
 }
-.ui-error-box p {
-margin: 4px 0;
+.p1-big {
+font-size: 22px;
+font-weight: 800;
+color: var(--pri);
+}
+.p1-rate {
 font-size: 14px;
-word-break: break-all;
+font-weight: 700;
+color: var(--txt);
 }
-.ui-error-box code {
-background: rgba(185, 28, 28, 0.1);
-padding: 2px 6px;
-border-radius: 4px;
-font-size: 13px;
-}
-.stats-grid {
-display: grid;
-grid-template-columns: repeat(4, 1fr);
-gap: 10px;
+.pbar {
+width: 100%;
+height: 10px;
+background: #e2e8f0;
+border-radius: 999px;
+overflow: hidden;
 margin-bottom: 14px;
 }
+.pfill {
+height: 100%;
+background: linear-gradient(90deg, var(--pri), var(--acc));
+border-radius: 999px;
+transition: width 0.25s ease;
+}
+.p1-mini-grid {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 8px;
+}
 @media (max-width: 560px) {
-.stats-grid {
+.p1-mini-grid {
 grid-template-columns: repeat(2, 1fr);
 }
 }
-.stat-card {
-background: var(--card);
-border-radius: 12px;
-padding: 12px 10px;
+.mini-box {
+background: #f8fafc;
+border: 1px solid var(--bdr);
+border-radius: 10px;
+padding: 10px 8px;
 text-align: center;
-border: 1px solid var(--border);
-box-shadow: var(--shadow);
 }
-.stat-val {
-font-size: 20px;
+.mini-val {
+font-size: 17px;
 font-weight: 800;
-color: var(--primary);
+color: var(--txt);
 }
-.stat-val.green { color: var(--success); }
-.stat-val.red { color: var(--danger); }
-.stat-label {
-font-size: 12px;
-color: var(--muted);
+.mini-val.ok { color: var(--ok); }
+.mini-val.err { color: var(--err); }
+.mini-val.pri { color: var(--pri); }
+.mini-lbl {
+font-size: 11.5px;
+color: var(--mut);
 margin-top: 2px;
 }
-.quick-actions {
-display: grid;
-grid-template-columns: 1fr 1fr;
+.ever-wrong-bar {
+margin-top: 12px;
+padding-top: 12px;
+border-top: 1px dashed var(--bdr);
+display: flex;
+justify-content: space-between;
+align-items: center;
 gap: 10px;
-margin-bottom: 16px;
+flex-wrap: wrap;
 }
-@media (max-width: 560px) {
-.quick-actions {
-grid-template-columns: 1fr;
-}
+.ever-wrong-text {
+font-size: 13px;
+color: var(--txt);
 }
 .btn {
 display: inline-flex;
 align-items: center;
 justify-content: center;
 gap: 6px;
-padding: 10px 14px;
+padding: 9px 14px;
 border-radius: 10px;
-border: 1px solid var(--border);
+border: 1px solid var(--bdr);
 background: var(--card);
-color: var(--text);
+color: var(--txt);
 font-size: 14px;
 font-weight: 600;
 cursor: pointer;
-transition: all 0.15s ease;
+transition: all 0.14s ease;
 }
 .btn:active {
 transform: scale(0.98);
@@ -158,31 +192,26 @@ opacity: 0.45;
 cursor: not-allowed;
 transform: none;
 }
-.btn-primary {
-background: var(--primary);
+.btn-pri {
+background: var(--pri);
 color: #fff;
-border-color: var(--primary);
+border-color: var(--pri);
 }
-.btn-primary:hover:not(:disabled) {
-background: var(--primary-dark);
+.btn-pri:hover:not(:disabled) {
+background: var(--pri-d);
 }
-.btn-accent {
-background: var(--accent);
+.btn-ok {
+background: var(--ok);
 color: #fff;
-border-color: var(--accent);
+border-color: var(--ok);
 }
-.btn-success {
-background: var(--success);
+.btn-err {
+background: var(--err);
 color: #fff;
-border-color: var(--success);
+border-color: var(--err);
 }
-.btn-danger {
-background: var(--danger);
-color: #fff;
-border-color: var(--danger);
-}
-.btn-outline-danger {
-color: var(--danger);
+.btn-oerr {
+color: var(--err);
 border-color: #fca5a5;
 background: #fff;
 }
@@ -190,146 +219,115 @@ background: #fff;
 padding: 6px 11px;
 font-size: 13px;
 }
-.cat-grid {
+.cgrid {
 display: grid;
 grid-template-columns: repeat(2, 1fr);
 gap: 14px;
 }
 @media (max-width: 720px) {
-.cat-grid {
+.cgrid {
 grid-template-columns: 1fr;
 }
 }
-.cat-card {
+.ccard {
 background: var(--card);
-border-radius: var(--radius);
+border-radius: var(--rad);
 padding: 16px;
-border: 1px solid var(--border);
-box-shadow: var(--shadow);
+border: 1px solid var(--bdr);
+box-shadow: var(--sh);
 display: flex;
 flex-direction: column;
 justify-content: space-between;
-transition: border-color 0.15s ease;
 }
-.cat-card:hover {
-border-color: var(--primary);
-}
-.cat-header {
+.chead {
 display: flex;
 justify-content: space-between;
 align-items: center;
 gap: 8px;
 margin-bottom: 8px;
 }
-.badge {
+.bdg {
 display: inline-block;
 padding: 3px 9px;
 border-radius: 999px;
 font-size: 12px;
 font-weight: 700;
 }
-.badge-blue {
-background: var(--primary-light);
-color: var(--primary);
-}
-.badge-gray {
-background: #f1f5f9;
-color: var(--muted);
-}
-.badge-green {
-background: var(--success-bg);
-color: var(--success);
-}
-.badge-red {
-background: var(--danger-bg);
-color: var(--danger);
-}
-.badge-warn {
-background: var(--warn-bg);
-color: var(--warn);
-}
-.cat-title {
+.b-blue { background: var(--pri-l); color: var(--pri); }
+.b-gray { background: #f1f5f9; color: var(--mut); }
+.b-ok { background: var(--ok-bg); color: var(--ok); }
+.b-err { background: var(--err-bg); color: var(--err); }
+.b-wrn { background: var(--wrn-bg); color: var(--wrn); }
+.ctitle {
 margin: 0 0 6px;
 font-size: 16px;
 font-weight: 700;
-color: var(--text);
 }
-.cat-desc {
+.cdesc {
 margin: 0 0 12px;
 font-size: 13px;
-color: var(--muted);
+color: var(--mut);
 }
-.progress-bar-wrap {
-width: 100%;
-height: 8px;
-background: #e2e8f0;
-border-radius: 999px;
-overflow: hidden;
-margin-bottom: 8px;
-}
-.progress-bar-fill {
-height: 100%;
-background: var(--accent);
-border-radius: 999px;
-transition: width 0.25s ease;
-}
-.cat-metrics {
+.c-mini-stat {
+background: #f8fafc;
+border-radius: 10px;
+padding: 8px 10px;
+font-size: 12px;
+color: var(--mut);
 display: flex;
 justify-content: space-between;
-font-size: 12px;
-color: var(--muted);
+flex-wrap: wrap;
+gap: 6px;
 margin-bottom: 12px;
 }
-.cat-actions {
+.cact {
 display: flex;
 gap: 8px;
-}
-.cat-actions .btn {
-flex: 1;
-}
-.advanced-drawer {
-margin-top: 24px;
-background: var(--card);
-border: 1px solid var(--border);
-border-radius: 12px;
-padding: 12px 14px;
-font-size: 13px;
-color: var(--muted);
-}
-.advanced-drawer summary {
-cursor: pointer;
-font-weight: 600;
-user-select: none;
-}
-.advanced-drawer-body {
-margin-top: 12px;
-padding-top: 12px;
-border-top: 1px solid var(--border);
-display: flex;
 flex-wrap: wrap;
-gap: 8px;
 }
-.loading-card {
+.cact .btn {
+flex: 1;
+min-width: 110px;
+}
+.err-box {
+background: var(--err-bg);
+border: 2px solid var(--err);
+color: #7f1d1d;
+border-radius: var(--rad);
+padding: 14px;
+margin-bottom: 14px;
+}
+.err-box h3 {
+margin: 0 0 6px;
+font-size: 15px;
+color: var(--err);
+}
+.err-box p {
+margin: 4px 0;
+font-size: 13.5px;
+word-break: break-all;
+}
+.lcard {
 background: var(--card);
-border-radius: var(--radius);
-padding: 36px 20px;
+border-radius: var(--rad);
+padding: 32px 20px;
 text-align: center;
-border: 1px solid var(--border);
-box-shadow: var(--shadow);
+border: 1px solid var(--bdr);
+box-shadow: var(--sh);
 }
-.spinner {
-width: 36px;
-height: 36px;
-border: 4px solid var(--primary-light);
-border-top-color: var(--primary);
+.spin {
+width: 34px;
+height: 34px;
+border: 4px solid var(--pri-l);
+border-top-color: var(--pri);
 border-radius: 50%;
-margin: 0 auto 12px;
-animation: spin 0.8s linear infinite;
+margin: 0 auto 10px;
+animation: sp 0.8s linear infinite;
 }
-@keyframes spin {
+@keyframes sp {
 to { transform: rotate(360deg); }
 }
-.practice-topbar {
+.ptop {
 display: flex;
 justify-content: space-between;
 align-items: center;
@@ -337,74 +335,69 @@ gap: 10px;
 flex-wrap: wrap;
 margin-bottom: 12px;
 }
-.filter-tabs {
+.ftabs {
 display: flex;
 gap: 6px;
 flex-wrap: wrap;
 margin-bottom: 12px;
 }
-.tab-btn {
+.tbtn {
 padding: 6px 12px;
 border-radius: 999px;
-border: 1px solid var(--border);
+border: 1px solid var(--bdr);
 background: var(--card);
 font-size: 13px;
 font-weight: 600;
-color: var(--muted);
+color: var(--mut);
 cursor: pointer;
 }
-.tab-btn.active {
-background: var(--primary);
+.tbtn.active {
+background: var(--pri);
 color: #fff;
-border-color: var(--primary);
+border-color: var(--pri);
 }
-.q-pills {
+.pills {
 display: flex;
 flex-wrap: wrap;
 gap: 6px;
 background: var(--card);
 padding: 12px;
-border-radius: var(--radius);
-border: 1px solid var(--border);
+border-radius: var(--rad);
+border: 1px solid var(--bdr);
 margin-bottom: 14px;
 }
-.q-pill {
+.pill {
 min-width: 34px;
 height: 34px;
 padding: 0 6px;
 border-radius: 8px;
-border: 1px solid var(--border);
+border: 1px solid var(--bdr);
 background: #f8fafc;
 font-size: 12.5px;
 font-weight: 700;
-color: var(--text);
 cursor: pointer;
-display: inline-flex;
-align-items: center;
-justify-content: center;
 }
-.q-pill.correct {
-background: var(--success-bg);
+.pill.correct {
+background: var(--ok-bg);
 border-color: #86efac;
-color: var(--success);
+color: var(--ok);
 }
-.q-pill.wrong {
-background: var(--danger-bg);
+.pill.wrong {
+background: var(--err-bg);
 border-color: #fca5a5;
-color: var(--danger);
+color: var(--err);
 }
-.q-pill.current {
-outline: 2.5px solid var(--primary);
-outline-offset: 1px;
+.pill.current {
+outline: 2.5px solid var(--pri);
 }
-.question-card {
+.qcard {
 background: var(--card);
-border-radius: var(--radius);
+border-radius: var(--rad);
 padding: 18px;
-border: 1px solid var(--border);
-box-shadow: var(--shadow);
+border: 1px solid var(--bdr);
+box-shadow: var(--sh);
 }
-.q-meta {
+.qmeta {
 display: flex;
 justify-content: space-between;
 align-items: center;
@@ -412,127 +405,105 @@ flex-wrap: wrap;
 gap: 8px;
 margin-bottom: 12px;
 padding-bottom: 10px;
-border-bottom: 1px solid var(--border);
+border-bottom: 1px solid var(--bdr);
 }
-.q-stem {
+.qstem {
 font-size: 17px;
 font-weight: 600;
-color: var(--text);
 margin: 0 0 16px;
 white-space: pre-line;
 }
-.option-list {
+.olist {
 display: flex;
 flex-direction: column;
 gap: 10px;
 margin-bottom: 14px;
 }
-.option-item {
-display: flex;
-align-items: flex-start;
-gap: 10px;
+.oitem {
 padding: 13px 14px;
 border-radius: 10px;
-border: 1.5px solid var(--border);
+border: 1.5px solid var(--bdr);
 background: #fff;
 cursor: pointer;
 font-size: 15px;
 text-align: left;
-transition: all 0.12s ease;
 }
-.option-item:hover {
-border-color: var(--primary);
-background: #f8fafc;
-}
-.option-item.selected {
-border-color: var(--primary);
-background: var(--primary-light);
+.oitem.selected {
+border-color: var(--pri);
+background: var(--pri-l);
 font-weight: 600;
 }
-.option-item.opt-correct {
-border-color: var(--success);
-background: var(--success-bg);
+.oitem.opt-ok {
+border-color: var(--ok);
+background: var(--ok-bg);
 color: #14532d;
 font-weight: 700;
 }
-.option-item.opt-wrong {
-border-color: var(--danger);
-background: var(--danger-bg);
+.oitem.opt-err {
+border-color: var(--err);
+background: var(--err-bg);
 color: #7f1d1d;
 }
 input[type="text"], textarea {
 width: 100%;
 padding: 12px;
 border-radius: 10px;
-border: 1.5px solid var(--border);
+border: 1.5px solid var(--bdr);
 font-size: 16px;
 font-family: inherit;
-color: var(--text);
-background: #fff;
 margin-bottom: 12px;
-}
-input[type="text"]:focus, textarea:focus {
-outline: none;
-border-color: var(--primary);
 }
 textarea {
 min-height: 100px;
 resize: vertical;
 }
-.answer-panel {
+.apanel {
 margin-top: 16px;
 padding: 16px;
 border-radius: 12px;
 background: #f8fafc;
 border: 1px solid #cbd5e1;
 }
-.answer-section {
+.asec {
 margin-bottom: 14px;
 }
-.answer-section:last-child {
+.asec:last-child {
 margin-bottom: 0;
 }
-.answer-label {
+.albl {
 font-size: 13px;
 font-weight: 800;
-color: var(--primary);
+color: var(--pri);
 margin-bottom: 4px;
 display: block;
 }
-.answer-content {
+.acnt {
 font-size: 14.5px;
-color: var(--text);
 white-space: pre-line;
 }
-.model-box {
+.mbox {
 background: #fff;
-border-left: 4px solid var(--accent);
+border-left: 4px solid var(--acc);
 padding: 12px 14px;
 border-radius: 8px;
 font-size: 14.5px;
 white-space: pre-line;
-border-top: 1px solid var(--border);
-border-right: 1px solid var(--border);
-border-bottom: 1px solid var(--border);
+border: 1px solid var(--bdr);
 }
-.rubric-list {
+.rlist {
 margin: 4px 0 0;
 padding-left: 20px;
 font-size: 14px;
 }
-.rubric-list li {
-margin-bottom: 4px;
-}
-.ref-link {
+.rlink {
 display: inline-block;
 margin-top: 4px;
-color: var(--primary);
+color: var(--pri);
 font-weight: 600;
-text-decoration: underline;
 word-break: break-all;
 font-size: 13.5px;
 }
-.self-grade-bar {
+.sbar {
 display: flex;
 gap: 10px;
 margin-top: 14px;
@@ -540,18 +511,38 @@ padding-top: 14px;
 border-top: 1px dashed #cbd5e1;
 flex-wrap: wrap;
 }
-.self-grade-bar .btn {
+.sbar .btn {
 flex: 1;
 min-width: 140px;
 }
-.nav-footer {
+.nfoot {
 display: flex;
-justify-content: space-between;
 gap: 10px;
 margin-top: 16px;
 }
-.nav-footer .btn {
+.nfoot .btn {
 flex: 1;
+}
+.adv {
+margin-top: 24px;
+background: var(--card);
+border: 1px solid var(--bdr);
+border-radius: 12px;
+padding: 12px 14px;
+font-size: 13px;
+color: var(--mut);
+}
+.adv summary {
+cursor: pointer;
+font-weight: 600;
+}
+.adv-b {
+margin-top: 10px;
+padding-top: 10px;
+border-top: 1px solid var(--bdr);
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
 }
 .hidden {
 display: none !important;
@@ -560,900 +551,797 @@ display: none !important;
 </head>
 <body>
 <header>
-<div class="header-inner">
-<div class="header-top">
+<div class="wrap htop">
 <div>
-<h1 id="app-title">協和澳門醫學中心｜院感筆試智能題庫</h1>
-<p id="app-subtitle">招聘程序編號：CMM-PUMCH-TEM-066（技術管理人員－醫務行政人員［院內感染］）</p>
+<h1 id="app-title">載入中...</h1>
+<p id="app-subtitle"></p>
 </div>
 <button id="btn-home-top" class="btn btn-sm hidden" type="button">返回首頁</button>
 </div>
-</div>
 </header>
-<main class="container">
-<div id="runtime-error-container"></div>
-<!-- VIEW 1: CATEGORY DASHBOARD -->
-<section id="view-dashboard">
-<div class="stats-grid" id="overall-stats"></div>
-<div class="quick-actions">
-<button class="btn btn-accent" id="btn-smart-resume" type="button">⚡ 自動接力練習（下一條未做題）</button>
-<button class="btn btn-outline-danger" id="btn-review-all-wrong" type="button">📕 錯題本集中複習（0 題）</button>
+<main class="wrap">
+<div id="err-box"></div>
+<!-- HOME VIEW: PART 1 + PART 2 -->
+<section id="v-dash">
+<!-- 第一部份：進度，對錯率 -->
+<div class="sec-head">
+<h2 class="sec-title">第一部份 · 總體進度與對錯率</h2>
+<span class="sec-sub">自動儲存本機進度</span>
 </div>
-<div class="cat-grid" id="category-grid"></div>
-<details class="advanced-drawer">
-<summary>⚙️ 進度管理（自動儲存中 · 點此重置或備份紀錄）</summary>
-<p style="margin:8px 0 0;font-size:12.5px;">系統每次作答都會自動儲存進度，無需手動存檔。如需要清空紀錄或更換手機，可使用以下選項：</p>
-<div class="advanced-drawer-body">
-<button class="btn btn-sm btn-outline-danger" id="btn-reset-all" type="button">清空全部作答紀錄</button>
-<button class="btn btn-sm" id="btn-export-backup" type="button">備份紀錄到檔案</button>
-<button class="btn btn-sm" id="btn-import-backup" type="button">從檔案還原紀錄</button>
-<input type="file" id="file-import-backup" accept=".json,application/json" class="hidden" />
+<div class="part1-card">
+<div class="p1-top">
+<div>
+<span class="p1-big" id="p1-progress-text">0 / 120 題</span>
+<span class="bdg b-blue" id="p1-pct-badge" style="margin-left:6px;">0%</span>
+</div>
+<div class="p1-rate" id="p1-accuracy-text">目前對錯率：答對 0% ｜ 答錯 0%</div>
+</div>
+<div class="pbar">
+<div class="pfill" id="p1-progress-bar" style="width:0%"></div>
+</div>
+<div class="p1-mini-grid">
+<div class="mini-box">
+<div class="mini-val pri" id="m-answered">0</div>
+<div class="mini-lbl">已做題數</div>
+</div>
+<div class="mini-box">
+<div class="mini-val ok" id="m-correct">0</div>
+<div class="mini-lbl">現時答對</div>
+</div>
+<div class="mini-box">
+<div class="mini-val err" id="m-wrong">0</div>
+<div class="mini-lbl">現時答錯</div>
+</div>
+<div class="mini-box">
+<div class="mini-val" id="m-unanswered">120</div>
+<div class="mini-lbl">未做題數</div>
+</div>
+</div>
+<div class="ever-wrong-bar">
+<div class="ever-wrong-text">
+📌 <strong>永久錯題紀錄（曾錯過題目）：</strong><span id="ever-wrong-summary">累計 0 題曾錯過</span>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;">
+<button class="btn btn-sm btn-oerr" id="btn-ever-wrong-active" type="button" disabled>重做現時錯題（0）</button>
+<button class="btn btn-sm btn-err" id="btn-ever-wrong-all" type="button" disabled>做返曾錯過題目（0）</button>
+</div>
+</div>
+</div>
+<!-- 第二部份：6大分類 -->
+<div class="sec-head">
+<h2 class="sec-title">第二部份 · 6 大考試分類</h2>
+<span class="sec-sub">點擊「開始」預設接續上次進度</span>
+</div>
+<div class="cgrid" id="cat-grid"></div>
+<details class="adv">
+<summary>⚙️ 紀錄管理（重置進度／保留或清除永久錯題紀錄）</summary>
+<div class="adv-b">
+<button class="btn btn-sm btn-oerr" id="btn-reset-all" type="button">清空全部作答紀錄</button>
+<button class="btn btn-sm" id="btn-exp" type="button">備份紀錄檔案</button>
+<button class="btn btn-sm" id="btn-imp" type="button">還原紀錄檔案</button>
+<input type="file" id="file-imp" accept=".json,application/json" class="hidden" />
 </div>
 </details>
 </section>
-<!-- VIEW 2: LOADING -->
-<section id="view-loading" class="hidden">
-<div class="loading-card">
-<div class="spinner"></div>
-<h3 id="loading-title" style="margin:0 0 6px;">正在準備題目...</h3>
-<p id="loading-path" style="margin:0;color:var(--muted);font-size:13px;"></p>
+<!-- LOADING VIEW -->
+<section id="v-load" class="hidden">
+<div class="lcard">
+<div class="spin"></div>
+<h3 id="load-t" style="margin:0 0 6px">正在載入題目...</h3>
+<p id="load-p" style="margin:0;color:var(--mut);font-size:13px"></p>
 </div>
 </section>
-<!-- VIEW 3: PRACTICE -->
-<section id="view-practice" class="hidden">
-<div class="practice-topbar">
+<!-- PRACTICE VIEW -->
+<section id="v-prac" class="hidden">
+<div class="ptop">
 <div>
-<strong id="practice-cat-title" style="font-size:16px;"></strong>
-<span id="practice-cat-count" class="badge badge-blue" style="margin-left:6px;"></span>
+<strong id="p-title" style="font-size:16px"></strong>
+<span id="p-cnt" class="bdg b-blue" style="margin-left:6px"></span>
 </div>
-<div style="display:flex;gap:8px;">
-<button class="btn btn-sm btn-outline-danger" id="btn-reset-cat" type="button">重置本類</button>
-<button class="btn btn-sm" id="btn-back-dashboard" type="button">返回首頁</button>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn btn-sm btn-oerr" id="btn-reset-cat" type="button">重置本類</button>
+<button class="btn btn-sm" id="btn-back" type="button">返回首頁</button>
 </div>
 </div>
-<div class="filter-tabs" id="filter-tabs">
-<button class="tab-btn active" data-filter="all" type="button">全部題目</button>
-<button class="tab-btn" data-filter="unanswered" type="button">未做</button>
-<button class="tab-btn" data-filter="wrong" type="button">錯題</button>
-<button class="tab-btn" data-filter="correct" type="button">已掌握</button>
+<div class="ftabs" id="ftabs">
+<button class="tbtn active" data-f="all" type="button">全部題目</button>
+<button class="tbtn" data-f="unanswered" type="button">未做</button>
+<button class="tbtn" data-f="wrong" type="button">現時錯題</button>
+<button class="tbtn" data-f="ever_wrong" type="button">曾錯過</button>
+<button class="tbtn" data-f="correct" type="button">已答對</button>
 </div>
-<div class="q-pills" id="q-pills"></div>
-<div id="empty-filter-box" class="loading-card hidden">
-<h3 style="margin:0 0 8px;">此篩選條件下暫無題目</h3>
-<p style="margin:0 0 14px;color:var(--muted);font-size:14px;">你可以切換上方其他篩選標籤，或返回首頁選擇其他分類。</p>
-<button class="btn btn-primary btn-sm" id="btn-show-all-filter" type="button">顯示全部題目</button>
+<div class="pills" id="q-pills"></div>
+<div id="empty-box" class="lcard hidden">
+<h3 style="margin:0 0 8px">此篩選條件下暫無題目</h3>
+<button class="btn btn-pri btn-sm" id="btn-show-all" type="button">顯示全部題目</button>
 </div>
-<div class="question-card" id="question-card">
-<div class="q-meta">
+<div class="qcard" id="q-card">
+<div class="qmeta">
 <div>
-<span class="badge badge-blue" id="q-id-badge"></span>
-<span class="badge badge-gray" id="q-type-badge" style="margin-left:6px;"></span>
+<span class="bdg b-blue" id="q-id"></span>
+<span class="bdg b-gray" id="q-type" style="margin-left:6px"></span>
 </div>
-<span class="badge" id="q-status-badge"></span>
+<span class="bdg" id="q-stat"></span>
 </div>
-<div class="q-stem" id="q-stem"></div>
-<div id="q-input-area"></div>
-<div id="q-submit-wrap" style="margin-top:12px;">
-<button class="btn btn-primary" id="btn-submit-answer" type="button" style="width:100%;">確認答案</button>
+<div class="qstem" id="q-stem"></div>
+<div id="q-in"></div>
+<div id="q-sub-wrap" style="margin-top:12px">
+<button class="btn btn-pri" id="btn-sub" type="button" style="width:100%">確認答案</button>
 </div>
-<div class="answer-panel hidden" id="answer-panel">
-<div class="answer-section" id="sec-result-banner"></div>
-<div class="answer-section">
-<span class="answer-label">【標準答案】</span>
-<div class="answer-content" id="ans-standard"></div>
+<div class="apanel hidden" id="a-panel">
+<div class="asec" id="a-res"></div>
+<div class="asec">
+<span class="albl">【標準答案】</span>
+<div class="acnt" id="a-std"></div>
 </div>
-<div class="answer-section hidden" id="sec-terminology">
-<span class="answer-label">【專業術語對照（港澳先行／內地補充）】</span>
-<div class="answer-content" id="ans-terminology"></div>
+<div class="asec hidden" id="s-term">
+<span class="albl">【專業術語對照（港澳先行／內地補充）】</span>
+<div class="acnt" id="a-term"></div>
 </div>
-<div class="answer-section hidden" id="sec-rubric">
-<span class="answer-label">【評分關鍵要點（Marking Scheme）】</span>
-<ul class="rubric-list" id="ans-rubric"></ul>
+<div class="asec hidden" id="s-rub">
+<span class="albl">【評分關鍵要點（Marking Scheme）】</span>
+<ul class="rlist" id="a-rub"></ul>
 </div>
-<div class="answer-section hidden" id="sec-model">
-<span class="answer-label">【高分回答建議／標準範本】</span>
-<div class="model-box" id="ans-model"></div>
+<div class="asec hidden" id="s-mod">
+<span class="albl">【高分回答建議／標準範本】</span>
+<div class="mbox" id="a-mod"></div>
 </div>
-<div class="answer-section">
-<span class="answer-label">【法規依據與詳細解析】</span>
-<div class="answer-content" id="ans-explanation"></div>
+<div class="asec">
+<span class="albl">【法規依據與詳細解析】</span>
+<div class="acnt" id="a-exp"></div>
 </div>
-<div class="answer-section">
-<span class="answer-label">【官方參考來源與 Ref Link】</span>
-<div id="ans-unofficial-tag" class="hidden" style="margin:4px 0;">
-<span class="badge badge-warn">【註：此題補充參考非澳門／國家官方機構之國際權威臨床指引】</span>
+<div class="asec">
+<span class="albl">【官方參考來源與 Ref Link】</span>
+<div id="a-unoff" class="hidden" style="margin:4px 0">
+<span class="bdg b-wrn">【註：此題補充參考非澳門／國家官方機構之國際權威臨床指引】</span>
 </div>
-<div class="answer-content" id="ans-source-name"></div>
-<a id="ans-ref-link" class="ref-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+<div class="acnt" id="a-src"></div>
+<a id="a-lnk" class="rlink" href="#" target="_blank" rel="noopener noreferrer"></a>
 </div>
-<div class="self-grade-bar" id="self-grade-bar"></div>
+<div class="sbar" id="s-bar"></div>
 </div>
-<div class="nav-footer">
-<button class="btn" id="btn-prev-q" type="button">⬅ 上一題</button>
-<button class="btn btn-primary" id="btn-next-q" type="button">下一題 ➡</button>
+<div class="nfoot">
+<button class="btn" id="btn-prev" type="button">⬅ 上一題</button>
+<button class="btn btn-pri" id="btn-next" type="button">下一題 ➡</button>
 </div>
 </div>
 </section>
 </main>
 <script>
-window.CONFIG = {
-APP_TITLE: "協和澳門醫學中心｜院感筆試智能題庫",
-APP_SUBTITLE: "招聘程序編號：CMM-PUMCH-TEM-066（技術管理人員－醫務行政人員［院內感染］）",
-STORAGE_PREFIX: "cmm_pumch_tem066_ipc_v1",
-FETCH_CACHE_MODE: "no-cache",
-CATEGORIES: [
-{
-id: "cat1",
-code: "分類一",
-title: "澳門醫療法規、協和制度與法定傳染病通報",
-desc: "第2/2004號法律《傳染病防治法》、SSM強制申報指南、第15/2023號法律、第83/2023號批示、個資法",
-targetCount: 25,
-jsonPath: "data/cat1.json"
-},
-{
-id: "cat2",
-code: "分類二",
-title: "醫院感染基礎、標準預防與隔離技術",
-desc: "標準預防核心原則、手部衛生五個時刻、PPE穿脫順序、接觸／飛沫／空氣隔離及負壓病房規範",
-targetCount: 25,
-jsonPath: "data/cat2.json"
-},
-{
-id: "cat3",
-code: "分類三",
-title: "重點部位醫院感染預防與控制（三大導管＋SSI）",
-desc: "CRBSI/CLABSI 集束化干預、CAUTI 導尿管評估、VAP 呼吸機肺炎預防、SSI 圍術期感控",
-targetCount: 20,
-jsonPath: "data/cat3.json"
-},
-{
-id: "cat4",
-code: "分類四",
-title: "多重耐藥菌（MDRO）監測與抗生素管理（ASP）",
-desc: "抗生素管理計劃（ASP）行政協作、MRSA/VRE/CRE/CRAB 主動篩查、隔離解除與耐藥監測",
-targetCount: 20,
-jsonPath: "data/cat4.json"
-},
-{
-id: "cat5",
-code: "分類五",
-title: "院感監測、流行病學調查與暴發（Outbreak）處置",
-desc: "醫院感染診斷界線、現患率調查（PPS）、疑似院感暴發識別與通報時限、三間分佈流調步驟",
-targetCount: 15,
-jsonPath: "data/cat5.json"
-},
-{
-id: "cat6",
-code: "分類六",
-title: "消毒滅菌、職業暴露（針刺傷）及醫療廢物管理",
-desc: "Spaulding 器械分類與滅菌監測、血源性病原體職業暴露與 PEP、澳門醫療廢物分類轉運及培訓",
-targetCount: 15,
-jsonPath: "data/cat6.json"
-}
-]
+window.showFatalConfigError = function (s, k, h) {
+if (document.getElementById("fatal-alert")) return;
+var d = document.createElement("div");
+d.id = "fatal-alert";
+d.style.cssText =
+"position:fixed;inset:0;z-index:999999;background:#b91c1c;color:#fff;" +
+"padding:24px;font-family:system-ui,sans-serif;overflow:auto";
+d.innerHTML =
+"<h2 style='margin:0 0 12px'>設定讀取失敗 (" + s + ")</h2>" +
+"<p><strong>缺失參數：</strong><code>" + k + "</code></p>" +
+"<p><strong>修正位置：</strong>" + h + "</p>";
+document.body.prepend(d);
 };
+window.addEventListener("error", function (e) {
+window.showFatalConfigError("腳本異常", (e && e.message) || "Error", "請檢查 config.js 與 index.html");
+});
+</script>
+<script src="./config.js" onerror="window.showFatalConfigError('前端 config.js 缺失','./config.js','請確認 config.js 已上傳至 GitHub 根目錄')"></script>
+<script>
 (function () {
 "use strict";
-var STORAGE_PREFIX = window.CONFIG.STORAGE_PREFIX;
-var PROGRESS_STORAGE_KEY = STORAGE_PREFIX + "_records";
-var CATEGORIES = window.CONFIG.CATEGORIES;
-var FETCH_CACHE_MODE = window.CONFIG.FETCH_CACHE_MODE;
-var loadedQuestionsByCat = {};
-var records = loadRecordsFromStorage();
-var currentMode = null;
-var currentFilter = "all";
-var currentSourceList = [];
-var currentFilteredList = [];
-var currentIndex = 0;
-var tempSelectedOptions = [];
-function showRuntimeError(title, detail, hint) {
-var container = document.getElementById("runtime-error-container");
-container.innerHTML =
-"<div class="ui-error-box">" +
-"<h3>⚠️ " + escapeHtml(title) + "</h3>" +
-"<p><strong>詳細原因：</strong><code>" + escapeHtml(detail) + "</code></p>" +
-"<p><strong>建議處理：</strong>" + escapeHtml(hint) + "</p>" +
-"</div>";
-window.scrollTo({ top: 0, behavior: "smooth" });
-}
-function clearRuntimeError() {
-document.getElementById("runtime-error-container").innerHTML = "";
-}
-function escapeHtml(str) {
-return String(str)
+const $ = (id) => document.getElementById(id);
+const esc = (s) =>
+String(s)
 .replace(/&/g, "&")
 .replace(/</g, "<")
 .replace(/>/g, ">")
-.replace(/"/g, """)
-.replace(/\x27/g, "'");
+.replace(/"/g, """);
+function getConfig(p) {
+if (typeof window.CONFIG !== "object" || !window.CONFIG) {
+window.showFatalConfigError("前端 config.js 缺失", "window.CONFIG", "請確認 config.js 已正確載入");
+throw new Error("CONFIG_MISSING");
 }
-function loadRecordsFromStorage() {
+const v = p.split(".").reduce((o, k) => (o != null ? o[k] : undefined), window.CONFIG);
+if (v === undefined || v === null || (typeof v === "string" && (!v.trim() || /^(YOUR_|TODO|REPLACE_)|example.com/i.test(v.trim())))) {
+window.showFatalConfigError("前端 config.js 缺失", "CONFIG." + p, "請於 config.js 補上此設定");
+throw new Error("CONFIG." + p);
+}
+return v;
+}
+["APP_TITLE", "APP_SUBTITLE", "STORAGE_PREFIX", "FETCH_CACHE_MODE", "CATEGORIES"].forEach(getConfig);
+const CATS = getConfig("CATEGORIES");
+if (!Array.isArray(CATS) || !CATS.length) {
+window.showFatalConfigError("前端 config.js 缺失", "CONFIG.CATEGORIES", "必須為非空陣列");
+throw new Error("CATEGORIES");
+}
+CATS.forEach((_, i) => ["id", "code", "title", "desc", "targetCount", "jsonPath"].forEach((k) => getConfig(CATEGORIES.${i}.${k})));
+const PREFIX = getConfig("STORAGE_PREFIX");
+const STORE_KEY = ${PREFIX}_records;
+const EVER_WRONG_KEY = ${PREFIX}_ever_wrong;
+const LAST_POS_KEY = ${PREFIX}_last_pos;
+const CACHE_MODE = getConfig("FETCH_CACHE_MODE");
+document.title = getConfig("APP_TITLE");
+$("app-title").textContent = getConfig("APP_TITLE");
+$("app-subtitle").textContent = getConfig("APP_SUBTITLE");
+const cache = {};
+let recMap = {};
+let everWrongMap = {};
+let lastPosMap = {};
+function loadJsonSafe(key, fallback) {
 try {
-var raw = window.localStorage.getItem(PROGRESS_STORAGE_KEY);
-if (!raw) return {};
-var parsed = JSON.parse(raw);
-if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
-return {};
-}
-return parsed;
-} catch (err) {
-return {};
+const raw = localStorage.getItem(key);
+if (!raw) return fallback;
+const parsed = JSON.parse(raw);
+return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : fallback;
+} catch (e) {
+return fallback;
 }
 }
-function saveRecordsToStorage() {
-try {
-window.localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(records));
-} catch (err) {
-showRuntimeError(
-"自動儲存進度失敗 (localStorage)",
-err.message,
-"可能因私人瀏覽模式或本機儲存空間已滿。"
-);
-}
-}
-async function fetchCategoryJson(cat) {
-if (Array.isArray(loadedQuestionsByCat[cat.id])) {
-return loadedQuestionsByCat[cat.id];
-}
-var response = await fetch(cat.jsonPath, { cache: FETCH_CACHE_MODE });
-if (!response.ok) {
-throw new Error("HTTP " + response.status + " (" + cat.jsonPath + ")");
-}
-var rawJson = await response.json();
-var questions = Array.isArray(rawJson) ? rawJson : rawJson.questions;
-if (!Array.isArray(questions) || questions.length === 0) {
-throw new Error("題庫內容為空 (" + cat.jsonPath + ")");
-}
-questions.forEach(function (q, i) {
-if (!q.id || !q.type || !q.question) {
-throw new Error("第 " + (i + 1) + " 題缺少必要欄位");
-}
-q._catId = cat.id;
-});
-loadedQuestionsByCat[cat.id] = questions;
-return questions;
-}
-function silentPrefetchAllCategories() {
-CATEGORIES.forEach(function (cat) {
-fetchCategoryJson(cat).catch(function () {});
-});
-}
-function switchView(viewName) {
-document.getElementById("view-dashboard").classList.toggle("hidden", viewName !== "dashboard");
-document.getElementById("view-loading").classList.toggle("hidden", viewName !== "loading");
-document.getElementById("view-practice").classList.toggle("hidden", viewName !== "practice");
-document.getElementById("btn-home-top").classList.toggle("hidden", viewName === "dashboard");
-}
-function computeCategoryStats(cat) {
-var targetTotal = Number(cat.targetCount);
-var catRecords = Object.values(records).filter(function (r) {
-return r && r.catId === cat.id;
-});
-var answered = catRecords.length;
-var correct = catRecords.filter(function (r) {
-return r.status === "correct";
-}).length;
-var wrong = catRecords.filter(function (r) {
-return r.status === "wrong";
-}).length;
-var accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
-var completion = targetTotal > 0 ? Math.min(100, Math.round((answered / targetTotal) * 100)) : 0;
-return {
-targetTotal: targetTotal,
-answered: answered,
-correct: correct,
-wrong: wrong,
-accuracy: accuracy,
-completion: completion
+recMap = loadJsonSafe(STORE_KEY, {});
+everWrongMap = loadJsonSafe(EVER_WRONG_KEY, {});
+lastPosMap = loadJsonSafe(LAST_POS_KEY, {});
+Object.keys(recMap).forEach((qid) => {
+if (recMap[qid] && recMap[qid].status === "wrong" && !everWrongMap[qid]) {
+everWrongMap[qid] = {
+catId: recMap[qid].catId || "",
+firstWrongAt: recMap[qid].updatedAt || new Date().toISOString(),
+fixed: false
 };
 }
-function renderDashboard() {
-clearRuntimeError();
-currentMode = null;
-switchView("dashboard");
-var grandTarget = 0;
-var grandAnswered = 0;
-var grandCorrect = 0;
-var grandWrong = 0;
-CATEGORIES.forEach(function (cat) {
-var st = computeCategoryStats(cat);
-grandTarget += st.targetTotal;
-grandAnswered += st.answered;
-grandCorrect += st.correct;
-grandWrong += st.wrong;
 });
-var grandAcc = grandAnswered > 0 ? Math.round((grandCorrect / grandAnswered) * 100) : 0;
-document.getElementById("overall-stats").innerHTML =
-"<div class="stat-card"><div class="stat-val">" + grandAnswered + " / " + grandTarget + "</div><div class="stat-label">總練習進度</div></div>" +
-"<div class="stat-card"><div class="stat-val green">" + grandCorrect + "</div><div class="stat-label">已掌握（對）</div></div>" +
-"<div class="stat-card"><div class="stat-val red">" + grandWrong + "</div><div class="stat-label">錯題本</div></div>" +
-"<div class="stat-card"><div class="stat-val">" + grandAcc + "%</div><div class="stat-label">正確率</div></div>";
-var wrongBtn = document.getElementById("btn-review-all-wrong");
-wrongBtn.textContent = "📕 錯題本集中複習（" + grandWrong + " 題）";
-wrongBtn.disabled = grandWrong === 0;
-var resumeBtn = document.getElementById("btn-smart-resume");
-if (grandAnswered === 0) {
-resumeBtn.textContent = "⚡ 立即開始練習（由第 1 題起）";
-} else if (grandAnswered >= grandTarget) {
-resumeBtn.textContent = "🎉 全部已完成！點擊自由溫習";
-} else {
-resumeBtn.textContent = "⚡ 自動接力練習（繼續第 " + (grandAnswered + 1) + " 題）";
-}
-var grid = document.getElementById("category-grid");
-grid.innerHTML = "";
-CATEGORIES.forEach(function (cat) {
-var st = computeCategoryStats(cat);
-var statusBadge = "<span class="badge badge-gray">未開始</span>";
-if (st.answered >= st.targetTotal && st.targetTotal > 0) {
-statusBadge = "<span class="badge badge-green">已完成 🎉</span>";
-} else if (st.answered > 0) {
-statusBadge = "<span class="badge badge-blue">進行中 (" + st.answered + "/" + st.targetTotal + ")</span>";
-}
-var card = document.createElement("div");
-card.className = "cat-card";
-card.innerHTML =
-"<div>" +
-"<div class="cat-header">" +
-"<span class="badge badge-blue">" + escapeHtml(cat.code) + " · " + st.targetTotal + " 題</span>" +
-statusBadge +
-"</div>" +
-"<h3 class="cat-title">" + escapeHtml(cat.title) + "</h3>" +
-"<p class="cat-desc">" + escapeHtml(cat.desc) + "</p>" +
-"</div>" +
-"<div>" +
-"<div class="progress-bar-wrap">" +
-"<div class="progress-bar-fill" style="width:" + st.completion + "%"></div>" +
-"</div>" +
-"<div class="cat-metrics">" +
-"<span>已做：<strong>" + st.answered + "/" + st.targetTotal + "</strong></span>" +
-"<span style="color:var(--success);">對：<strong>" + st.correct + "</strong></span>" +
-"<span style="color:var(--danger);">錯：<strong>" + st.wrong + "</strong></span>" +
-"<span>正確率：<strong>" + st.accuracy + "%</strong></span>" +
-"</div>" +
-"<div class="cat-actions">" +
-"<button class="btn btn-primary btn-sm" data-open-cat="" + escapeHtml(cat.id) + "" data-mode="all" type="button">" +
-(st.answered > 0 ? "繼續練習" : "開始練習") +
-"</button>" +
-(st.wrong > 0
-? "<button class="btn btn-outline-danger btn-sm" data-open-cat="" + escapeHtml(cat.id) + "" data-mode="wrong" type="button">重練錯題 (" + st.wrong + ")</button>"
-: "") +
-"</div>" +
-"</div>";
-grid.appendChild(card);
-});
-grid.querySelectorAll("[data-open-cat]").forEach(function (btn) {
-btn.addEventListener("click", function () {
-var catId = btn.getAttribute("data-open-cat");
-var mode = btn.getAttribute("data-mode");
-openCategoryPractice(catId, mode);
-});
-});
-}
-async function openCategoryPractice(catId, initialFilter) {
-clearRuntimeError();
-var cat = CATEGORIES.find(function (c) {
-return c.id === catId;
-});
-if (!cat) {
-showRuntimeError("找不到指定分類", "catId=" + catId, "請重新整理頁面。");
-return;
-}
-if (!Array.isArray(loadedQuestionsByCat[catId])) {
-switchView("loading");
-document.getElementById("loading-title").textContent = "正在打開「" + cat.code + "：" + cat.title + "」...";
-document.getElementById("loading-path").textContent = "讀取路徑：" + cat.jsonPath;
+function persistAllState() {
 try {
-await fetchCategoryJson(cat);
-} catch (err) {
-switchView("dashboard");
-showRuntimeError(
-"無法打開「" + cat.code + "」題庫",
-err.message,
-"請確認 GitHub 倉庫的 data 資料夾內已上傳 " + cat.jsonPath + " 檔案。"
+localStorage.setItem(STORE_KEY, JSON.stringify(recMap));
+localStorage.setItem(EVER_WRONG_KEY, JSON.stringify(everWrongMap));
+localStorage.setItem(LAST_POS_KEY, JSON.stringify(lastPosMap));
+} catch (e) {
+showErr("儲存進度失敗", e.message, "請勿使用無痕模式或檢查瀏覽器儲存空間。");
+}
+}
+persistAllState();
+let mode = null;
+let flt = "all";
+let srcList = [];
+let fltList = [];
+let idx = 0;
+let sel = [];
+const showErr = (t, d, h) => {
+$("err-box").innerHTML = <div class="err-box"><h3>⚠️ ${esc(t)}</h3><p><strong>原因：</strong><code>${esc(d)}</code></p><p><strong>處理：</strong>${esc(h)}</p></div>;
+window.scrollTo({ top: 0, behavior: "smooth" });
+};
+const clrErr = () => {
+$("err-box").innerHTML = "";
+};
+const view = (v) => {
+$("v-dash").classList.toggle("hidden", v !== "dash");
+$("v-load").classList.toggle("hidden", v !== "load");
+$("v-prac").classList.toggle("hidden", v !== "prac");
+$("btn-home-top").classList.toggle("hidden", v === "dash");
+};
+async function loadCat(c) {
+if (Array.isArray(cache[c.id])) return cache[c.id];
+const res = await fetch(c.jsonPath, { cache: CACHE_MODE });
+if (!res.ok) throw new Error(HTTP ${res.status} (${c.jsonPath}));
+const j = await res.json();
+const arr = Array.isArray(j) ? j : j.questions;
+if (!Array.isArray(arr) || !arr.length) throw new Error(題庫為空 (${c.jsonPath}));
+arr.forEach((q) => {
+q._cid = c.id;
+});
+cache[c.id] = arr;
+return arr;
+}
+function catStat(c) {
+const tot = Number(c.targetCount);
+const list = Object.values(recMap).filter((r) => r && r.catId === c.id);
+const ans = list.length;
+const ok = list.filter((r) => r.status === "correct").length;
+const wr = list.filter((r) => r.status === "wrong").length;
+const everWr = Object.keys(everWrongMap).filter((qid) => everWrongMap[qid] && everWrongMap[qid].catId === c.id).length;
+const okRate = ans > 0 ? Math.round((ok / ans) * 100) : 0;
+const errRate = ans > 0 ? Math.round((wr / ans) * 100) : 0;
+const pct = tot > 0 ? Math.min(100, Math.round((ans / tot) * 100)) : 0;
+const lastIdx = typeof lastPosMap[c.id] === "number" ? lastPosMap[c.id] : -1;
+return { tot, ans, ok, wr, everWr, okRate, errRate, pct, lastIdx };
+}
+function renderDash() {
+clrErr();
+mode = null;
+view("dash");
+let gT = 0;
+let gA = 0;
+let gO = 0;
+let gW = 0;
+const gEverWr = Object.keys(everWrongMap).length;
+CATS.forEach((c) => {
+const s = catStat(c);
+gT += s.tot;
+gA += s.ans;
+gO += s.ok;
+gW += s.wr;
+});
+const gUnans = Math.max(0, gT - gA);
+const gPct = gT > 0 ? Math.min(100, Math.round((gA / gT) * 100)) : 0;
+const okPct = gA > 0 ? Math.round((gO / gA) * 100) : 0;
+const errPct = gA > 0 ? Math.round((gW / gA) * 100) : 0;
+$("p1-progress-text").textContent = ${gA} / ${gT} 題;
+$("p1-pct-badge").textContent = ${gPct}%;
+$("p1-progress-bar").style.width = ${gPct}%;
+$("p1-accuracy-text").textContent = 對錯率：答對 ${okPct}% ｜ 答錯 ${errPct}%;
+$("m-answered").textContent = String(gA);
+$("m-correct").textContent = String(gO);
+$("m-wrong").textContent = String(gW);
+$("m-unanswered").textContent = String(gUnans);
+const fixedCnt = Object.values(everWrongMap).filter((x) => x && x.fixed).length;
+$("ever-wrong-summary").textContent = 累計 ${gEverWr} 題曾錯過（現已答對修正 ${fixedCnt} 題）;
+const btnActWr = $("btn-ever-wrong-active");
+btnActWr.textContent = 重做現時錯題（${gW}）;
+btnActWr.disabled = gW === 0;
+const btnEverAll = $("btn-ever-wrong-all");
+btnEverAll.textContent = 做返曾錯過題目（${gEverWr}）;
+btnEverAll.disabled = gEverWr === 0;
+const g = $("cat-grid");
+g.innerHTML = "";
+CATS.forEach((c) => {
+const s = catStat(c);
+const hasSavedPos = s.lastIdx >= 0;
+const bdg =
+s.ans >= s.tot && s.tot > 0
+? <span class="bdg b-ok">已完成</span>
+: s.ans > 0 || hasSavedPos
+? <span class="bdg b-blue">做到第 ${Math.min(s.tot, s.lastIdx + 1)} 題</span>
+: <span class="bdg b-gray">未開始</span>;
+const el = document.createElement("div");
+el.className = "ccard";
+el.innerHTML = <div> <div class="chead"> <span class="bdg b-blue">${esc(c.code)} · ${s.tot} 題</span> ${bdg} </div> <h3 class="ctitle">${esc(c.title)}</h3> <p class="cdesc">${esc(c.desc)}</p> </div> <div> <div class="pbar"><div class="pfill" style="width:${s.pct}%"></div></div> <div class="c-mini-stat"> <span>進度：<strong>${s.ans}/${s.tot}</strong> (${s.pct}%)</span> <span>對錯率：<strong>${s.okRate}%對 / ${s.errRate}%錯</strong></span> <span>曾錯：<strong>${s.everWr}</strong></span> </div> <div class="cact"> <button class="btn btn-pri btn-sm" data-c="${esc(c.id)}" data-f="all" type="button"> ${hasSavedPos || s.ans > 0 ?開始（接續第 {Math.min(s.tot, Math.max(0, s.lastIdx) + 1)} 題）` : "開始"}
+</button>
+${
+s.wr > 0
+? `<button class="btn btn-oerr btn-sm" data-c="${esc(c.id)}" data-f="wrong" type="button">做錯題 ({s.wr})</button>: s.everWr > 0 ?<button class="btn btn-sm" data-c="${esc(c.id)}" data-f="ever_wrong" type="button">曾錯過 (${s.everWr})</button>: "" } </div> </div>;
+g.appendChild(el);
+});
+g.querySelectorAll("[data-c]").forEach((b) =>
+b.addEventListener("click", () => openCat(b.getAttribute("data-c"), b.getAttribute("data-f")))
 );
-return;
 }
-}
-currentMode = catId;
-currentFilter = initialFilter;
-currentSourceList = loadedQuestionsByCat[catId];
-switchView("practice");
-document.getElementById("practice-cat-title").textContent = cat.code + "：" + cat.title;
-document.getElementById("practice-cat-count").textContent = "共 " + currentSourceList.length + " 題";
-document.getElementById("filter-tabs").classList.remove("hidden");
-document.getElementById("btn-reset-cat").classList.remove("hidden");
-updateFilterTabsUI();
-applyFilterAndJumpFirst();
-}
-async function handleSmartResume() {
-clearRuntimeError();
-for (var i = 0; i < CATEGORIES.length; i++) {
-var cat = CATEGORIES[i];
-var st = computeCategoryStats(cat);
-if (st.answered < st.targetTotal) {
-await openCategoryPractice(cat.id, "all");
-return;
-}
-}
-await openCategoryPractice(CATEGORIES[0].id, "all");
-}
-async function handleReviewAllWrong() {
-clearRuntimeError();
-var wrongIds = Object.keys(records).filter(function (qid) {
-return records[qid] && records[qid].status === "wrong";
-});
-if (wrongIds.length === 0) return;
-var neededCatIds = [];
-wrongIds.forEach(function (qid) {
-var cid = records[qid].catId;
-if (cid && neededCatIds.indexOf(cid) === -1) neededCatIds.push(cid);
-});
-var uncachedCats = CATEGORIES.filter(function (c) {
-return neededCatIds.indexOf(c.id) !== -1 && !Array.isArray(loadedQuestionsByCat[c.id]);
-});
-if (uncachedCats.length > 0) {
-switchView("loading");
-document.getElementById("loading-title").textContent = "正在整理全部錯題...";
-document.getElementById("loading-path").textContent = "正在讀取 " + uncachedCats.length + " 個分類題庫";
+async function openCat(cid, f) {
+clrErr();
+const c = CATS.find((x) => x.id === cid);
+if (!c) return;
+if (!Array.isArray(cache[cid])) {
+view("load");
+$("load-t").textContent = 正在載入「${c.code}：${c.title}」...;
+$("load-p").textContent = "首次載入後會自動快取";
 try {
-await Promise.all(uncachedCats.map(function (c) {
-return fetchCategoryJson(c);
-}));
-} catch (err) {
-switchView("dashboard");
-showRuntimeError("整理錯題時讀取題庫失敗", err.message, "請確認所有分類 JSON 檔案均已上傳。");
+await loadCat(c);
+} catch (e) {
+view("dash");
+showErr(無法載入「${c.code}」, e.message, 請確認 GitHub 已上傳 ${c.jsonPath});
 return;
 }
 }
-var combinedWrongQuestions = [];
-CATEGORIES.forEach(function (cat) {
-var qList = loadedQuestionsByCat[cat.id] || [];
-qList.forEach(function (q) {
-if (records[q.id] && records[q.id].status === "wrong") {
-combinedWrongQuestions.push(q);
+mode = cid;
+flt = f || "all";
+srcList = cache[cid];
+view("prac");
+$("p-title").textContent = ${c.code}：${c.title};
+$("p-cnt").textContent = 共 ${srcList.length} 題;
+$("ftabs").classList.remove("hidden");
+$("btn-reset-cat").classList.remove("hidden");
+updTabs();
+applyFlt(true);
+}
+async function openSpecialWrongQueue(queueType) {
+clrErr();
+const targetIds =
+queueType === "EVER_WRONG"
+? Object.keys(everWrongMap)
+: Object.keys(recMap).filter((qid) => recMap[qid] && recMap[qid].status === "wrong");
+if (!targetIds.length) return;
+const neededCatIds = [
+...new Set(
+targetIds
+.map((qid) => (everWrongMap[qid] && everWrongMap[qid].catId) || (recMap[qid] && recMap[qid].catId) || "")
+.filter(Boolean)
+)
+];
+const uncached = CATS.filter((c) => neededCatIds.includes(c.id) && !Array.isArray(cache[c.id]));
+if (uncached.length) {
+view("load");
+$("load-t").textContent = queueType === "EVER_WRONG" ? "正在載入曾錯過題目..." : "正在載入現時錯題...";
+$("load-p").textContent = 讀取 ${uncached.length} 個分類題庫;
+try {
+await Promise.all(uncached.map(loadCat));
+} catch (e) {
+view("dash");
+showErr("載入錯題失敗", e.message, "請確認所有分類 JSON 檔案均已上傳");
+return;
+}
+}
+const merged = [];
+const seen = new Set();
+CATS.forEach((c) => {
+(cache[c.id] || []).forEach((q) => {
+if (targetIds.includes(q.id) && !seen.has(q.id)) {
+seen.add(q.id);
+merged.push(q);
 }
 });
 });
-currentMode = "ALL_WRONG";
-currentFilter = "all";
-currentSourceList = combinedWrongQuestions;
-switchView("practice");
-document.getElementById("practice-cat-title").textContent = "📕 全庫錯題集中複習";
-document.getElementById("practice-cat-count").textContent = "共 " + currentSourceList.length + " 題待攻克";
-document.getElementById("filter-tabs").classList.add("hidden");
-document.getElementById("btn-reset-cat").classList.add("hidden");
-applyFilterAndJumpFirst();
+mode = queueType;
+flt = "all";
+srcList = merged;
+view("prac");
+$("p-title").textContent = queueType === "EVER_WRONG" ? "📌 永久紀錄：曾錯過題目複習" : "❌ 現時錯題重做";
+$("p-cnt").textContent = 共 ${srcList.length} 題;
+$("ftabs").classList.add("hidden");
+$("btn-reset-cat").classList.add("hidden");
+applyFlt(false);
 }
-function updateFilterTabsUI() {
-document.querySelectorAll("#filter-tabs .tab-btn").forEach(function (btn) {
-btn.classList.toggle("active", btn.getAttribute("data-filter") === currentFilter);
-});
+function updTabs() {
+document.querySelectorAll("#ftabs .tbtn").forEach((b) => b.classList.toggle("active", b.getAttribute("data-f") === flt));
 }
-function applyFilterAndJumpFirst() {
-currentFilteredList = currentSourceList.filter(function (q) {
-var rec = records[q.id];
-if (currentMode === "ALL_WRONG") return true;
-if (currentFilter === "unanswered") return !rec;
-if (currentFilter === "wrong") return rec && rec.status === "wrong";
-if (currentFilter === "correct") return rec && rec.status === "correct";
+function applyFlt(useSavedPosition) {
+fltList = srcList.filter((q) => {
+const r = recMap[q.id];
+if (mode === "EVER_WRONG" || mode === "CURRENT_WRONG") return true;
+if (flt === "unanswered") return !r;
+if (flt === "wrong") return r && r.status === "wrong";
+if (flt === "ever_wrong") return Boolean(everWrongMap[q.id]);
+if (flt === "correct") return r && r.status === "correct";
 return true;
 });
-renderQuestionPills();
-if (currentFilteredList.length === 0) {
-document.getElementById("empty-filter-box").classList.remove("hidden");
-document.getElementById("question-card").classList.add("hidden");
+if (!fltList.length) {
+renderPills();
+$("empty-box").classList.remove("hidden");
+$("q-card").classList.add("hidden");
 return;
 }
-document.getElementById("empty-filter-box").classList.add("hidden");
-document.getElementById("question-card").classList.remove("hidden");
-if (currentMode !== "ALL_WRONG" && currentFilter === "all") {
-var firstUnansweredIdx = currentFilteredList.findIndex(function (q) {
-return !records[q.id];
-});
-currentIndex = firstUnansweredIdx >= 0 ? firstUnansweredIdx : 0;
+$("empty-box").classList.add("hidden");
+$("q-card").classList.remove("hidden");
+if (useSavedPosition && mode && mode !== "EVER_WRONG" && mode !== "CURRENT_WRONG" && flt === "all") {
+const savedIdx = typeof lastPosMap[mode] === "number" ? lastPosMap[mode] : -1;
+if (savedIdx >= 0 && savedIdx < fltList.length) {
+idx = savedIdx;
 } else {
-currentIndex = 0;
+const firstUnans = fltList.findIndex((q) => !recMap[q.id]);
+idx = firstUnans >= 0 ? firstUnans : 0;
 }
-renderCurrentQuestion();
+} else {
+idx = 0;
 }
-function renderQuestionPills() {
-var pillsWrap = document.getElementById("q-pills");
-pillsWrap.innerHTML = "";
-currentFilteredList.forEach(function (q, idx) {
-var originalNum = currentSourceList.findIndex(function (item) {
-return item.id === q.id;
-}) + 1;
-var rec = records[q.id];
-var pill = document.createElement("button");
-pill.type = "button";
-pill.className = "q-pill";
-if (rec && rec.status === "correct") pill.classList.add("correct");
-if (rec && rec.status === "wrong") pill.classList.add("wrong");
-if (idx === currentIndex) pill.classList.add("current");
-pill.textContent = currentMode === "ALL_WRONG" ? q.id : String(originalNum);
-pill.title = q.id;
-pill.addEventListener("click", function () {
-currentIndex = idx;
-renderCurrentQuestion();
+renderQ();
+}
+function saveCurrentPositionIfCategory() {
+if (mode && mode !== "EVER_WRONG" && mode !== "CURRENT_WRONG" && flt === "all") {
+lastPosMap[mode] = idx;
+persistAllState();
+}
+}
+function renderPills() {
+const w = $("q-pills");
+w.innerHTML = "";
+fltList.forEach((q, i) => {
+const n = srcList.findIndex((x) => x.id === q.id) + 1;
+const r = recMap[q.id];
+const b = document.createElement("button");
+b.type = "button";
+b.className = "pill";
+if (r && r.status === "correct") b.classList.add("correct");
+if (r && r.status === "wrong") b.classList.add("wrong");
+if (i === idx) b.classList.add("current");
+b.textContent = mode === "EVER_WRONG" || mode === "CURRENT_WRONG" ? q.id : String(n);
+b.addEventListener("click", () => {
+idx = i;
+saveCurrentPositionIfCategory();
+renderQ();
 });
-pillsWrap.appendChild(pill);
+w.appendChild(b);
 });
 }
-function getTypeLabel(type) {
-var map = {
-single: "單選題（點選即自動批改）",
+function renderQ() {
+renderPills();
+saveCurrentPositionIfCategory();
+const q = fltList[idx];
+const r = recMap[q.id];
+const everTag = everWrongMap[q.id] ? " · 曾錯過" : "";
+sel = [];
+$("q-id").textContent = ${q.id}（第 ${idx + 1} / ${fltList.length} 題）;
+const tmap = {
+single: "單選題（點選即批改）",
 multiple: "多選題",
 fill: "填充題",
 short: "簡答題",
-long: "長答題（含高分範本）"
+long: "長答題（含範本）"
 };
-return map[type] ? map[type] : type;
-}
-function renderCurrentQuestion() {
-renderQuestionPills();
-var q = currentFilteredList[currentIndex];
-var rec = records[q.id];
-tempSelectedOptions = [];
-document.getElementById("q-id-badge").textContent = q.id + "（第 " + (currentIndex + 1) + " / " + currentFilteredList.length + " 題）";
-document.getElementById("q-type-badge").textContent = getTypeLabel(q.type);
-var statusBadge = document.getElementById("q-status-badge");
-if (!rec) {
-statusBadge.className = "badge badge-gray";
-statusBadge.textContent = "未作答";
-} else if (rec.status === "correct") {
-statusBadge.className = "badge badge-green";
-statusBadge.textContent = "✓ 已掌握";
+$("q-type").textContent = tmap[q.type] || q.type;
+const sb = $("q-stat");
+if (!r) {
+sb.className = "bdg b-gray";
+sb.textContent = 未作答${everTag};
+} else if (r.status === "correct") {
+sb.className = "bdg b-ok";
+sb.textContent = ✓ 已答對${everTag};
 } else {
-statusBadge.className = "badge badge-red";
-statusBadge.textContent = "✗ 錯題本";
+sb.className = "bdg b-err";
+sb.textContent = ✗ 現時答錯${everTag};
 }
-document.getElementById("q-stem").textContent = q.question;
-var inputArea = document.getElementById("q-input-area");
-inputArea.innerHTML = "";
-var submitWrap = document.getElementById("q-submit-wrap");
-var submitBtn = document.getElementById("btn-submit-answer");
-var answerPanel = document.getElementById("answer-panel");
-answerPanel.classList.add("hidden");
+$("q-stem").textContent = q.question;
+const ia = $("q-in");
+ia.innerHTML = "";
+$("a-panel").classList.add("hidden");
+if (q.type === "single" || q.type === "multiple") {
+$("q-sub-wrap").classList.toggle("hidden", q.type === "single");
+$("btn-sub").textContent = "確認多選答案";
+if (r && r.userAnswer) sel = Array.isArray(r.userAnswer) ? [...r.userAnswer] : [r.userAnswer];
+const ol = document.createElement("div");
+ol.className = "olist";
+(q.options || []).forEach((opt) => {
+const L = opt.trim().charAt(0).toUpperCase();
+const b = document.createElement("button");
+b.type = "button";
+b.className = "oitem";
+b.setAttribute("data-l", L);
+if (sel.includes(L)) b.classList.add("selected");
+b.textContent = opt;
+b.addEventListener("click", () => {
+clrErr();
 if (q.type === "single") {
-submitWrap.classList.add("hidden");
-var list = document.createElement("div");
-list.className = "option-list";
-if (rec && typeof rec.userAnswer === "string" && rec.userAnswer) {
-tempSelectedOptions = [rec.userAnswer];
-}
-(q.options || []).forEach(function (optText) {
-var letter = optText.trim().charAt(0).toUpperCase();
-var btn = document.createElement("button");
-btn.type = "button";
-btn.className = "option-item";
-btn.setAttribute("data-letter", letter);
-if (tempSelectedOptions.indexOf(letter) !== -1) {
-btn.classList.add("selected");
-}
-btn.textContent = optText;
-btn.addEventListener("click", function () {
-clearRuntimeError();
-tempSelectedOptions = [letter];
-list.querySelectorAll(".option-item").forEach(function (el) {
-el.classList.remove("selected");
-});
-btn.classList.add("selected");
-var correctLetter = String(q.answer).trim().toUpperCase();
-var isCorrect = letter === correctLetter;
-recordResult(q, isCorrect ? "correct" : "wrong", letter);
-revealAnswerPanel(q, isCorrect ? "correct" : "wrong", letter);
-});
-list.appendChild(btn);
-});
-inputArea.appendChild(list);
-} else if (q.type === "multiple") {
-submitWrap.classList.remove("hidden");
-submitBtn.textContent = "確認多選答案";
-var mList = document.createElement("div");
-mList.className = "option-list";
-if (rec && Array.isArray(rec.userAnswer)) {
-tempSelectedOptions = rec.userAnswer.slice();
-}
-(q.options || []).forEach(function (optText) {
-var letter = optText.trim().charAt(0).toUpperCase();
-var btn = document.createElement("button");
-btn.type = "button";
-btn.className = "option-item";
-btn.setAttribute("data-letter", letter);
-if (tempSelectedOptions.indexOf(letter) !== -1) {
-btn.classList.add("selected");
-}
-btn.textContent = optText;
-btn.addEventListener("click", function () {
-var pos = tempSelectedOptions.indexOf(letter);
-if (pos !== -1) {
-tempSelectedOptions.splice(pos, 1);
-btn.classList.remove("selected");
+sel = [L];
+ol.querySelectorAll(".oitem").forEach((x) => x.classList.remove("selected"));
+b.classList.add("selected");
+const ok = L === String(q.answer).trim().toUpperCase();
+setRec(q, ok ? "correct" : "wrong", L);
+showAns(q, ok ? "correct" : "wrong", L);
 } else {
-tempSelectedOptions.push(letter);
-btn.classList.add("selected");
+if (sel.includes(L)) {
+sel = sel.filter((x) => x !== L);
+b.classList.remove("selected");
+} else {
+sel.push(L);
+b.classList.add("selected");
+}
 }
 });
-mList.appendChild(btn);
+ol.appendChild(b);
 });
-inputArea.appendChild(mList);
+ia.appendChild(ol);
 } else if (q.type === "fill") {
-submitWrap.classList.remove("hidden");
-submitBtn.textContent = "確認填充答案";
-var inp = document.createElement("input");
+$("q-sub-wrap").classList.remove("hidden");
+$("btn-sub").textContent = "確認填充答案";
+const inp = document.createElement("input");
 inp.type = "text";
-inp.id = "fill-input";
-inp.placeholder = "輸入答案（直接按確認亦可查看標準答案）...";
-if (rec && typeof rec.userAnswer === "string") {
-inp.value = rec.userAnswer;
-}
-inputArea.appendChild(inp);
+inp.id = "f-in";
+inp.placeholder = "輸入答案（直接按確認亦可看答案）...";
+if (r && typeof r.userAnswer === "string") inp.value = r.userAnswer;
+ia.appendChild(inp);
 } else {
-submitWrap.classList.remove("hidden");
-submitBtn.textContent = q.type === "long" ? "查看評分要點與標準範本" : "查看標準答案";
-var ta = document.createElement("textarea");
-ta.id = "text-input";
-ta.placeholder =
-q.type === "long"
-? "可先在此簡記你的答題重點（選填），再按下方按鈕對照高分範本..."
-: "可先在此輸入簡答草稿（選填），再按下方按鈕對照標準答案...";
-if (rec && typeof rec.userAnswer === "string") {
-ta.value = rec.userAnswer;
+$("q-sub-wrap").classList.remove("hidden");
+$("btn-sub").textContent = q.type === "long" ? "查看評分要點與標準範本" : "查看標準答案";
+const ta = document.createElement("textarea");
+ta.id = "t-in";
+ta.placeholder = "可在此簡記答題重點（選填），再按下方對照標準答案...";
+if (r && typeof r.userAnswer === "string") ta.value = r.userAnswer;
+ia.appendChild(ta);
 }
-inputArea.appendChild(ta);
+if (r) showAns(q, r.status, r.userAnswer);
+$("btn-prev").disabled = idx === 0;
+$("btn-next").disabled = idx >= fltList.length - 1;
 }
-if (rec) {
-revealAnswerPanel(q, rec.status, rec.userAnswer);
-}
-document.getElementById("btn-prev-q").disabled = currentIndex === 0;
-document.getElementById("btn-next-q").disabled = currentIndex >= currentFilteredList.length - 1;
-}
-function normalizeText(str) {
-return String(str)
+const norm = (s) =>
+String(s)
 .trim()
 .toLowerCase()
 .replace(/[\s，。、；：「」『』（）()【】[]-_/]/g, "");
-}
-function handleSubmitAnswer() {
-var q = currentFilteredList[currentIndex];
+function subAns() {
+const q = fltList[idx];
 if (!q) return;
 if (q.type === "multiple") {
-if (tempSelectedOptions.length === 0) {
-showRuntimeError("請至少選擇一個選項", "多選題尚未勾選任何選項", "請點選所有正確選項後再按「確認多選答案」。");
+if (!sel.length) {
+showErr("請至少選一個選項", "未勾選選項", "請勾選所有正確選項後再確認");
 return;
 }
-clearRuntimeError();
-var chosenSorted = tempSelectedOptions.slice().sort().join(",");
-var expectedArr = Array.isArray(q.answer)
-? q.answer.map(function (x) { return String(x).trim().toUpperCase(); })
-: String(q.answer).split(/[,，\s]+/).map(function (x) { return x.trim().toUpperCase(); }).filter(Boolean);
-var uniqueExpected = [];
-expectedArr.forEach(function (x) {
-if (uniqueExpected.indexOf(x) === -1) uniqueExpected.push(x);
-});
-var expectedSorted = uniqueExpected.sort().join(",");
-var isCorrect = chosenSorted === expectedSorted;
-recordResult(q, isCorrect ? "correct" : "wrong", tempSelectedOptions.slice().sort());
-revealAnswerPanel(q, isCorrect ? "correct" : "wrong", tempSelectedOptions.slice().sort());
+clrErr();
+const ch = [...sel].sort().join(",");
+const ex = (Array.isArray(q.answer) ? q.answer : String(q.answer).split(/[,，\s]+/))
+.map((x) => String(x).trim().toUpperCase())
+.filter(Boolean);
+const ok = ch === [...new Set(ex)].sort().join(",");
+setRec(q, ok ? "correct" : "wrong", [...sel].sort());
+showAns(q, ok ? "correct" : "wrong", [...sel].sort());
 } else if (q.type === "fill") {
-clearRuntimeError();
-var val = document.getElementById("fill-input").value.trim();
-var acceptedList = Array.isArray(q.answer) ? q.answer : [q.answer];
-var normUser = normalizeText(val);
-var isFillCorrect = normUser.length > 0 && acceptedList.some(function (ans) {
-return normalizeText(ans) === normUser;
-});
-recordResult(q, isFillCorrect ? "correct" : "wrong", val);
-revealAnswerPanel(q, isFillCorrect ? "correct" : "wrong", val);
+clrErr();
+const v = $("f-in").value.trim();
+const acc = Array.isArray(q.answer) ? q.answer : [q.answer];
+const ok = norm(v).length > 0 && acc.some((a) => norm(a) === norm(v));
+setRec(q, ok ? "correct" : "wrong", v);
+showAns(q, ok ? "correct" : "wrong", v);
 } else {
-clearRuntimeError();
-var textVal = document.getElementById("text-input").value.trim();
-var existing = records[q.id];
-var status = existing ? existing.status : "ungraded";
-revealAnswerPanel(q, status, textVal);
+clrErr();
+const v = $("t-in").value.trim();
+showAns(q, recMap[q.id] ? recMap[q.id].status : "ungraded", v);
 }
 }
-function recordResult(q, status, userAnswer) {
-var targetCatId = q._catId || (currentMode !== "ALL_WRONG" ? currentMode : "");
-records[q.id] = {
-catId: targetCatId,
-status: status,
-userAnswer: userAnswer,
-updatedAt: new Date().toISOString()
+function setRec(q, st, ua) {
+const cid = q._cid || (mode && mode !== "EVER_WRONG" && mode !== "CURRENT_WRONG" ? mode : "");
+const nowIso = new Date().toISOString();
+recMap[q.id] = {
+catId: cid,
+status: st,
+userAnswer: ua,
+updatedAt: nowIso
 };
-saveRecordsToStorage();
-renderQuestionPills();
-var statusBadge = document.getElementById("q-status-badge");
-if (status === "correct") {
-statusBadge.className = "badge badge-green";
-statusBadge.textContent = "✓ 已掌握";
-} else if (status === "wrong") {
-statusBadge.className = "badge badge-red";
-statusBadge.textContent = "✗ 錯題本";
+if (st === "wrong") {
+const prev = everWrongMap[q.id];
+everWrongMap[q.id] = {
+catId: cid || (prev && prev.catId) || "",
+firstWrongAt: (prev && prev.firstWrongAt) || nowIso,
+lastWrongAt: nowIso,
+fixed: false
+};
+} else if (st === "correct" && everWrongMap[q.id]) {
+everWrongMap[q.id].fixed = true;
+everWrongMap[q.id].fixedAt = nowIso;
+}
+persistAllState();
+renderPills();
+const sb = $("q-stat");
+const everTag = everWrongMap[q.id] ? " · 曾錯過" : "";
+if (st === "correct") {
+sb.className = "bdg b-ok";
+sb.textContent = ✓ 已答對${everTag};
+} else if (st === "wrong") {
+sb.className = "bdg b-err";
+sb.textContent = ✗ 現時答錯${everTag};
 }
 }
-function revealAnswerPanel(q, status, userAnswer) {
-var panel = document.getElementById("answer-panel");
-panel.classList.remove("hidden");
+function showAns(q, st, ua) {
+$("a-panel").classList.remove("hidden");
 if (q.type === "single" || q.type === "multiple") {
-var correctSet = Array.isArray(q.answer)
-? q.answer.map(function (x) { return String(x).trim().toUpperCase(); })
-: [String(q.answer).trim().toUpperCase()];
-var userSet = Array.isArray(userAnswer)
-? userAnswer.map(function (x) { return String(x).trim().toUpperCase(); })
-: userAnswer
-? [String(userAnswer).trim().toUpperCase()]
-: [];
-document.querySelectorAll("#q-input-area .option-item").forEach(function (el) {
-var letter = el.getAttribute("data-letter");
-el.classList.remove("opt-correct", "opt-wrong");
-if (correctSet.indexOf(letter) !== -1) {
-el.classList.add("opt-correct");
-} else if (userSet.indexOf(letter) !== -1) {
-el.classList.add("opt-wrong");
-}
+const cs = (Array.isArray(q.answer) ? q.answer : [q.answer]).map((x) => String(x).trim().toUpperCase());
+const us = (Array.isArray(ua) ? ua : ua ? [ua] : []).map((x) => String(x).trim().toUpperCase());
+document.querySelectorAll("#q-in .oitem").forEach((el) => {
+const L = el.getAttribute("data-l");
+el.classList.remove("opt-ok", "opt-err");
+if (cs.includes(L)) el.classList.add("opt-ok");
+else if (us.includes(L)) el.classList.add("opt-err");
 });
 }
-var resBanner = document.getElementById("sec-result-banner");
-if (status === "correct") {
-resBanner.innerHTML = "<span class="badge badge-green" style="font-size:14px;padding:5px 12px;">✅ 答對了！進度已自動儲存</span>";
-} else if (status === "wrong") {
-resBanner.innerHTML = "<span class="badge badge-red" style="font-size:14px;padding:5px 12px;">❌ 答錯了，已自動收錄進「錯題本」</span>";
+const fixedNote = st === "correct" && everWrongMap[q.id] ? "（曾錯過題目現已答對修正 ✓）" : "";
+$("a-res").innerHTML =
+st === "correct"
+? <span class="bdg b-ok" style="font-size:14px;padding:5px 12px">✅ 答對了！已計入答對統計${fixedNote}</span>
+: st === "wrong"
+? <span class="bdg b-err" style="font-size:14px;padding:5px 12px">❌ 答錯了！已計入現時錯題及永久錯題紀錄</span>
+: <span class="bdg b-wrn" style="font-size:14px;padding:5px 12px">📝 對照下方範本後，點選按鈕標記答對或答錯：</span>;
+$("a-std").textContent = Array.isArray(q.answer) ? q.answer.join("、") : String(q.answer);
+$("s-term").classList.toggle("hidden", !q.terminology);
+if (q.terminology) $("a-term").textContent = q.terminology;
+const hasR = Array.isArray(q.markingScheme) && q.markingScheme.length > 0;
+$("s-rub").classList.toggle("hidden", !hasR);
+if (hasR) $("a-rub").innerHTML = q.markingScheme.map((p) => <li>${esc(p)}</li>).join("");
+$("s-mod").classList.toggle("hidden", !q.modelAnswer);
+if (q.modelAnswer) $("a-mod").textContent = q.modelAnswer;
+$("a-exp").textContent = q.explanation || "";
+$("a-unoff").classList.toggle("hidden", !q.isUnofficial);
+$("a-src").textContent = q.sourceName || "";
+const lk = $("a-lnk");
+if (q.refUrl) {
+lk.href = q.refUrl;
+lk.textContent = q.refUrl;
+lk.classList.remove("hidden");
 } else {
-resBanner.innerHTML = "<span class="badge badge-warn" style="font-size:14px;padding:5px 12px;">📝 對照下方範本後，點選按鈕標記掌握程度：</span>";
+lk.classList.add("hidden");
 }
-var stdText = Array.isArray(q.answer) ? q.answer.join("、") : String(q.answer);
-document.getElementById("ans-standard").textContent = stdText;
-var secTerm = document.getElementById("sec-terminology");
-if (q.terminology && String(q.terminology).trim()) {
-secTerm.classList.remove("hidden");
-document.getElementById("ans-terminology").textContent = q.terminology;
-} else {
-secTerm.classList.add("hidden");
-}
-var secRubric = document.getElementById("sec-rubric");
-var ulRubric = document.getElementById("ans-rubric");
-if (Array.isArray(q.markingScheme) && q.markingScheme.length > 0) {
-secRubric.classList.remove("hidden");
-ulRubric.innerHTML = q.markingScheme.map(function (pt) {
-return "<li>" + escapeHtml(pt) + "</li>";
-}).join("");
-} else {
-secRubric.classList.add("hidden");
-}
-var secModel = document.getElementById("sec-model");
-if (q.modelAnswer && String(q.modelAnswer).trim()) {
-secModel.classList.remove("hidden");
-document.getElementById("ans-model").textContent = q.modelAnswer;
-} else {
-secModel.classList.add("hidden");
-}
-document.getElementById("ans-explanation").textContent = q.explanation || "（無額外解析）";
-document.getElementById("ans-unofficial-tag").classList.toggle("hidden", !q.isUnofficial);
-document.getElementById("ans-source-name").textContent = q.sourceName || "";
-var refEl = document.getElementById("ans-ref-link");
-if (q.refUrl && String(q.refUrl).trim()) {
-refEl.href = q.refUrl;
-refEl.textContent = q.refUrl;
-refEl.classList.remove("hidden");
-} else {
-refEl.classList.add("hidden");
-}
-var gradeBar = document.getElementById("self-grade-bar");
-var currentInputVal =
-q.type === "fill"
-? document.getElementById("fill-input").value.trim()
-: q.type === "short" || q.type === "long"
-? document.getElementById("text-input").value.trim()
-: userAnswer;
-gradeBar.innerHTML =
-"<button class="btn btn-success btn-sm" id="btn-mark-correct" type="button">✅ 已掌握（移出錯題）</button>" +
-"<button class="btn btn-danger btn-sm" id="btn-mark-wrong" type="button">❌ 還不熟（加入錯題）</button>";
-document.getElementById("btn-mark-correct").addEventListener("click", function () {
-recordResult(q, "correct", currentInputVal);
-revealAnswerPanel(q, "correct", currentInputVal);
+const curV = q.type === "fill" ? $("f-in").value.trim() : q.type === "short" || q.type === "long" ? $("t-in").value.trim() : ua;
+$("s-bar").innerHTML = <button class="btn btn-ok btn-sm" id="b-mok" type="button">✅ 答對（計入答對）</button> <button class="btn btn-err btn-sm" id="b-merr" type="button">❌ 答錯（計入錯題與永久紀錄）</button>;
+$("b-mok").addEventListener("click", () => {
+setRec(q, "correct", curV);
+showAns(q, "correct", curV);
 });
-document.getElementById("btn-mark-wrong").addEventListener("click", function () {
-recordResult(q, "wrong", currentInputVal);
-revealAnswerPanel(q, "wrong", currentInputVal);
+$("b-merr").addEventListener("click", () => {
+setRec(q, "wrong", curV);
+showAns(q, "wrong", curV);
 });
 }
-function exportBackupJson() {
-var payload = {
-app: window.CONFIG.APP_TITLE,
-storagePrefix: STORAGE_PREFIX,
+$("btn-home-top").addEventListener("click", renderDash);
+$("btn-back").addEventListener("click", renderDash);
+$("btn-ever-wrong-active").addEventListener("click", () => openSpecialWrongQueue("CURRENT_WRONG"));
+$("btn-ever-wrong-all").addEventListener("click", () => openSpecialWrongQueue("EVER_WRONG"));
+$("btn-exp").addEventListener("click", () => {
+const b = new Blob(
+[
+JSON.stringify(
+{
 exportedAt: new Date().toISOString(),
-records: records
-};
-var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
-var url = URL.createObjectURL(blob);
-var a = document.createElement("a");
-a.href = url;
-a.download = "ipc_progress_" + new Date().toISOString().slice(0, 10) + ".json";
+records: recMap,
+everWrong: everWrongMap,
+lastPos: lastPosMap
+},
+null,
+2
+)
+],
+{ type: "application/json" }
+);
+const u = URL.createObjectURL(b);
+const a = document.createElement("a");
+a.href = u;
+a.download = ipc_progress_${new Date().toISOString().slice(0, 10)}.json;
 a.click();
-URL.revokeObjectURL(url);
-}
-function importBackupJson(file) {
-var reader = new FileReader();
-reader.onload = function (e) {
+URL.revokeObjectURL(u);
+});
+$("btn-imp").addEventListener("click", () => $("file-imp").click());
+$("file-imp").addEventListener("change", (e) => {
+const f = e.target.files && e.target.files[0];
+if (!f) return;
+const rd = new FileReader();
+rd.onload = (ev) => {
 try {
-var parsed = JSON.parse(e.target.result);
-var incoming = parsed.records && typeof parsed.records === "object" ? parsed.records : parsed;
-if (typeof incoming !== "object" || incoming === null || Array.isArray(incoming)) {
-throw new Error("檔案格式不正確");
-}
-records = Object.assign({}, records, incoming);
-saveRecordsToStorage();
-renderDashboard();
-alert("進度紀錄已成功還原！");
-} catch (err) {
-showRuntimeError("還原進度失敗", err.message, "請確認選擇的是先前備份的進度檔案。");
+const p = JSON.parse(ev.target.result);
+recMap = Object.assign({}, recMap, p.records || {});
+everWrongMap = Object.assign({}, everWrongMap, p.everWrong || {});
+lastPosMap = Object.assign({}, lastPosMap, p.lastPos || {});
+persistAllState();
+renderDash();
+alert("已還原進度與永久錯題紀錄！");
+} catch (er) {
+showErr("還原失敗", er.message, "請選擇正確的備份檔案");
 }
 };
-reader.readAsText(file);
-}
-document.getElementById("btn-home-top").addEventListener("click", renderDashboard);
-document.getElementById("btn-back-dashboard").addEventListener("click", renderDashboard);
-document.getElementById("btn-smart-resume").addEventListener("click", handleSmartResume);
-document.getElementById("btn-review-all-wrong").addEventListener("click", handleReviewAllWrong);
-document.getElementById("btn-export-backup").addEventListener("click", exportBackupJson);
-document.getElementById("btn-import-backup").addEventListener("click", function () {
-document.getElementById("file-import-backup").click();
-});
-document.getElementById("file-import-backup").addEventListener("change", function (e) {
-if (e.target.files && e.target.files[0]) {
-importBackupJson(e.target.files[0]);
+rd.readAsText(f);
 e.target.value = "";
+});
+$("btn-reset-all").addEventListener("click", () => {
+if (confirm("確定要清空全部作答進度、題號位置及永久錯題紀錄嗎？")) {
+recMap = {};
+everWrongMap = {};
+lastPosMap = {};
+persistAllState();
+renderDash();
 }
 });
-document.getElementById("btn-reset-all").addEventListener("click", function () {
-if (window.confirm("確定要清空全部作答進度與錯題紀錄嗎？")) {
-records = {};
-saveRecordsToStorage();
-renderDashboard();
+$("btn-reset-cat").addEventListener("click", () => {
+if (mode && mode !== "EVER_WRONG" && mode !== "CURRENT_WRONG" && confirm("確定重置本類作答紀錄與位置？（永久曾錯過紀錄會保留）")) {
+Object.keys(recMap).forEach((k) => {
+if (recMap[k] && recMap[k].catId === mode) delete recMap[k];
+});
+delete lastPosMap[mode];
+persistAllState();
+applyFlt(false);
 }
 });
-document.getElementById("btn-reset-cat").addEventListener("click", function () {
-if (!currentMode || currentMode === "ALL_WRONG") return;
-if (window.confirm("確定要重置本分類的作答紀錄嗎？")) {
-Object.keys(records).forEach(function (qid) {
-if (records[qid] && records[qid].catId === currentMode) {
-delete records[qid];
-}
+document.querySelectorAll("#ftabs .tbtn").forEach((b) =>
+b.addEventListener("click", () => {
+flt = b.getAttribute("data-f");
+updTabs();
+applyFlt(false);
+})
+);
+$("btn-show-all").addEventListener("click", () => {
+flt = "all";
+updTabs();
+applyFlt(false);
 });
-saveRecordsToStorage();
-applyFilterAndJumpFirst();
-}
-});
-document.querySelectorAll("#filter-tabs .tab-btn").forEach(function (btn) {
-btn.addEventListener("click", function () {
-currentFilter = btn.getAttribute("data-filter");
-updateFilterTabsUI();
-applyFilterAndJumpFirst();
-});
-});
-document.getElementById("btn-show-all-filter").addEventListener("click", function () {
-currentFilter = "all";
-updateFilterTabsUI();
-applyFilterAndJumpFirst();
-});
-document.getElementById("btn-submit-answer").addEventListener("click", handleSubmitAnswer);
-document.getElementById("btn-prev-q").addEventListener("click", function () {
-if (currentIndex > 0) {
-currentIndex--;
-renderCurrentQuestion();
+$("btn-sub").addEventListener("click", subAns);
+$("btn-prev").addEventListener("click", () => {
+if (idx > 0) {
+idx--;
+saveCurrentPositionIfCategory();
+renderQ();
 window.scrollTo({ top: 0, behavior: "smooth" });
 }
 });
-document.getElementById("btn-next-q").addEventListener("click", function () {
-if (currentIndex < currentFilteredList.length - 1) {
-currentIndex++;
-renderCurrentQuestion();
+$("btn-next").addEventListener("click", () => {
+if (idx < fltList.length - 1) {
+idx++;
+saveCurrentPositionIfCategory();
+renderQ();
 window.scrollTo({ top: 0, behavior: "smooth" });
 }
 });
-renderDashboard();
-silentPrefetchAllCategories();
+renderDash();
+CATS.forEach((c) => loadCat(c).catch(() => {}));
 })();
 </script>
 </body>
