@@ -39,6 +39,12 @@ const apps = [
         url: "https://lamfungjerry.github.io/gas/macau-cmm/",
         icon: "icons/macau-cmm.png"
       },
+      {
+        pos: [2, 3],
+        title: "GE Test 2",
+        url: "https://lamfungjerry.github.io/gas/engtest2/",
+        icon: "icons/engtest2.png"
+      },
       
       {
         pos: [6, 1],
