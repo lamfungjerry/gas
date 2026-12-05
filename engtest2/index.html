@@ -1,0 +1,3237 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>P2 GE Test 2 英文分類溫習小幫手</title>
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --card: #FFFFFF;
+      --border: #E8E3D9;
+      --text: #1F2937;
+      --muted: #6B7280;
+      --primary: #3B82F6;
+      --primary-dark: #2563EB;
+      --primary-soft: #EFF6FF;
+      --green: #10B981;
+      --green-dark: #059669;
+      --green-soft: #ECFDF5;
+      --amber: #F59E0B;
+      --amber-dark: #D97706;
+      --amber-soft: #FFFBEB;
+      --rose: #F43F5E;
+      --rose-dark: #E11D48;
+      --rose-soft: #FFF1F2;
+      --purple: #8B5CF6;
+      --purple-dark: #7C3AED;
+      --purple-soft: #F5F3FF;
+      --teal: #14B8A6;
+      --teal-soft: #F0FDFA;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --shadow: 0 4px 16px rgba(31, 41, 55, 0.06);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "PingFang HK", "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding-bottom: calc(40px + var(--safe-bottom));
+    }
+
+    button, input, select, [role="button"] {
+      font-family: inherit;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    input[type="text"] {
+      font-size: 18px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 246, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 16px 8px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #3B82F6, #6366F1);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 4px 10px rgba(59, 130, 246, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      min-height: 38px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .pill-stat.stars { background: var(--amber-soft); border-color: #FDE68A; color: #92400E; cursor: default; }
+    .pill-stat.mistakes { background: var(--rose-soft); border-color: #FECDD3; color: #BE123C; }
+    .pill-stat.voice-btn { background: var(--primary-soft); border-color: #BFDBFE; color: #1D4ED8; }
+
+    /* Main nav tabs */
+    .main-nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 0 4px;
+      scrollbar-width: none;
+    }
+    .main-nav::-webkit-scrollbar { display: none; }
+
+    .nav-btn {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover { background: #F3EFE7; color: var(--text); }
+    .nav-btn.active {
+      background: var(--text);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(31, 41, 55, 0.16);
+    }
+
+    .nav-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--rose);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+    }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 22px 0 12px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-heading .sub {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .grid {
+      display: grid;
+      gap: 14px;
+    }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .grid-5 { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+
+    /* Category Tile */
+    .cat-tile {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 118px;
+    }
+
+    .cat-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.1);
+    }
+
+    .cat-tile:active { transform: scale(0.98); }
+
+    .cat-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .cat-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #F3F4F6;
+      color: #4B5563;
+    }
+
+    .cat-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .cat-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .cat-progress {
+      margin-top: auto;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green-dark);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .btn:hover { background: #F3EFE7; }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-green { background: var(--green); border-color: var(--green); color: #fff; }
+    .btn-green:hover { background: var(--green-dark); }
+    .btn-amber { background: var(--amber); border-color: var(--amber); color: #fff; }
+    .btn-amber:hover { background: var(--amber-dark); }
+    .btn-rose { background: var(--rose); border-color: var(--rose); color: #fff; }
+    .btn-rose:hover { background: var(--rose-dark); }
+    .btn-purple { background: var(--purple); border-color: var(--purple); color: #fff; }
+    .btn-purple:hover { background: var(--purple-dark); }
+    .btn-soft { background: var(--primary-soft); border-color: #BFDBFE; color: #1D4ED8; }
+    .btn-soft:hover { background: #DBEAFE; }
+    .btn-sm { min-height: 40px; padding: 6px 12px; font-size: 14px; border-radius: 10px; }
+
+    /* Filter Pills */
+    .pills-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .pill-btn {
+      min-height: 44px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn:hover { border-color: var(--primary); }
+    .pill-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .pill-btn.rose.active { background: var(--rose); border-color: var(--rose); }
+    .pill-btn.amber.active { background: var(--amber-dark); border-color: var(--amber-dark); }
+    .pill-btn.green.active { background: var(--green-dark); border-color: var(--green-dark); }
+    .pill-btn.purple.active { background: var(--purple); border-color: var(--purple); }
+
+    /* Sub-mode Segmented Control */
+    .seg-bar {
+      display: inline-flex;
+      background: #EFECE5;
+      padding: 4px;
+      border-radius: 14px;
+      gap: 4px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #EFF6FF 0%, #F5F3FF 55%, #FFFBEB 100%);
+      border: 1.5px solid #DBEAFE;
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #1E3A8A;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 14px;
+      color: #374151;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #E5E7EB;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #10B981, #3B82F6);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Flashcard */
+    .flashcard-wrap {
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+    .flashcard {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 22px;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(31, 41, 55, 0.07);
+      cursor: pointer;
+      position: relative;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .flashcard.flipped {
+      background: #FFFDF7;
+      border-color: #FCD34D;
+    }
+
+    .fc-meta {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .fc-word {
+      font-size: clamp(28px, 6vw, 40px);
+      font-weight: 700;
+      color: #111827;
+      letter-spacing: 0.3px;
+      margin: 12px 0 8px;
+    }
+
+    .fc-zh {
+      font-size: 26px;
+      font-weight: 700;
+      color: #1D4ED8;
+      margin: 6px 0;
+    }
+
+    .fc-extra {
+      font-size: 16px;
+      color: #374151;
+      margin-top: 6px;
+    }
+
+    .fc-tip {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--amber-soft);
+      border: 1px solid #FDE68A;
+      color: #92400E;
+      font-size: 14px;
+      font-weight: 600;
+      max-width: 520px;
+    }
+
+    .fc-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Spelling Box */
+    .spell-input {
+      width: 100%;
+      max-width: 440px;
+      min-height: 54px;
+      padding: 12px 16px;
+      border: 2px solid #CBD5E1;
+      border-radius: 14px;
+      font-size: 22px;
+      font-weight: 600;
+      text-align: center;
+      letter-spacing: 0.5px;
+      outline: none;
+      background: #fff;
+    }
+    .spell-input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.14); }
+
+    .letter-slots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+      margin: 14px 0;
+    }
+
+    .letter-slot {
+      min-width: 28px;
+      height: 36px;
+      padding: 0 5px;
+      border-radius: 8px;
+      border-bottom: 3px solid #94A3B8;
+      background: #F8FAFC;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      font-weight: 700;
+      color: #1E40AF;
+    }
+
+    .letter-slot.space {
+      border-bottom: none;
+      background: transparent;
+      min-width: 16px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      font-size: 15px;
+    }
+
+    th, td {
+      padding: 11px 13px;
+      text-align: left;
+      border-bottom: 1px solid #F1EDE5;
+    }
+
+    th {
+      background: #F7F4EE;
+      font-weight: 700;
+      color: #374151;
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .speak-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      min-height: 38px;
+      border-radius: 10px;
+      border: 1px solid #DBEAFE;
+      background: var(--primary-soft);
+      color: #1E40AF;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .speak-chip:hover { background: #DBEAFE; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge-blue { background: var(--primary-soft); color: #1D4ED8; }
+    .badge-green { background: var(--green-soft); color: #047857; }
+    .badge-amber { background: var(--amber-soft); color: #B45309; }
+    .badge-rose { background: var(--rose-soft); color: #BE123C; }
+    .badge-purple { background: var(--purple-soft); color: #6D28D9; }
+
+    /* Feedback Boxes */
+    .feedback {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.55;
+    }
+    .feedback.ok { background: var(--green-soft); border: 1.5px solid #A7F3D0; color: #065F46; }
+    .feedback.err { background: var(--rose-soft); border: 1.5px solid #FECDD3; color: #9F1239; }
+    .feedback.info { background: var(--primary-soft); border: 1.5px solid #BFDBFE; color: #1E40AF; }
+
+    /* Sorting Game */
+    .sort-card {
+      background: #FFFDF8;
+      border: 2px solid #FDE68A;
+      border-radius: 20px;
+      padding: 26px 20px;
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto 18px;
+    }
+
+    .sort-bins {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .sort-bin {
+      min-height: 110px;
+      border-radius: 18px;
+      border: 2.5px dashed #CBD5E1;
+      background: #fff;
+      padding: 18px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .sort-bin:hover { transform: translateY(-2px); border-style: solid; }
+    .sort-bin.land { border-color: #34D399; background: #ECFDF5; color: #065F46; }
+    .sort-bin.water { border-color: #60A5FA; background: #EFF6FF; color: #1E40AF; }
+    .sort-bin.countable { border-color: #A78BFA; background: #F5F3FF; color: #5B21B6; }
+    .sort-bin.uncountable { border-color: #FBBF24; background: #FFFBEB; color: #92400E; }
+
+    .sorted-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .mini-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Quiz / MCQ / Input */
+    .q-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    .q-prompt {
+      font-size: 19px;
+      font-weight: 700;
+      color: #111827;
+      margin: 8px 0 14px;
+      line-height: 1.5;
+    }
+
+    .mcq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+    }
+
+    .mcq-opt {
+      min-height: 52px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+
+    .mcq-opt:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .mcq-opt.selected { border-color: var(--primary); background: var(--primary-soft); color: #1D4ED8; }
+    .mcq-opt.correct { border-color: var(--green); background: var(--green-soft); color: #065F46; }
+    .mcq-opt.wrong { border-color: var(--rose); background: var(--rose-soft); color: #9F1239; }
+
+    .text-ans {
+      width: 100%;
+      min-height: 50px;
+      padding: 10px 14px;
+      border: 2px solid #CBD5E1;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 600;
+      background: #fff;
+      outline: none;
+    }
+    .text-ans:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14); }
+
+    /* Grammar Rule Box */
+    .rule-box {
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+    }
+    .rule-box h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .rule-box ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+    .rule-box li { margin-bottom: 6px; }
+
+    .callout-trap {
+      background: #FFF1F2;
+      border: 1.5px solid #FECDD3;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .callout-trap .title {
+      font-weight: 700;
+      color: #BE123C;
+      margin-bottom: 6px;
+    }
+
+    .code-en {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: #F1F5F9;
+      color: #0F172A;
+      font-weight: 700;
+      font-size: 0.96em;
+    }
+
+    .example-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(20px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #1F2937;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      z-index: 100;
+      transition: transform 0.25s ease;
+      pointer-events: none;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* Utilities */
+    .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .mt-12 { margin-top: 12px; }
+    .mt-16 { margin-top: 16px; }
+    .mb-12 { margin-bottom: 12px; }
+    .text-muted { color: var(--muted); font-size: 14px; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 600px) {
+      .card { padding: 16px; }
+      .flashcard { padding: 24px 16px; min-height: 260px; }
+      .q-prompt { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div class="brand" onclick="switchTab('home')">
+          <div class="brand-logo">📘</div>
+          <div>
+            <div class="brand-title">P2 GE Test 2 英文分類溫習</div>
+            <div class="brand-sub">GSLang 2A + New Round-Up 2 ｜ 測驗日期：11/12/2026</div>
+          </div>
+        </div>
+        <div class="status-bar">
+          <div class="pill-stat stars" title="累計獲得星星">⭐ <span id="stat-stars">0</span></div>
+          <button class="pill-stat mistakes" onclick="switchTab('mistakes')" title="打開錯題本">
+            📕 錯題本 <span id="stat-mistakes">0</span>
+          </button>
+          <button class="pill-stat voice-btn" id="btn-voice-speed" onclick="toggleVoiceSpeed()" title="切換朗讀語速">
+            🔊 正常語速
+          </button>
+          <button class="pill-stat" id="btn-voice-accent" onclick="toggleVoiceAccent()" title="切換英式／美式發音">
+            🇬🇧 英式
+          </button>
+        </div>
+      </div>
+
+      <nav class="main-nav" id="main-nav">
+        <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">🏠 分類目錄</button>
+        <button class="nav-btn" data-tab="vocab" onclick="switchTab('vocab')">📚 生字與默書</button>
+        <button class="nav-btn" data-tab="grammar" onclick="switchTab('grammar')">📖 文法分類</button>
+        <button class="nav-btn" data-tab="games" onclick="switchTab('games')">🗂️ 分類小遊戲</button>
+        <button class="nav-btn" data-tab="traps" onclick="switchTab('traps')">🎯 易錯特訓</button>
+        <button class="nav-btn" data-tab="mock" onclick="switchTab('mock')">📝 模擬測驗</button>
+        <button class="nav-btn" data-tab="mistakes" onclick="switchTab('mistakes')">
+          📕 錯題本 <span class="nav-badge hidden" id="nav-mistake-badge">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="app-root"></main>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ============================================================
+       1. VERIFIED TEST 2 DATABASE (100% Scope-Locked)
+       - GSLang 2A (p.26, 36, 37, 48, 49)
+       - New Round-Up 2 (p.9-10, 12-16, 18-19, U3 p.26-30, U10 p.63-65)
+       - ZERO Possessive Pronouns anywhere.
+       ============================================================ */
+
+    const VOCAB_CATEGORIES = [
+      {
+        id: 'containers',
+        title: '容器、食物與飲品',
+        subtitle: 'GSLang p.26（10 項）',
+        icon: '🧃',
+        color: '#EFF6FF',
+        items: [
+          { en: 'a bottle of', zh: '一樽／一瓶', type: '容器 container', example: 'a bottle of water' },
+          { en: 'a can of', zh: '一罐', type: '容器 container', example: 'a can of pineapple' },
+          { en: 'a box of', zh: '一盒', type: '容器 container', example: 'a box of chocolates' },
+          { en: 'a carton of', zh: '一紙盒', type: '容器 container', example: 'a carton of orange juice' },
+          { en: 'a bowl of', zh: '一碗', type: '容器 container', example: 'a bowl of fruit' },
+          { en: 'a bag of', zh: '一袋／一包', type: '容器 container', example: 'a bag of potato chips' },
+          { en: 'potato chips', zh: '薯片（美式）', type: '食物 food', tip: '英式寫法為 crisps' },
+          { en: 'crisps', zh: '薯片（英式）', type: '食物 food', tip: '美式寫法為 potato chips' },
+          { en: 'lemonade', zh: '檸檬水', type: '飲品（不可數）', tip: '不可數名詞，不加 a / -s' },
+          { en: 'soup', zh: '湯', type: '食物（不可數）', tip: '不可數名詞，可用 a bowl of soup' }
+        ]
+      },
+      {
+        id: 'nature',
+        title: 'Nature 大自然',
+        subtitle: 'GSLang p.36–37（11 字：Land 6 + Water 5）',
+        icon: '🏔️',
+        color: '#ECFDF5',
+        items: [
+          { en: 'mountain', zh: '山', type: 'Land 陸地', plural: 'mountains' },
+          { en: 'valley', zh: '山谷', type: 'Land 陸地', plural: 'valleys', tip: '元音 e + y，複數直接加 s' },
+          { en: 'forest', zh: '森林', type: 'Land 陸地', plural: 'forests' },
+          { en: 'beach', zh: '沙灘', type: 'Land 陸地', plural: 'beaches', tip: 'ch 結尾，複數加 es' },
+          { en: 'island', zh: '島嶼', type: 'Land 陸地', plural: 'islands', tip: 's 不發音，切勿漏寫 s！' },
+          { en: 'desert', zh: '沙漠', type: 'Land 陸地', plural: 'deserts', tip: '只有 1 個 s（dessert 是甜品）' },
+          { en: 'river', zh: '河流', type: 'Water 水域', plural: 'rivers' },
+          { en: 'ocean', zh: '海洋', type: 'Water 水域', plural: 'oceans' },
+          { en: 'waterfall', zh: '瀑布', type: 'Water 水域', plural: 'waterfalls', tip: 'water + fall 連寫不空格' },
+          { en: 'lake', zh: '湖', type: 'Water 水域', plural: 'lakes' },
+          { en: 'glacier', zh: '冰川', type: 'Water 水域', plural: 'glaciers', tip: '課本歸入 Water（冰川可融化成湖）' }
+        ]
+      },
+      {
+        id: 'actions',
+        title: 'Action Verbs 動作動詞',
+        subtitle: 'GSLang p.48–49（9 字）',
+        icon: '🏃',
+        color: '#FFFBEB',
+        items: [
+          { en: 'carry', zh: '搬／拿／揹', type: 'Action Verb', tip: '兩個 r（car-ry）' },
+          { en: 'trip', zh: '絆倒', type: 'Action Verb', tip: '短音單音節' },
+          { en: 'dance', zh: '跳舞', type: 'Action Verb', tip: '字尾 ce' },
+          { en: 'drop', zh: '弄掉／跌落', type: 'Action Verb', tip: '短音單音節' },
+          { en: 'compete', zh: '比賽／競爭', type: 'Action Verb', tip: '切勿漏寫字尾 e' },
+          { en: 'clap', zh: '拍手', type: 'Action Verb', tip: '短音單音節' },
+          { en: 'bake', zh: '烘焙／焗（蛋糕）', type: 'Action Verb', tip: '字尾 ke' },
+          { en: 'study', zh: '溫習／學習', type: 'Action Verb', tip: 'stu-dy' },
+          { en: 'start', zh: '開始', type: 'Action Verb', tip: 'st-art' }
+        ]
+      },
+      {
+        id: 'quantifiers_vocab',
+        title: '不可數名詞量詞配搭',
+        subtitle: 'NRU p.18（12 組單複數）',
+        icon: '🍞',
+        color: '#F5F3FF',
+        items: [
+          { en: 'a bottle of milk', zh: '一樽牛奶', type: '量詞配搭', plural: 'two bottles of milk', container: 'bottle', containerPlural: 'bottles', item: 'milk' },
+          { en: 'a glass of water', zh: '一杯水', type: '量詞配搭', plural: 'two glasses of water', container: 'glass', containerPlural: 'glasses', item: 'water' },
+          { en: 'a cup of tea', zh: '一杯茶', type: '量詞配搭', plural: 'two cups of tea', container: 'cup', containerPlural: 'cups', item: 'tea' },
+          { en: 'a loaf of bread', zh: '一條麵包', type: '量詞配搭', plural: 'two loaves of bread', container: 'loaf', containerPlural: 'loaves', item: 'bread', tip: '必考陷阱：loaf → loaves，bread 不加 s！' },
+          { en: 'a slice of bread', zh: '一片麵包', type: '量詞配搭', plural: 'two slices of bread', container: 'slice', containerPlural: 'slices', item: 'bread' },
+          { en: 'a box of cereal', zh: '一盒穀物片', type: '量詞配搭', plural: 'two boxes of cereal', container: 'box', containerPlural: 'boxes', item: 'cereal' },
+          { en: 'a jar of honey', zh: '一瓶蜜糖', type: '量詞配搭', plural: 'two jars of honey', container: 'jar', containerPlural: 'jars', item: 'honey' },
+          { en: 'a can of cola', zh: '一罐汽水', type: '量詞配搭', plural: 'two cans of cola', container: 'can', containerPlural: 'cans', item: 'cola' },
+          { en: 'a piece of cheese', zh: '一塊芝士', type: '量詞配搭', plural: 'two pieces of cheese', container: 'piece', containerPlural: 'pieces', item: 'cheese' },
+          { en: 'a bowl of soup', zh: '一碗湯', type: '量詞配搭', plural: 'two bowls of soup', container: 'bowl', containerPlural: 'bowls', item: 'soup' },
+          { en: 'a carton of milk', zh: '一紙盒牛奶', type: '量詞配搭', plural: 'two cartons of milk', container: 'carton', containerPlural: 'cartons', item: 'milk' },
+          { en: 'a kilo of butter', zh: '一公斤牛油', type: '量詞配搭', plural: 'two kilos of butter', container: 'kilo', containerPlural: 'kilos', item: 'butter' }
+        ]
+      },
+      {
+        id: 'food_cu',
+        title: '可數與不可數食物',
+        subtitle: 'NRU p.63（16 字）+ U10 補充字',
+        icon: '🍎',
+        color: '#FFF1F2',
+        items: [
+          { en: 'bread', zh: '麵包', type: 'Uncountable 不可數', tip: '配 How much / is there' },
+          { en: 'water', zh: '水', type: 'Uncountable 不可數', tip: '配 How much / is there' },
+          { en: 'milk', zh: '牛奶', type: 'Uncountable 不可數', tip: '配 How much / is there' },
+          { en: 'cheese', zh: '芝士', type: 'Uncountable 不可數', tip: '配 How much / is there' },
+          { en: 'pasta', zh: '意粉', type: 'Uncountable 不可數', tip: '配 How much / is there' },
+          { en: 'meat', zh: '肉', type: 'Uncountable 不可數', tip: '配 How much / is there' },
+          { en: 'coffee', zh: '咖啡', type: 'Uncountable 不可數', tip: '配 How much / is there' },
+          { en: 'olive oil', zh: '橄欖油', type: 'Uncountable 不可數', tip: '配 How much / is there' },
+          { en: 'soup', zh: '湯', type: 'Uncountable 不可數', tip: '配 How much / is there' },
+          { en: 'yoghurt', zh: '乳酪', type: 'Uncountable 不可數', tip: '注意課本英式拼法 y-o-g-h-u-r-t' },
+          { en: 'lemon', zh: '檸檬', type: 'Countable 可數', plural: 'lemons' },
+          { en: 'potato', zh: '薯仔', type: 'Countable 可數', plural: 'potatoes', tip: '-o 結尾加 -es' },
+          { en: 'burger', zh: '漢堡包', type: 'Countable 可數', plural: 'burgers' },
+          { en: 'apple', zh: '蘋果', type: 'Countable 可數', plural: 'apples' },
+          { en: 'strawberry', zh: '士多啤梨', type: 'Countable 可數', plural: 'strawberries', tip: '輔音 + y → 去 y 加 ies' },
+          { en: 'banana', zh: '香蕉', type: 'Countable 可數', plural: 'bananas' },
+          { en: 'money', zh: '錢', type: 'Uncountable 不可數（U10 陷阱）', tip: '不可數！用 How much money' },
+          { en: 'butter', zh: '牛油', type: 'Uncountable 不可數（U10）', tip: '用 How much butter' },
+          { en: 'sugar', zh: '糖', type: 'Uncountable 不可數（U10）', tip: '用 How much sugar' },
+          { en: 'flour', zh: '麵粉', type: 'Uncountable 不可數（U10）', tip: '用 How much flour' },
+          { en: 'wool', zh: '羊毛', type: 'Uncountable 不可數（U10）', tip: '用 How much wool' },
+          { en: 'sheep', zh: '綿羊', type: 'Countable 可數（不規則複數）', plural: 'sheep', tip: '可數！單複同形，用 How many sheep' }
+        ]
+      },
+      {
+        id: 'key_spelling',
+        title: '易錯重點串字精選',
+        subtitle: '8 個高頻必練串字',
+        icon: '✍️',
+        color: '#F0FDFA',
+        items: [
+          { en: 'kite', zh: '風箏', type: '重點串字', tip: 'k-i-t-e（唔係 kike！）' },
+          { en: 'swim', zh: '游泳', type: '重點串字', tip: 's-w-i-m（唔係 swin！）' },
+          { en: 'island', zh: '島嶼', type: '重點串字', tip: 'i-s-l-a-n-d，s 不發音切勿漏寫！' },
+          { en: 'desert', zh: '沙漠', type: '重點串字', tip: '只有 1 個 s（d-e-s-e-r-t）' },
+          { en: 'compete', zh: '比賽／競爭', type: '重點串字', tip: '字尾記得寫 e！' },
+          { en: 'loaves', zh: '（多條）麵包量詞', type: '重點串字', tip: 'loaf → loaves（去 f 加 ves）' },
+          { en: 'potatoes', zh: '薯仔（複數）', type: '重點串字', tip: '-o 結尾加 -es' },
+          { en: 'tomatoes', zh: '番茄（複數）', type: '重點串字', tip: '-o 結尾加 -es' }
+        ]
+      }
+    ];
+
+    const IRREGULAR_PLURALS = [
+      ['tooth', 'teeth', '牙齒'],
+      ['foot', 'feet', '腳'],
+      ['goose', 'geese', '鵝'],
+      ['man', 'men', '男人'],
+      ['woman', 'women', '女人'],
+      ['child', 'children', '小朋友'],
+      ['sheep', 'sheep', '綿羊（單複同形）'],
+      ['fish', 'fish', '魚（單複同形）'],
+      ['deer', 'deer', '鹿（單複同形）'],
+      ['mouse', 'mice', '老鼠'],
+      ['ox', 'oxen', '公牛']
+    ];
+
+    const NATURE_SORT_DATA = [
+      { en: 'mountain', zh: '山', bucket: 'Land', tip: '山係陸地地形（Land）' },
+      { en: 'valley', zh: '山谷', bucket: 'Land', tip: '山谷位於群山之間（Land）' },
+      { en: 'forest', zh: '森林', bucket: 'Land', tip: '森林生長於陸地上（Land）' },
+      { en: 'beach', zh: '沙灘', bucket: 'Land', tip: '課本把沙灘歸入 Land（陸地）' },
+      { en: 'island', zh: '島嶼', bucket: 'Land', tip: '島嶼係四面環水嘅陸地（Land）' },
+      { en: 'desert', zh: '沙漠', bucket: 'Land', tip: '沙漠係乾燥陸地（Land）' },
+      { en: 'river', zh: '河流', bucket: 'Water', tip: '河流屬於水域（Water）' },
+      { en: 'ocean', zh: '海洋', bucket: 'Water', tip: '海洋屬於水域（Water）' },
+      { en: 'waterfall', zh: '瀑布', bucket: 'Water', tip: '瀑布屬於水域（Water）' },
+      { en: 'lake', zh: '湖', bucket: 'Water', tip: '湖屬於水域（Water）' },
+      { en: 'glacier', zh: '冰川', bucket: 'Water', tip: '留意！課本把冰川歸入 Water（冰川可融化成湖）' }
+    ];
+
+    const FOOD_SORT_DATA = [
+      // NRU p.63 (16 words)
+      { en: 'bread', zh: '麵包', bucket: 'Uncountable', group: 'core', tip: '麵包係不可數，要配 a loaf / slice of bread' },
+      { en: 'water', zh: '水', bucket: 'Uncountable', group: 'core', tip: '液體係不可數（How much water）' },
+      { en: 'milk', zh: '牛奶', bucket: 'Uncountable', group: 'core', tip: '液體係不可數（How much milk）' },
+      { en: 'cheese', zh: '芝士', bucket: 'Uncountable', group: 'core', tip: '芝士係不可數（a piece of cheese）' },
+      { en: 'pasta', zh: '意粉', bucket: 'Uncountable', group: 'core', tip: '意粉係不可數（How much pasta）' },
+      { en: 'meat', zh: '肉', bucket: 'Uncountable', group: 'core', tip: '肉類係不可數（a kilo of meat）' },
+      { en: 'coffee', zh: '咖啡', bucket: 'Uncountable', group: 'core', tip: '液體係不可數（a cup of coffee）' },
+      { en: 'olive oil', zh: '橄欖油', bucket: 'Uncountable', group: 'core', tip: '油係液體，不可數（How much olive oil）' },
+      { en: 'soup', zh: '湯', bucket: 'Uncountable', group: 'core', tip: '湯係液體，不可數（a bowl of soup）' },
+      { en: 'yoghurt', zh: '乳酪', bucket: 'Uncountable', group: 'core', tip: '乳酪係不可數（How much yoghurt）' },
+      { en: 'lemon', zh: '檸檬', bucket: 'Countable', group: 'core', tip: '檸檬可以一個個數（lemons / How many）' },
+      { en: 'potato', zh: '薯仔', bucket: 'Countable', group: 'core', tip: '薯仔可以一個個數（potatoes / How many）' },
+      { en: 'burger', zh: '漢堡包', bucket: 'Countable', group: 'core', tip: '漢堡包可以一個個數（burgers / How many）' },
+      { en: 'apple', zh: '蘋果', bucket: 'Countable', group: 'core', tip: '蘋果可以一個個數（apples / How many）' },
+      { en: 'strawberry', zh: '士多啤梨', bucket: 'Countable', group: 'core', tip: '士多啤梨可以一粒粒數（strawberries / How many）' },
+      { en: 'banana', zh: '香蕉', bucket: 'Countable', group: 'core', tip: '香蕉可以一條條數（bananas / How many）' },
+      // Extra Unit 10 trap words (5 words)
+      { en: 'money', zh: '錢', bucket: 'Uncountable', group: 'extra', tip: '高頻陷阱！money 永遠係不可數（How much money）' },
+      { en: 'sheep', zh: '綿羊', bucket: 'Countable', group: 'extra', tip: '高頻陷阱！sheep 係可數不規則複數（How many sheep）' },
+      { en: 'sugar', zh: '糖', bucket: 'Uncountable', group: 'extra', tip: '粉狀／細粒糖係不可數（How much sugar）' },
+      { en: 'flour', zh: '麵粉', bucket: 'Uncountable', group: 'extra', tip: '麵粉係不可數（How much flour）' },
+      { en: 'butter', zh: '牛油', bucket: 'Uncountable', group: 'extra', tip: '牛油係不可數（a kilo of butter / How much butter）' }
+    ];
+
+    const QUANTIFIER_MATCH_PAIRS = [
+      { left: 'a bottle of', right: 'milk', plural: 'two bottles of milk', zh: '一樽牛奶' },
+      { left: 'a glass of', right: 'water', plural: 'two glasses of water', zh: '一杯水' },
+      { left: 'a cup of', right: 'tea', plural: 'two cups of tea', zh: '一杯茶' },
+      { left: 'a loaf of', right: 'bread', plural: 'two loaves of bread', zh: '一條麵包' },
+      { left: 'a box of', right: 'cereal', plural: 'two boxes of cereal', zh: '一盒穀物片' },
+      { left: 'a jar of', right: 'honey', plural: 'two jars of honey', zh: '一瓶蜜糖' },
+      { left: 'a can of', right: 'cola', plural: 'two cans of cola', zh: '一罐汽水' },
+      { left: 'a piece of', right: 'cheese', plural: 'two pieces of cheese', zh: '一塊芝士' },
+      { left: 'a bowl of', right: 'soup', plural: 'two bowls of soup', zh: '一碗湯' },
+      { left: 'a carton of', right: 'orange juice', plural: 'two cartons of orange juice', zh: '一紙盒橙汁' },
+      { left: 'a kilo of', right: 'butter', plural: 'two kilos of butter', zh: '一公斤牛油' },
+      { left: 'a bag of', right: 'potato chips', plural: 'two bags of potato chips', zh: '一包薯片' }
+    ];
+
+    const ODD_ONE_OUT_DATA = [
+      { quantifier: 'a bottle of', options: ['water', 'milk', 'lemonade', 'bread'], odd: 'bread', hint: 'bread（麵包）係固體，不能用 a bottle of（一樽）！' },
+      { quantifier: 'a slice of', options: ['bread', 'cake', 'cheese', 'milk'], odd: 'milk', hint: 'milk（牛奶）係液體，不能用 a slice of（一片）！' },
+      { quantifier: 'a cup of', options: ['tea', 'coffee', 'hot chocolate', 'cheese'], odd: 'cheese', hint: 'cheese（芝士）唔係飲品，不能用 a cup of（一杯）！' },
+      { quantifier: 'a bowl of', options: ['soup', 'cereal', 'fruit', 'cola'], odd: 'cola', hint: 'cola（汽水）通常用 a can / glass of，唔會用「一碗」！' },
+      { quantifier: 'a loaf of', options: ['bread', 'white bread', 'brown bread', 'honey'], odd: 'honey', hint: 'honey（蜜糖）用 a jar of，不能用 a loaf of（一條）！' },
+      { quantifier: 'a jar of', options: ['honey', 'jam', 'peanut butter', 'potato chips'], odd: 'potato chips', hint: 'potato chips（薯片）用 a bag of，唔會用玻璃瓶 a jar of！' },
+      { quantifier: 'a carton of', options: ['milk', 'orange juice', 'apple juice', 'meat'], odd: 'meat', hint: 'meat（肉）用 a kilo of，唔係用紙盒裝飲品 a carton of！' },
+      { quantifier: 'a can of', options: ['cola', 'pineapple', 'soup', 'bread'], odd: 'bread', hint: 'bread（麵包）係一條／一片（loaf / slice），唔係罐頭 a can of！' }
+    ];
+
+    /* ============================================================
+       2. GRAMMAR MODULES (5 Modules + Quick 3-Question Check)
+       ============================================================ */
+    const GRAMMAR_MODULES = [
+      {
+        id: 'can',
+        title: "Can / Can't 能力與許可",
+        subtitle: 'NRU p.9–10',
+        icon: '🦸',
+        badge: '模組 1',
+        color: '#EFF6FF',
+        rules: [
+          {
+            heading: '✅ 肯定句（所有主語都用 can + 動詞原形）',
+            points: [
+              '公式：<span class="code-en">主語 + can + 動詞原形</span>（就算係 He / She / It，can 同後面動詞都<strong>永不加 -s / -ing</strong>！）',
+              '例句：Ian can ride a horse. ／ Tina can swim really well.'
+            ],
+            examples: ['Ian can ride a horse.', 'Tina can swim really well.', 'They can play football.']
+          },
+          {
+            heading: '❌ 否定句（cannot / can\'t）',
+            points: [
+              '長寫：<span class="code-en">cannot</span>（連寫成一個字，中間無空格）',
+              '簡寫：<span class="code-en">can\'t</span>',
+              '例句：Fatimah can\'t ride a horse. ／ Ahmed can\'t swim.'
+            ],
+            examples: ["Fatimah can't ride a horse.", "Ahmed can't swim.", "Juan can't fly a kite."]
+          },
+          {
+            heading: '❓ 疑問句、簡答與「請求許可」（p.10 Ex 16 必考！）',
+            points: [
+              '一般問答：<span class="code-en">Can + 主語 + 動詞原形 ...?</span> → <span class="code-en">Yes, [pronoun] can.</span> / <span class="code-en">No, [pronoun] can\'t.</span>',
+              '⚠️ <strong>請求許可陷阱</strong>：問 <span class="code-en">Can I ...?</span> 時，對方答你主語要轉做 <strong>you</strong>！→ <span class="code-en">Yes, you can.</span> / <span class="code-en">No, you can\'t.</span>'
+            ],
+            examples: ['Can I go to the cinema?', "No, you can't.", 'Can I watch TV?', 'Yes, you can.']
+          },
+          {
+            heading: '🏃 課本常考動詞片語（點擊聽發音）',
+            points: ['特別留意易串錯詞：<strong>kite</strong>（唔係 kike）、<strong>swim</strong>（唔係 swin）！'],
+            examples: ['ride a horse', 'swim', 'fly a kite', 'climb a tree', 'play football', 'clap your hands', 'make a sandwich', 'jump over tall trees', 'stand on one leg', 'walk like a monkey', 'make a cake']
+          }
+        ],
+        miniQuizIds: ['C01', 'C02', 'C04']
+      },
+      {
+        id: 'plurals',
+        title: 'Plurals 名詞複數',
+        subtitle: 'NRU p.12–16',
+        icon: '🐾',
+        badge: '模組 2',
+        color: '#ECFDF5',
+        rules: [
+          {
+            heading: '📏 5 大規則變化與必背例外',
+            points: [
+              '1️⃣ 一般名詞 + <span class="code-en">-s</span>：dog → dogs, shark → sharks',
+              '2️⃣ 字尾 <span class="code-en">-s, -ss, -sh, -ch, -x, -o</span> + <span class="code-en">-es</span>：bus → buses, glass → glasses, brush → brushes, watch → watches, box → boxes, tomato → tomatoes, potato → potatoes',
+              '⭐ <strong>必背 -o 例外（只加 -s）</strong>：<span class="code-en">radios</span>, <span class="code-en">pianos</span>, <span class="code-en">photos</span>, <span class="code-en">videos</span>',
+              '3️⃣ 輔音 + y → 去 y 加 <span class="code-en">-ies</span>：baby → babies, lady → ladies, cherry → cherries, strawberry → strawberries, fly → flies, butterfly → butterflies',
+              '4️⃣ 元音 (a, e, i, o, u) + y → 直接加 <span class="code-en">-s</span>：boy → boys, toy → toys, key → keys, monkey → monkeys, donkey → donkeys, valley → valleys',
+              '5️⃣ 字尾 <span class="code-en">-f / -fe</span> → 去 f/fe 加 <span class="code-en">-ves</span>：leaf → leaves, knife → knives, wolf → wolves, scarf → scarves, shelf → shelves, thief → thieves, loaf → loaves, wife → wives',
+              '⭐ <strong>必背 -f 例外（只加 -s）</strong>：<span class="code-en">roof → roofs</span>（另 giraffe → giraffes）'
+            ],
+            examples: ['two photos', 'four tomatoes', 'five cherries', 'three monkeys', 'two roofs', 'two loaves of bread']
+          },
+          {
+            heading: '⚡ 11 個必背不規則複數（NRU p.15）',
+            showIrregularTable: true
+          },
+          {
+            heading: '🔄 句子轉複數 4 大鐵律（NRU p.12, p.16）',
+            points: [
+              '1. 去掉 <span class="code-en">a / an</span>',
+              '2. 代名詞 + be 動詞同步轉複數：<span class="code-en">I am → We are</span>、<span class="code-en">He/She/It is → They are</span>、<span class="code-en">This is → These are</span>、<span class="code-en">That is → Those are</span>',
+              '3. <strong>形容詞永遠不加 -s</strong>（It is an old book. → They are old books.）',
+              '4. 切勿漏轉名詞複數（Look at the shark. → Look at the sharks.）'
+            ],
+            examples: ['They are old books.', 'Look at the sharks.', 'These are red apples.', 'Those are big boxes.']
+          }
+        ],
+        miniQuizIds: ['P01', 'P05', 'P10']
+      },
+      {
+        id: 'quantifiers',
+        title: 'Uncountable & 量詞',
+        subtitle: 'NRU p.18–19',
+        icon: '🥛',
+        badge: '模組 3',
+        color: '#F5F3FF',
+        rules: [
+          {
+            heading: '💧 不可數名詞兩大禁區',
+            points: [
+              '❌ 前面<strong>不可用</strong> <span class="code-en">a / an</span>（不可說 a water / a bread）',
+              '❌ 字尾<strong>不可加</strong> <span class="code-en">-s</span>（不可說 milks / breads / cheeses）'
+            ]
+          },
+          {
+            heading: '📦 轉複數口訣：「只轉容器，食物不變！」',
+            points: [
+              '公式：<span class="code-en">數字 + 容器複數 + of + 不可數名詞（原形）</span>',
+              '例：<span class="code-en">two loaves of bread</span>、<span class="code-en">three cartons of milk</span>、<span class="code-en">four bottles of water</span>',
+              '⚠️ 高頻陷阱：<span class="code-en">a loaf of bread → two loaves of bread</span>（loaf 變 loaves，bread 不加 s！）'
+            ],
+            showQuantifierTable: true
+          },
+          {
+            heading: '🔍 Odd-One-Out 找錯配搭技巧（NRU p.19 Ex 12）',
+            points: [
+              '留意食物係<strong>液體</strong>定<strong>固體</strong>！',
+              '例：<span class="code-en">a bottle of</span> 配 water / milk（✅），但不可配 bread（❌）',
+              '例：<span class="code-en">a slice of</span> 配 bread / cake / cheese（✅），但不可配 milk（❌）',
+              '例：<span class="code-en">a cup of</span> 配 tea / coffee（✅），但不可配 cheese（❌）'
+            ]
+          }
+        ],
+        miniQuizIds: ['P06', 'Q07', 'Q08']
+      },
+      {
+        id: 'possessives',
+        title: 'Possessives 所有格',
+        subtitle: 'NRU Unit 3 p.26–30',
+        icon: '🎒',
+        badge: '模組 4',
+        color: '#FFFBEB',
+        rules: [
+          {
+            heading: '1️⃣ 所有格形容詞（後面必須跟名詞！）',
+            showPossAdjTable: true
+          },
+          {
+            heading: "2️⃣ 人與動物的所有格（'s / s'）",
+            points: [
+              '👤 1 個人或動物 → 加 <span class="code-en">\'s</span>：the boy\'s hat, Mary\'s umbrella, the cat\'s tail, Elisha\'s flowers, Jenny\'s ice cream',
+              '👥 2 個或以上（已有 -s 的規則複數）→ 只加撇號 <span class="code-en">s\'</span>：the girls\' hats, the boys\' bicycles',
+              '👶 不規則複數（字尾無 -s）→ 加 <span class="code-en">\'s</span>：the children\'s books, the women\'s bags, the men\'s umbrellas'
+            ],
+            examples: ["Elisha's flowers", "Jenny's ice cream", "the girls' hats", "the children's books"]
+          },
+          {
+            heading: '🚗 3️⃣ 死物／無生命物件所有格（用 of，不用 \'s）',
+            points: [
+              '公式：<span class="code-en">the + 部分 + of + 物件</span>',
+              '⚠️ <strong>特訓提醒</strong>：睇清括號提示，<strong>唔好加多餘字眼</strong>（例如唔好寫 my Dad house，直接寫 my house）；留意 <span class="code-en">Where\'s</span> 配單數、<span class="code-en">Where are</span> 配複數，普通名詞（如 bike）用小階！'
+            ],
+            examples: ['the trunk of the tree', "Where's the roof of my car?", "Where's the door of my house?", 'Where are the wheels of my bike?', 'Where are the hands of my clock?']
+          },
+          {
+            heading: '⚠️ 4️⃣ 必考 4 組易混詞對比',
+            showConfusableTable: true
+          }
+        ],
+        miniQuizIds: ['S01', 'S03', 'S05']
+      },
+      {
+        id: 'how_much_many',
+        title: 'How much – How many',
+        subtitle: 'NRU Unit 10 p.63–65',
+        icon: '🥧',
+        badge: '模組 5',
+        color: '#FFF1F2',
+        rules: [
+          {
+            heading: '🔢 How many（可數複數名詞）vs 💧 How much（不可數名詞）',
+            points: [
+              '<span class="code-en">How many + 可數複數名詞 + are there?</span> → 多 (+)：<span class="code-en">A lot!</span> ／ 少 (-)：<span class="code-en">Not many!</span>',
+              '<span class="code-en">How much + 不可數名詞 + is there?</span> → 多 (+)：<span class="code-en">A lot!</span> ／ 少 (-)：<span class="code-en">Not much!</span>'
+            ],
+            examples: ['How many potatoes are there?', 'Not many!', 'How much milk is there?', 'Not much!', 'A lot!']
+          },
+          {
+            heading: '💣 常見陷阱與量詞答法',
+            points: [
+              '💰 <span class="code-en">money</span> 係不可數 → <span class="code-en">How much money have you got?</span>',
+              '🐑 <span class="code-en">sheep</span> 係可數不規則複數 → <span class="code-en">How many sheep do you need?</span>',
+              '📦 量詞答法：How much milk is there? — <span class="code-en">3 cartons.</span> ／ bread → <span class="code-en">2 loaves.</span> ／ meat → <span class="code-en">1 kilo.</span> ／ sugar → <span class="code-en">1 kilo.</span>'
+            ],
+            examples: ['How much money have you got?', 'How many sheep do you need?', '3 cartons.', '2 loaves.']
+          },
+          {
+            heading: '🥧 課本 p.65 Writing Activity：整蘋果批（Apple Pie）便條',
+            points: [
+              '不可數材料用 <span class="code-en">How much</span>：<strong>flour</strong>（麵粉）、<strong>sugar</strong>（糖）、<strong>butter</strong>（牛油）',
+              '可數材料用 <span class="code-en">How many</span>：<strong>apples</strong>（蘋果）'
+            ],
+            examples: ['How much flour do we need?', 'How much sugar do we need?', 'How much butter do we need?', 'How many apples do we need?']
+          }
+        ],
+        miniQuizIds: ['Q01', 'Q02', 'Q05']
+      }
+    ];
+
+    /* ============================================================
+       3. TARGETED MISTAKE BUSTER CATEGORIES (Section 5)
+       ============================================================ */
+    const TRAP_CATEGORIES = [
+      {
+        id: 'trap_apostrophe',
+        title: "人名所有格漏寫 's",
+        icon: '✏️',
+        wrongEx: "They're Elisha flowers. ／ It's Jenny ice cream.",
+        rightEx: "They're Elisha's flowers. ／ It's Jenny's ice cream.",
+        rule: "講「邊個嘅嘢」，人名後面記得加 's！如果係 2 個或以上規則複數先至用 s'（the girls' hats）。"
+      },
+      {
+        id: 'trap_plural_case',
+        title: '複數句漏轉複數 & 誤用大階',
+        icon: '🔠',
+        wrongEx: "These are the girls' hat. ／ Where are the wheel of my Bike?",
+        rightEx: "These are the girls' hats. ／ Where are the wheels of my bike?",
+        rule: '留意 These are / Those are / Where are 後面名詞要轉複數！普通名詞（如 bike、clock、house）唔使大階。'
+      },
+      {
+        id: 'trap_of',
+        title: 'of 死物所有格多加無關字眼',
+        icon: '🏠',
+        wrongEx: 'the door of my Dad house ／ the hands of my Dad clock',
+        rightEx: 'the door of my house ／ the hands of my clock',
+        rule: '睇清楚題目括號提示，直接套用 the [部分] of my [物件]，唔好自己加多餘字（如 Dad）！'
+      },
+      {
+        id: 'trap_spelling',
+        title: '拼字小錯與句尾標點',
+        icon: '🔤',
+        wrongEx: 'kike ／ swin ／ 句子尾漏句號 .',
+        rightEx: 'kite ／ swim ／ 句子尾記得加 . 或 ?',
+        rule: '重點檢查：kite、swim、island、desert、compete、loaves、potatoes、tomatoes，同埋完整句子記得寫句號或問號！'
+      },
+      {
+        id: 'trap_textbook',
+        title: '課本補強題（Can I / Odd-One-Out / Apple Pie）',
+        icon: '🥧',
+        wrongEx: 'Can I go? — No, I can\'t. ／ How many flour do we need?',
+        rightEx: 'Can I go? — No, you can\'t. ／ How much flour do we need?',
+        rule: '問 Can I ...? 答句要轉 you；Apple pie 嘅 flour/sugar/butter 用 How much，apples 用 How many；做 Odd-One-Out 分清液體與固體！'
+      }
+    ];
+
+    /* ============================================================
+       4. FULL VERIFIED QUESTION BANK (72 Questions)
+       All 30 seed questions + 42 expanded strictly-in-scope questions
+       ============================================================ */
+    const QUESTIONS = [
+      // --- MODULE: PLURALS (16 questions) ---
+      { id: 'P01', module: 'plurals', type: 'input', prompt: '寫出複數：a photo → two ___', answer: 'photos', hint: '-o 例外字，只加 -s（radios, pianos, photos, videos）' },
+      { id: 'P02', module: 'plurals', type: 'input', prompt: '寫出複數：a tomato → four ___', answer: 'tomatoes', trap: 'trap_spelling', hint: '-o 結尾一般加 -es' },
+      { id: 'P03', module: 'plurals', type: 'input', prompt: '寫出複數：a cherry → five ___', answer: 'cherries', hint: '輔音 r + y，去 y 加 -ies' },
+      { id: 'P04', module: 'plurals', type: 'input', prompt: '寫出複數：a monkey → three ___', answer: 'monkeys', hint: '元音 e + y，直接加 -s' },
+      { id: 'P05', module: 'plurals', type: 'input', prompt: '寫出複數：a roof → two ___', answer: 'roofs', hint: '-f 例外字，只加 -s！' },
+      { id: 'P06', module: 'quantifiers', type: 'input', prompt: '寫出複數：a loaf of bread → two ___ of bread', answer: 'loaves', trap: 'trap_spelling', hint: 'loaf 變 loaves，bread 不可數不加 s' },
+      { id: 'P07', module: 'plurals', type: 'input', prompt: '寫出複數：a tooth → white ___', answer: 'teeth', hint: '不規則複數：oo → ee' },
+      { id: 'P08', module: 'plurals', type: 'input', prompt: '寫出複數：a child → three ___', answer: 'children', hint: '不規則複數：child → children' },
+      { id: 'P09', module: 'plurals', type: 'input', prompt: '寫出複數：a sheep → ten ___', answer: 'sheep', hint: '單複同形，不加 s' },
+      { id: 'P10', module: 'plurals', type: 'rewrite', prompt: '把句子改寫成複數：It is an old book.', answer: 'They are old books.', accept: ["They're old books."], trap: 'trap_plural_case', hint: 'It is → They are，去掉 an，形容詞 old 永不加 s，記得句號！' },
+      { id: 'P11', module: 'plurals', type: 'rewrite', prompt: '把句子改寫成複數：Look at the shark.', answer: 'Look at the sharks.', trap: 'trap_plural_case', hint: '記得把名詞 shark 轉複數 sharks，同埋加句號！' },
+      { id: 'P12', module: 'plurals', type: 'input', prompt: '寫出複數：a potato → six ___', answer: 'potatoes', trap: 'trap_spelling', hint: '-o 結尾一般加 -es（p-o-t-a-t-o-e-s）' },
+      { id: 'P13', module: 'plurals', type: 'input', prompt: '寫出複數：a piano → two ___', answer: 'pianos', hint: '-o 例外字，只加 -s（radios, pianos, photos, videos）' },
+      { id: 'P14', module: 'plurals', type: 'input', prompt: '寫出複數：a leaf → many ___', answer: 'leaves', hint: '字尾 -f 去 f 加 -ves（leaf → leaves）' },
+      { id: 'P15', module: 'plurals', type: 'input', prompt: '寫出複數：a mouse → three ___', answer: 'mice', hint: '不規則複數：mouse → mice' },
+      { id: 'P16', module: 'plurals', type: 'input', prompt: '寫出複數：a foot → two ___', answer: 'feet', hint: '不規則複數：foot → feet（oo → ee）' },
+      { id: 'P17', module: 'plurals', type: 'input', prompt: '寫出複數：a woman → two ___', answer: 'women', hint: '不規則複數：woman → women' },
+      { id: 'P18', module: 'plurals', type: 'input', prompt: '寫出複數：a goose → five ___', answer: 'geese', hint: '不規則複數：goose → geese' },
+      { id: 'P19', module: 'plurals', type: 'input', prompt: '寫出複數：an ox → two ___', answer: 'oxen', hint: '不規則複數：ox → oxen' },
+      { id: 'P20', module: 'plurals', type: 'input', prompt: '寫出複數：a valley → two ___', answer: 'valleys', hint: '元音 e + y，直接加 -s（valleys）' },
+      { id: 'P21', module: 'plurals', type: 'rewrite', prompt: '把句子改寫成複數：This is a red strawberry.', answer: 'These are red strawberries.', trap: 'trap_plural_case', hint: 'This is → These are，去掉 a，red 形容詞不加 s，strawberry → strawberries，加句號！' },
+      { id: 'P22', module: 'plurals', type: 'rewrite', prompt: '把句子改寫成複數：That is a sharp knife.', answer: 'Those are sharp knives.', trap: 'trap_plural_case', hint: 'That is → Those are，去掉 a，knife → knives，加句號！' },
+
+      // --- MODULE: HOW MUCH / HOW MANY (12 questions) ---
+      { id: 'Q01', module: 'how_much_many', type: 'mcq', prompt: '___ money have you got?', options: ['How much', 'How many'], answer: 'How much', hint: 'money（錢）係不可數名詞，用 How much！' },
+      { id: 'Q02', module: 'how_much_many', type: 'mcq', prompt: '___ sheep are there on the farm?', options: ['How much', 'How many'], answer: 'How many', hint: 'sheep 係可數不規則複數，用 How many！' },
+      { id: 'Q03', module: 'how_much_many', type: 'mcq', prompt: 'How much milk ___ there?', options: ['is', 'are'], answer: 'is', hint: 'How much 配不可數名詞，永遠用 is there！' },
+      { id: 'Q04', module: 'how_much_many', type: 'mcq', prompt: 'How many potatoes ___ there?', options: ['is', 'are'], answer: 'are', hint: 'How many 配複數名詞，永遠用 are there！' },
+      { id: 'Q05', module: 'how_much_many', type: 'mcq', prompt: 'How much butter is there? — Not ___!', options: ['much', 'many', 'lot'], answer: 'much', hint: 'butter 係不可數名詞，少用 Not much！' },
+      { id: 'Q06', module: 'how_much_many', type: 'mcq', prompt: 'How many biscuits are there? — Not ___!', options: ['much', 'many', 'lot'], answer: 'many', hint: 'biscuits 係可數複數，少用 Not many！' },
+      { id: 'Q10', module: 'how_much_many', type: 'mcq', prompt: '整蘋果批（Apple pie）：___ flour do we need?', options: ['How much', 'How many'], answer: 'How much', trap: 'trap_textbook', hint: 'flour（麵粉）係不可數名詞，用 How much！' },
+      { id: 'Q11', module: 'how_much_many', type: 'mcq', prompt: '整蘋果批（Apple pie）：___ sugar do we need?', options: ['How much', 'How many'], answer: 'How much', trap: 'trap_textbook', hint: 'sugar（糖）係不可數名詞，用 How much！' },
+      { id: 'Q12', module: 'how_much_many', type: 'mcq', prompt: '整蘋果批（Apple pie）：___ butter do we need?', options: ['How much', 'How many'], answer: 'How much', trap: 'trap_textbook', hint: 'butter（牛油）係不可數名詞，用 How much！' },
+      { id: 'Q13', module: 'how_much_many', type: 'mcq', prompt: '整蘋果批（Apple pie）：___ apples do we need?', options: ['How much', 'How many'], answer: 'How many', trap: 'trap_textbook', hint: 'apples（蘋果）係可數複數名詞，用 How many！' },
+      { id: 'Q14', module: 'how_much_many', type: 'mcq', prompt: 'How much bread is there? — 2 ___.', options: ['loaves', 'breads', 'loaf'], answer: 'loaves', hint: '麵包用條數，2 條係 2 loaves（bread 不可加 s）！' },
+      { id: 'Q15', module: 'how_much_many', type: 'mcq', prompt: 'How much olive oil is there?（很多 +）', options: ['A lot!', 'Not many!', 'Not much!'], answer: 'A lot!', hint: '無論可數或不可數，表達「很多（+）」都用 A lot!' },
+
+      // --- MODULE: QUANTIFIERS (8 questions) ---
+      { id: 'Q07', module: 'quantifiers', type: 'mcq', prompt: '找出不合適配搭（Odd-one-out）：a slice of ___', options: ['bread', 'cake', 'cheese', 'milk'], answer: 'milk', trap: 'trap_textbook', hint: 'milk 是液體，不能用 a slice of（一片）！' },
+      { id: 'Q08', module: 'quantifiers', type: 'mcq', prompt: '找出不合適配搭（Odd-one-out）：a bottle of ___', options: ['water', 'milk', 'lemonade', 'bread'], answer: 'bread', trap: 'trap_textbook', hint: 'bread 是固體，不能用 a bottle of（一樽）！' },
+      { id: 'Q09', module: 'quantifiers', type: 'mcq', prompt: '找出不合適配搭（Odd-one-out）：a cup of ___', options: ['tea', 'coffee', 'cheese'], answer: 'cheese', trap: 'trap_textbook', hint: 'cheese 不是飲品，不能用 a cup of（一杯）！' },
+      { id: 'Q16', module: 'quantifiers', type: 'mcq', prompt: '選擇正確複數寫法：3 紙盒牛奶', options: ['three cartons of milk', 'three carton of milk', 'three cartons of milks'], answer: 'three cartons of milk', hint: '只在容器 carton 加 s，milk 不可數永遠不加 s！' },
+      { id: 'Q17', module: 'quantifiers', type: 'mcq', prompt: '選擇正確量詞：___ of honey（一瓶蜜糖）', options: ['a jar', 'a loaf', 'a slice', 'a kilo'], answer: 'a jar', hint: '蜜糖用玻璃瓶裝：a jar of honey！' },
+      { id: 'Q18', module: 'quantifiers', type: 'mcq', prompt: '選擇正確量詞：___ of cereal（一盒穀物片）', options: ['a box', 'a glass', 'a cup', 'a jar'], answer: 'a box', hint: '穀物片用盒裝：a box of cereal！' },
+      { id: 'Q19', module: 'quantifiers', type: 'input', prompt: '填上正確量詞複數：a glass of water → three ___ of water', answer: 'glasses', hint: 'glass 以 -ss 結尾，複數加 -es → glasses！' },
+
+      // --- MODULE: POSSESSIVES (17 questions - ZERO Possessive Pronouns!) ---
+      { id: 'S01', module: 'possessives', type: 'input', prompt: "Whose flowers are they? (Elisha) → They're ___ flowers.", answer: "Elisha's", trap: 'trap_apostrophe', hint: "講「邊個嘅嘢」，人名後面記得加 's！" },
+      { id: 'S02', module: 'possessives', type: 'mcq', prompt: 'These are ___.', options: ["the girls' hats", "the girls' hat", "the girl's hats"], answer: "the girls' hats", trap: 'trap_plural_case', hint: "兩個女仔用 girls'，而且 These are 配複數帽 hats！" },
+      { id: 'S03', module: 'possessives', type: 'mcq', prompt: 'Those are ___ books.', options: ["the children's", "the childrens'", "the child's"], answer: "the children's", hint: "children 係不規則複數（字尾無 s），所有格加 's！" },
+      { id: 'S04', module: 'possessives', type: 'input', prompt: '(bike / wheels) Where are ___?', answer: 'the wheels of my bike', trap: 'trap_plural_case', hint: '死物用 of，Where are 後面用複數 wheels，普通名詞 bike 用小階！' },
+      { id: 'S05', module: 'possessives', type: 'mcq', prompt: "___ jacket is this? It's Emma's jacket.", options: ['Whose', "Who's"], answer: 'Whose', hint: '問「邊個嘅」+ 名詞（jacket），用 Whose！' },
+      { id: 'S06', module: 'possessives', type: 'mcq', prompt: "___ that man? I don't know.", options: ['Whose', "Who's"], answer: "Who's", hint: "Who's = Who is（邊個係）！" },
+      { id: 'S07', module: 'possessives', type: 'mcq', prompt: '___ got fair hair and blue eyes.', options: ["He's", 'His'], answer: "He's", hint: "He's got = He has got！" },
+      { id: 'S08', module: 'possessives', type: 'mcq', prompt: '___ names are Sparks and Specks.', options: ['Their', "They're"], answer: 'Their', hint: '後面有名詞 names，用所有格形容詞 Their！' },
+      { id: 'S09', module: 'possessives', type: 'mcq', prompt: 'Look at that bird! ___ tail is funny.', options: ['Its', "It's"], answer: 'Its', hint: "「佢嘅尾巴」用 Its（無撇號）；It's = It is！" },
+      { id: 'S10', module: 'possessives', type: 'input', prompt: "Whose ice cream is it? (Jenny) → It's ___ ice cream.", answer: "Jenny's", trap: 'trap_apostrophe', hint: "人名 Jenny 後面記得加 's（不是 Jenny ice cream）！" },
+      { id: 'S11', module: 'possessives', type: 'input', prompt: "Whose umbrella is this? (Mary) → It's ___ umbrella.", answer: "Mary's", trap: 'trap_apostrophe', hint: "1 個人名後面加 's → Mary's！" },
+      { id: 'S12', module: 'possessives', type: 'input', prompt: "(house / door) Where's ___?", answer: 'the door of my house', trap: 'trap_of', hint: '死物用 the [部分] of my [物件]，唔好加多餘字（如 Dad）！' },
+      { id: 'S13', module: 'possessives', type: 'input', prompt: '(clock / hands) Where are ___?', answer: 'the hands of my clock', trap: 'trap_of', hint: '直接套用 the hands of my clock，唔好加多餘字，clock 小階！' },
+      { id: 'S14', module: 'possessives', type: 'input', prompt: "(car / roof) Where's ___?", answer: 'the roof of my car', trap: 'trap_of', hint: '死物所有格用 of：the roof of my car！' },
+      { id: 'S15', module: 'possessives', type: 'mcq', prompt: '選擇正確寫法：那棵樹的樹幹', options: ['the trunk of the tree', "the tree's trunk", 'the trunk of my tree'], answer: 'the trunk of the tree', trap: 'trap_of', hint: '樹係無生命／植物，用 of：the trunk of the tree！' },
+      { id: 'S16', module: 'possessives', type: 'mcq', prompt: '___ my best friends.', options: ["They're", 'Their'], answer: "They're", hint: "They're = They are（佢哋係我最好嘅朋友）！" },
+      { id: 'S17', module: 'possessives', type: 'mcq', prompt: '___ hat is blue.', options: ['His', "He's"], answer: 'His', hint: '後面有名詞 hat，所以用所有格形容詞 His（佢嘅帽）！' },
+      { id: 'S18', module: 'possessives', type: 'mcq', prompt: 'Those are ___ bags.（幾位女士的袋）', options: ["the women's", "the womens'", "the woman's"], answer: "the women's", hint: "women 係不規則複數（字尾無 s），加 's！" },
+
+      // --- MODULE: CAN / CAN'T (10 questions) ---
+      { id: 'C01', module: 'can', type: 'mcq', prompt: 'Can I go to the cinema? — No, ___.', options: ["you can't", "I can't", 'you can'], answer: "you can't", trap: 'trap_textbook', hint: '問 Can I ...?（請求許可），答句主語要轉成 you！' },
+      { id: 'C02', module: 'can', type: 'input', prompt: "Juan can't fly a ___.（風箏）", answer: 'kite', trap: 'trap_spelling', hint: '注意拼字：k-i-t-e（不是 kike）！' },
+      { id: 'C03', module: 'can', type: 'input', prompt: 'Mary can ___ really well.（游泳）', answer: 'swim', trap: 'trap_spelling', hint: '注意拼字：s-w-i-m（不是 swin）！' },
+      { id: 'C04', module: 'can', type: 'mcq', prompt: 'Can I watch TV, Mum? — Yes, ___.', options: ['you can', 'I can', "you can't"], answer: 'you can', trap: 'trap_textbook', hint: '問 Can I ...? 同意許可要答 Yes, you can.' },
+      { id: 'C05', module: 'can', type: 'mcq', prompt: 'Ian can ___ a horse.', options: ['ride', 'rides', 'riding'], answer: 'ride', hint: 'can 後面永遠跟動詞原形（不加 -s 或 -ing）！' },
+      { id: 'C06', module: 'can', type: 'mcq', prompt: '寫出 can\'t 的完整長寫（Long form）：', options: ['cannot', 'can not', "can'not"], answer: 'cannot', hint: 'cannot 係連寫成一個字！' },
+      { id: 'C07', module: 'can', type: 'mcq', prompt: 'Can Tom climb a tree? — No, ___.', options: ["he can't", "she can't", "it can't"], answer: "he can't", hint: 'Tom 係男生，簡答代名詞用 he → No, he can\'t.' },
+      { id: 'C08', module: 'can', type: 'rewrite', prompt: '用正確標點寫出完整句子：tina can swim', answer: 'Tina can swim.', trap: 'trap_spelling', hint: '人名句首大階 Tina，句尾記得加句號 . ！' },
+
+      // --- MODULE: VOCAB (GSLang p.26, 36-37, 48-49) (11 questions) ---
+      { id: 'V01', module: 'vocab', type: 'input', prompt: '串出英文生字：島嶼（提示：s 不發音）', answer: 'island', trap: 'trap_spelling', hint: 'i-s-l-a-n-d，切勿漏寫不發音的 s！' },
+      { id: 'V02', module: 'vocab', type: 'input', prompt: '串出英文生字：沙漠（提示：只有 1 個 s）', answer: 'desert', trap: 'trap_spelling', hint: 'd-e-s-e-r-t（dessert 兩個 s 是甜品）！' },
+      { id: 'V03', module: 'vocab', type: 'input', prompt: '串出英文生字：比賽／競爭（Action Verb）', answer: 'compete', trap: 'trap_spelling', hint: 'c-o-m-p-e-t-e，切勿漏寫字尾的 e！' },
+      { id: 'V04', module: 'vocab', type: 'mcq', prompt: '課本把 glacier（冰川）歸類為？', options: ['Water', 'Land'], answer: 'Water', hint: '課本 GSLang p.36–37 把 glacier 歸入 Water（冰川可融化成湖）！' },
+      { id: 'V05', module: 'vocab', type: 'mcq', prompt: '「一袋薯片」的英文是？', options: ['a bag of potato chips', 'a bottle of potato chips', 'a cup of potato chips'], answer: 'a bag of potato chips', hint: '薯片用袋裝：a bag of potato chips！' },
+      { id: 'V06', module: 'vocab', type: 'mcq', prompt: 'potato chips（美式薯片）的英式寫法是？', options: ['crisps', 'chips', 'lemonade'], answer: 'crisps', hint: '英式寫法係 crisps，美式係 potato chips！' },
+      { id: 'V07', module: 'vocab', type: 'mcq', prompt: '「一罐菠蘿」的英文是？', options: ['a can of pineapple', 'a carton of pineapple', 'a bowl of pineapple'], answer: 'a can of pineapple', hint: 'GSLang p.26 例句：a can of pineapple！' },
+      { id: 'V08', module: 'vocab', type: 'mcq', prompt: '哪一個動詞解作「絆倒」？', options: ['trip', 'drop', 'clap', 'carry'], answer: 'trip', hint: 'trip = 絆倒；drop = 弄掉；clap = 拍手；carry = 搬／拿。' },
+      { id: 'V09', module: 'vocab', type: 'input', prompt: '串出英文生字：瀑布（water + fall 連寫）', answer: 'waterfall', hint: 'w-a-t-e-r-f-a-l-l，連寫不空格！' },
+      { id: 'V10', module: 'vocab', type: 'mcq', prompt: '以下哪個大自然景觀屬於 Land（陸地）？', options: ['valley', 'ocean', 'river', 'glacier'], answer: 'valley', hint: 'valley（山谷）屬於 Land；ocean, river, glacier 屬於 Water！' }
+    ];
+
+    const MODULE_LABELS = {
+      can: "Can / Can't",
+      plurals: 'Plurals 複數',
+      quantifiers: '不可數與量詞',
+      possessives: 'Possessives 所有格',
+      how_much_many: 'How much / How many',
+      vocab: 'GSLang 生字'
+    };
+
+    /* ============================================================
+       5. PERSISTENT STATE (localStorage)
+       ============================================================ */
+    const STORAGE_KEY = 'p2_ge_test2_v1';
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            stars: parsed.stars || 0,
+            masteredWords: parsed.masteredWords || [],
+            completedGames: parsed.completedGames || [],
+            completedGrammar: parsed.completedGrammar || [],
+            mistakes: parsed.mistakes || {}, // { qId: { userAns, count, updatedAt } }
+            mockHistory: parsed.mockHistory || [],
+            voiceRate: parsed.voiceRate || 0.9,
+            voiceAccent: parsed.voiceAccent || 'en-GB'
+          };
+        }
+      } catch (e) {}
+      return {
+        stars: 0,
+        masteredWords: [],
+        completedGames: [],
+        completedGrammar: [],
+        mistakes: {},
+        mockHistory: [],
+        voiceRate: 0.9,
+        voiceAccent: 'en-GB'
+      };
+    }
+
+    const progress = loadProgress();
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      } catch (e) {}
+      updateTopStats();
+    }
+
+    function addStars(n, reason) {
+      progress.stars += n;
+      saveProgress();
+      if (reason) showToast(`⭐ +${n} 粒星！${reason}`);
+    }
+
+    function recordMistake(qId, userAns) {
+      const prev = progress.mistakes[qId];
+      progress.mistakes[qId] = {
+        userAns: userAns || '（未填寫）',
+        count: prev ? prev.count + 1 : 1,
+        updatedAt: Date.now()
+      };
+      saveProgress();
+    }
+
+    function removeMistake(qId) {
+      if (progress.mistakes[qId]) {
+        delete progress.mistakes[qId];
+        saveProgress();
+      }
+    }
+
+    /* ============================================================
+       6. SPEECH SYNTHESIS (en-GB / en-US + Slow/Normal Rate)
+       ============================================================ */
+    let cachedVoices = [];
+    function refreshVoices() {
+      if ('speechSynthesis' in window) {
+        cachedVoices = window.speechSynthesis.getVoices() || [];
+      }
+    }
+    if ('speechSynthesis' in window) {
+      refreshVoices();
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+
+    function speak(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('此瀏覽器不支援語音朗讀');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = progress.voiceAccent;
+      utter.rate = progress.voiceRate;
+
+      const targetLang = progress.voiceAccent.toLowerCase();
+      let voice = cachedVoices.find(v => v.lang.toLowerCase() === targetLang && /daniel|martha|samantha|serena|google uk|google us|kate|arthur/i.test(v.name));
+      if (!voice) voice = cachedVoices.find(v => v.lang.toLowerCase() === targetLang);
+      if (!voice) voice = cachedVoices.find(v => v.lang.toLowerCase().startsWith('en'));
+      if (voice) utter.voice = voice;
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function toggleVoiceSpeed() {
+      progress.voiceRate = progress.voiceRate === 0.9 ? 0.68 : 0.9;
+      saveProgress();
+      showToast(progress.voiceRate < 0.8 ? '🐢 已切換：慢速朗讀（適合聽音默書）' : '🔊 已切換：正常語速');
+      speak('Good job');
+    }
+
+    function toggleVoiceAccent() {
+      progress.voiceAccent = progress.voiceAccent === 'en-GB' ? 'en-US' : 'en-GB';
+      saveProgress();
+      showToast(progress.voiceAccent === 'en-GB' ? '🇬🇧 已切換：英式英語 (en-GB)' : '🇺🇸 已切換：美式英語 (en-US)');
+      speak('water');
+    }
+
+    /* ============================================================
+       7. SMART FRIENDLY GRADING ENGINE
+       ============================================================ */
+    function normalizeApostrophe(str) {
+      return String(str || '')
+        .trim()
+        .replace(/\s+/g, ' ')
+        .replace(/[’‘`´]/g, "'");
+    }
+
+    function gradeQuestion(q, rawInput) {
+      const user = normalizeApostrophe(rawInput);
+      const accepted = [q.answer, ...(q.accept || [])].map(normalizeApostrophe);
+
+      if (accepted.includes(user)) {
+        return { ok: true, msg: '答啱晒！好叻！' };
+      }
+
+      // Specific diagnostic tips
+      let extraTip = '';
+      const userLower = user.toLowerCase();
+      const ansLower = accepted[0].toLowerCase();
+
+      if (!user) {
+        extraTip = '你仲未填寫答案呀，試吓寫落去！';
+      } else if (userLower === ansLower) {
+        extraTip = '字拼啱咗，但留意【大細階】呀！（句首／人名要大階，普通名詞如 bike / house 要小階）';
+      } else if (accepted.some(a => a.replace(/[.?!]$/, '') === user)) {
+        extraTip = '隻字都啱，但句尾漏咗標點符號（. 或 ?）呀！';
+      } else if (accepted.some(a => a.replace(/[.?!]$/, '').toLowerCase() === userLower)) {
+        extraTip = '留意句首大階、普通名詞小階，同埋句尾標點（. 或 ?）！';
+      } else if (accepted[0].includes("'") && !user.includes("'") && userLower === ansLower.replace("'", '')) {
+        extraTip = "漏咗撇號 ' 呀！人名所有格記得寫 's！";
+      } else if (userLower === 'kike' && ansLower === 'kite') {
+        extraTip = '小心！風箏係 k-i-t-e（不是 kike）！';
+      } else if (userLower === 'swin' && ansLower === 'swim') {
+        extraTip = '小心！游泳係 s-w-i-m（不是 swin）！';
+      } else if (userLower.includes('dad') && !ansLower.includes('dad')) {
+        extraTip = '唔好自己加多餘字眼（如 Dad），直接照括號套用公式！';
+      }
+
+      return {
+        ok: false,
+        msg: extraTip ? `${extraTip} ${q.hint}` : q.hint
+      };
+    }
+
+    /* ============================================================
+       8. APP UI STATE
+       ============================================================ */
+    const ui = {
+      tab: 'home',
+      // Vocab
+      vocabCatId: 'containers',
+      vocabMode: 'flashcard', // flashcard | spelling | list
+      fcIndex: 0,
+      fcFlipped: false,
+      spellIndex: 0,
+      spellRevealCount: 0,
+      spellFeedback: null,
+      // Grammar
+      grammarId: 'can',
+      grammarQuizState: {}, // { qId: { input, checked, ok, msg } }
+      // Games
+      gameLevel: 'nature', // nature | food | quantifier
+      foodIncludeExtra: true,
+      sortQueue: [],
+      sortIndex: 0,
+      sortBuckets: { A: [], B: [] },
+      sortFeedback: null,
+      sortMistakes: 0,
+      qGameSub: 'match', // match | odd
+      matchLeftIdx: null,
+      matchSolved: [],
+      matchRightOrder: [],
+      matchFeedback: null,
+      oddIdx: 0,
+      oddFeedback: null,
+      oddScore: 0,
+      // Traps
+      trapFilter: 'all', // all | trap_*
+      trapIdx: 0,
+      trapFeedback: null,
+      trapUserInput: '',
+      // Mock Test
+      mockConfig: { scope: 'all', count: 25 },
+      mockActive: false,
+      mockSubmitted: false,
+      mockQuestions: [],
+      mockAnswers: {},
+      mockResults: null,
+      // Mistakes
+      mistakeFilter: 'all',
+      mistakePracticeActive: false,
+      mistakeQueue: [],
+      mistakeIdx: 0,
+      mistakeFeedback: null
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function updateTopStats() {
+      const mCount = Object.keys(progress.mistakes).length;
+      document.getElementById('stat-stars').textContent = progress.stars;
+      document.getElementById('stat-mistakes').textContent = mCount;
+      const badge = document.getElementById('nav-mistake-badge');
+      badge.textContent = mCount;
+      badge.classList.toggle('hidden', mCount === 0);
+
+      document.getElementById('btn-voice-speed').textContent = progress.voiceRate < 0.8 ? '🐢 慢速朗讀' : '🔊 正常語速';
+      document.getElementById('btn-voice-accent').textContent = progress.voiceAccent === 'en-GB' ? '🇬🇧 英式' : '🇺🇸 美式';
+    }
+
+    function switchTab(tab, opts = {}) {
+      ui.tab = tab;
+      if (tab === 'vocab' && opts.catId) {
+        ui.vocabCatId = opts.catId;
+        ui.fcIndex = 0;
+        ui.fcFlipped = false;
+        ui.spellIndex = 0;
+        ui.spellRevealCount = 0;
+        ui.spellFeedback = null;
+      }
+      if (tab === 'vocab' && opts.mode) ui.vocabMode = opts.mode;
+      if (tab === 'grammar' && opts.grammarId) ui.grammarId = opts.grammarId;
+      if (tab === 'games' && opts.level) {
+        ui.gameLevel = opts.level;
+        initGameLevel();
+      } else if (tab === 'games' && ui.sortQueue.length === 0) {
+        initGameLevel();
+      }
+      if (tab === 'traps' && opts.trapFilter) {
+        ui.trapFilter = opts.trapFilter;
+        ui.trapIdx = 0;
+        ui.trapFeedback = null;
+      }
+      if (tab === 'mock' && opts.scope) {
+        ui.mockConfig.scope = opts.scope;
+        ui.mockActive = false;
+        ui.mockSubmitted = false;
+      }
+      if (tab === 'mistakes') {
+        ui.mistakePracticeActive = false;
+        ui.mistakeFeedback = null;
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function jsStr(str) {
+      return JSON.stringify(String(str || '')).replace(/"/g, '&quot;');
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    /* ============================================================
+       9. RENDER: HOME DASHBOARD (CATEGORY-FIRST REVISION MAP)
+       ============================================================ */
+    function renderHome() {
+      const totalUniqueWords = VOCAB_CATEGORIES.slice(0, 5).reduce((s, c) => s + c.items.length, 0);
+      const masteredCount = progress.masteredWords.length;
+      const pct = Math.min(100, Math.round(((masteredCount + progress.completedGrammar.length * 4 + progress.completedGames.length * 6) / (totalUniqueWords + 38)) * 100));
+      const mCount = Object.keys(progress.mistakes).length;
+
+      return `
+        <section class="hero">
+          <div style="flex: 1 1 320px;">
+            <h1>🌟 歡迎溫習 P2 GE Test 2！</h1>
+            <p>所有生字、文法、分類遊戲同模擬試題都已經<strong>按類別整理好</strong>，完全緊貼課本範圍，逐個單元打勾溫習就最穩陣！</p>
+            <div style="margin-top: 12px;">
+              <div class="between" style="font-size: 13px; font-weight: 700; color: #1E40AF;">
+                <span>總體溫習進度</span>
+                <span>${pct}% ｜ 已熟記 ${masteredCount} 個生字 ｜ ⭐ ${progress.stars} 粒星</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            </div>
+          </div>
+          <div class="row">
+            <button class="btn btn-primary" onclick="switchTab('mock')">📝 開始模擬測驗</button>
+            <button class="btn btn-rose" onclick="switchTab('traps')">🎯 易錯特訓</button>
+            ${mCount > 0 ? `<button class="btn btn-amber" onclick="switchTab('mistakes')">📕 重做 ${mCount} 條錯題</button>` : ''}
+          </div>
+        </section>
+
+        <div class="section-heading">
+          <h2>📚 第一類：必背生字溫習（按課本單元分類）</h2>
+          <span class="sub">點選任何單元進入閃卡、發音或聽音默書</span>
+        </div>
+        <div class="grid grid-3">
+          ${VOCAB_CATEGORIES.map(cat => {
+            const done = cat.items.filter(w => progress.masteredWords.includes(cat.id + ':' + w.en)).length;
+            return `
+              <button class="cat-tile" onclick="switchTab('vocab', { catId: '${cat.id}', mode: 'flashcard' })">
+                <div class="cat-tile-top">
+                  <div class="cat-icon" style="background:${cat.color}">${cat.icon}</div>
+                  <span class="cat-tag">${cat.items.length} 項</span>
+                </div>
+                <div class="cat-title">${cat.title}</div>
+                <div class="cat-desc">${cat.subtitle}</div>
+                <div class="cat-progress">${done === cat.items.length ? '✅ 已全部記熟！' : `已記熟 ${done} / ${cat.items.length}`}</div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="section-heading">
+          <h2>📖 第二類：5 大文法單元（口訣 + 例句發音 + 即時小測）</h2>
+          <span class="sub">逐個單元溫清規則與例外，絕無超綱內容</span>
+        </div>
+        <div class="grid grid-3">
+          ${GRAMMAR_MODULES.map(mod => {
+            const done = progress.completedGrammar.includes(mod.id);
+            return `
+              <button class="cat-tile" onclick="switchTab('grammar', { grammarId: '${mod.id}' })">
+                <div class="cat-tile-top">
+                  <div class="cat-icon" style="background:${mod.color}">${mod.icon}</div>
+                  <span class="cat-tag">${mod.badge}</span>
+                </div>
+                <div class="cat-title">${mod.title}</div>
+                <div class="cat-desc">${mod.subtitle}</div>
+                <div class="cat-progress">${done ? '✅ 已完成小試牛刀' : '點擊開始溫習 →'}</div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="section-heading">
+          <h2>🗂️ 第三類：互動分類遊戲 & 專屬特訓</h2>
+          <span class="sub">邊玩邊分清 Land/Water、可數/不可數、量詞配搭與易錯位</span>
+        </div>
+        <div class="grid grid-2">
+          <button class="cat-tile" onclick="switchTab('games', { level: 'nature' })">
+            <div class="cat-tile-top">
+              <div class="cat-icon" style="background:#ECFDF5">🏔️</div>
+              <span class="cat-tag">關卡 1</span>
+            </div>
+            <div class="cat-title">Nature 大自然分類遊戲</div>
+            <div class="cat-desc">把 11 個大自然生字分入 Land（6 個）與 Water（5 個）</div>
+            <div class="cat-progress">${progress.completedGames.includes('nature') ? '✅ 已通關！' : '去挑戰 →'}</div>
+          </button>
+
+          <button class="cat-tile" onclick="switchTab('games', { level: 'food' })">
+            <div class="cat-tile-top">
+              <div class="cat-icon" style="background:#FFFBEB">🥗</div>
+              <span class="cat-tag">關卡 2</span>
+            </div>
+            <div class="cat-title">Countable vs Uncountable 食物分類</div>
+            <div class="cat-desc">分清課本 16 個食物字 + money / sheep / sugar / flour / butter</div>
+            <div class="cat-progress">${progress.completedGames.includes('food') ? '✅ 已通關！' : '去挑戰 →'}</div>
+          </button>
+
+          <button class="cat-tile" onclick="switchTab('games', { level: 'quantifier' })">
+            <div class="cat-tile-top">
+              <div class="cat-icon" style="background:#F5F3FF">🧃</div>
+              <span class="cat-tag">關卡 3</span>
+            </div>
+            <div class="cat-title">量詞配對 & Odd-One-Out 找錯配搭</div>
+            <div class="cat-desc">熟習 NRU p.18–19 量詞配搭，一眼睇穿不合適食物</div>
+            <div class="cat-progress">${progress.completedGames.includes('quantifier') ? '✅ 已通關！' : '去挑戰 →'}</div>
+          </button>
+
+          <button class="cat-tile" onclick="switchTab('traps', { trapFilter: 'all' })" style="border-color:#FECDD3;">
+            <div class="cat-tile-top">
+              <div class="cat-icon" style="background:#FFF1F2">🎯</div>
+              <span class="cat-tag" style="background:#FFE4E6;color:#BE123C;">高頻失分位</span>
+            </div>
+            <div class="cat-title">小朋友專屬「易錯特訓」</div>
+            <div class="cat-desc">針對人名 's、複數句大小階、of 死物所有格、易錯串字與課本補強</div>
+            <div class="cat-progress" style="color:#BE123C;">重點攻克 5 大陷阱 →</div>
+          </button>
+        </div>
+      `;
+    }
+
+    /* ============================================================
+       10. RENDER: VOCAB (FLASHCARDS + SPELLING + WORD LIST)
+       ============================================================ */
+    function getCurrentVocabCat() {
+      return VOCAB_CATEGORIES.find(c => c.id === ui.vocabCatId) || VOCAB_CATEGORIES[0];
+    }
+
+    function renderVocab() {
+      const cat = getCurrentVocabCat();
+      const catPills = VOCAB_CATEGORIES.map(c => `
+        <button class="pill-btn ${c.id === cat.id ? 'active' : ''}" onclick="selectVocabCat('${c.id}')">
+          ${c.icon} ${c.title} (${c.items.length})
+        </button>
+      `).join('');
+
+      let body = '';
+      if (ui.vocabMode === 'flashcard') {
+        body = renderFlashcardView(cat);
+      } else if (ui.vocabMode === 'spelling') {
+        body = renderSpellingView(cat);
+      } else {
+        body = renderWordListView(cat);
+      }
+
+      return `
+        <div class="between mb-12">
+          <div>
+            <h2 style="margin:0;">📚 生字閃卡與聽音默書</h2>
+            <div class="text-muted">${cat.title} — ${cat.subtitle}</div>
+          </div>
+          <div class="seg-bar" style="margin:0;">
+            <button class="seg-btn ${ui.vocabMode === 'flashcard' ? 'active' : ''}" onclick="setVocabMode('flashcard')">🃏 閃卡溫習</button>
+            <button class="seg-btn ${ui.vocabMode === 'spelling' ? 'active' : ''}" onclick="setVocabMode('spelling')">✏️ 聽音默書</button>
+            <button class="seg-btn ${ui.vocabMode === 'list' ? 'active' : ''}" onclick="setVocabMode('list')">📋 詞彙總表</button>
+          </div>
+        </div>
+
+        <div class="pills-row">${catPills}</div>
+        ${body}
+      `;
+    }
+
+    function selectVocabCat(id) {
+      ui.vocabCatId = id;
+      ui.fcIndex = 0;
+      ui.fcFlipped = false;
+      ui.spellIndex = 0;
+      ui.spellRevealCount = 0;
+      ui.spellFeedback = null;
+      render();
+    }
+
+    function setVocabMode(mode) {
+      ui.vocabMode = mode;
+      ui.spellRevealCount = 0;
+      ui.spellFeedback = null;
+      render();
+    }
+
+    function renderFlashcardView(cat) {
+      const item = cat.items[ui.fcIndex] || cat.items[0];
+      const key = cat.id + ':' + item.en;
+      const isMastered = progress.masteredWords.includes(key);
+
+      return `
+        <div class="flashcard-wrap">
+          <div class="flashcard ${ui.fcFlipped ? 'flipped' : ''}" onclick="flipFlashcard()">
+            <div class="fc-meta">
+              <span class="badge badge-blue">${escapeHtml(item.type)}</span>
+              <span>第 ${ui.fcIndex + 1} / ${cat.items.length} 張 ${isMastered ? '✅' : ''}</span>
+            </div>
+
+            ${!ui.fcFlipped ? `
+              <div class="fc-word">${escapeHtml(item.en)}</div>
+              <div class="row mt-12" onclick="event.stopPropagation()">
+                <button class="btn btn-primary" onclick="speak(${jsStr(item.en)})">🔊 讀出英文</button>
+                ${item.plural ? `<button class="btn btn-soft" onclick="speak(${jsStr(item.plural)})">🔊 讀複數：${escapeHtml(item.plural)}</button>` : ''}
+              </div>
+              <div class="text-muted mt-16">👆 點擊卡片翻面看中文解釋與溫習貼士</div>
+            ` : `
+              <div class="fc-zh">${escapeHtml(item.zh)}</div>
+              <div class="fc-word" style="font-size:26px;margin-top:4px;">${escapeHtml(item.en)}</div>
+              ${item.plural ? `<div class="fc-extra">複數：<strong>${escapeHtml(item.plural)}</strong></div>` : ''}
+              ${item.example ? `
+                <div class="fc-extra mt-12" onclick="event.stopPropagation()">
+                  例句：<button class="speak-chip" onclick="speak(${jsStr(item.example)})">🔊 ${escapeHtml(item.example)}</button>
+                </div>
+              ` : ''}
+              ${item.tip ? `<div class="fc-tip">💡 ${escapeHtml(item.tip)}</div>` : ''}
+              <div class="row mt-16" onclick="event.stopPropagation()">
+                <button class="btn btn-soft btn-sm" onclick="speak(${jsStr(item.en)})">🔊 再聽一次</button>
+              </div>
+            `}
+          </div>
+
+          <div class="fc-controls">
+            <button class="btn" onclick="moveFlashcard(-1)">⬅️ 上一張</button>
+            <button class="btn ${isMastered ? 'btn-green' : ''}" onclick="toggleMastered(${jsStr(key)})">
+              ${isMastered ? '✅ 已記熟（按此取消）' : '⭐ 標記為已記熟'}
+            </button>
+            <button class="btn btn-primary" onclick="moveFlashcard(1)">下一張 ➡️</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function flipFlashcard() {
+      ui.fcFlipped = !ui.fcFlipped;
+      render();
+    }
+
+    function moveFlashcard(delta) {
+      const cat = getCurrentVocabCat();
+      ui.fcIndex = (ui.fcIndex + delta + cat.items.length) % cat.items.length;
+      ui.fcFlipped = false;
+      render();
+    }
+
+    function toggleMastered(key) {
+      const idx = progress.masteredWords.indexOf(key);
+      if (idx === -1) {
+        progress.masteredWords.push(key);
+        addStars(1, '記熟多一個生字！');
+      } else {
+        progress.masteredWords.splice(idx, 1);
+        saveProgress();
+      }
+      render();
+    }
+
+    function renderSpellingView(cat) {
+      const item = cat.items[ui.spellIndex] || cat.items[0];
+      const target = item.en;
+      const slots = target.split('').map((ch, idx) => {
+        if (ch === ' ') return `<span class="letter-slot space"></span>`;
+        const shown = idx < ui.spellRevealCount ? escapeHtml(ch) : '';
+        return `<span class="letter-slot">${shown}</span>`;
+      }).join('');
+
+      return `
+        <div class="flashcard-wrap">
+          <div class="card" style="text-align:center;">
+            <div class="between mb-12">
+              <span class="badge badge-purple">${escapeHtml(item.type)}</span>
+              <span class="text-muted">第 ${ui.spellIndex + 1} / ${cat.items.length} 題</span>
+            </div>
+
+            <div style="font-size:26px;font-weight:700;color:#1D4ED8;margin:8px 0;">${escapeHtml(item.zh)}</div>
+            ${item.tip ? `<div class="text-muted" style="margin-bottom:10px;">💡 貼士：${escapeHtml(item.tip)}</div>` : ''}
+
+            <div class="row" style="justify-content:center;margin:12px 0;">
+              <button class="btn btn-primary" onclick="speak(${jsStr(target)})">🔊 聽讀音默字</button>
+              <button class="btn btn-soft" onclick="revealSpellLetter()">💡 提示下一個字母</button>
+            </div>
+
+            <div class="letter-slots">${slots}</div>
+
+            <form onsubmit="checkSpelling(event)" style="display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:12px;">
+              <input id="spell-input" class="spell-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="輸入英文生字..." />
+              <div class="row" style="justify-content:center;">
+                <button type="submit" class="btn btn-green">✅ 檢查串字</button>
+                <button type="button" class="btn" onclick="showSpellAnswer()">👀 睇答案</button>
+              </div>
+            </form>
+
+            ${ui.spellFeedback ? `
+              <div class="feedback ${ui.spellFeedback.ok ? 'ok' : 'err'}" style="text-align:left;">
+                ${ui.spellFeedback.html}
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="fc-controls">
+            <button class="btn" onclick="moveSpelling(-1)">⬅️ 上一題</button>
+            <button class="btn btn-primary" onclick="moveSpelling(1)">下一題 ➡️</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function revealSpellLetter() {
+      const item = getCurrentVocabCat().items[ui.spellIndex];
+      if (ui.spellRevealCount < item.en.length) {
+        ui.spellRevealCount++;
+        if (item.en[ui.spellRevealCount - 1] === ' ' && ui.spellRevealCount < item.en.length) {
+          ui.spellRevealCount++;
+        }
+      }
+      render();
+    }
+
+    function checkSpelling(e) {
+      e.preventDefault();
+      const inputEl = document.getElementById('spell-input');
+      const val = normalizeApostrophe(inputEl ? inputEl.value : '');
+      const cat = getCurrentVocabCat();
+      const item = cat.items[ui.spellIndex];
+
+      if (val === item.en) {
+        const key = cat.id + ':' + item.en;
+        if (!progress.masteredWords.includes(key)) progress.masteredWords.push(key);
+        addStars(2, '默書全對！');
+        ui.spellFeedback = { ok: true, html: `🎉 完全正確！<strong>${escapeHtml(item.en)}</strong>（${escapeHtml(item.zh)}）` };
+        speak(item.en);
+      } else {
+        // Highlight character comparison
+        let diffHtml = '';
+        for (let i = 0; i < item.en.length; i++) {
+          const expected = item.en[i];
+          const got = val[i] || '';
+          if (expected === ' ') {
+            diffHtml += ' ';
+          } else if (got === expected) {
+            diffHtml += `<span style="color:#059669;font-weight:700;">${escapeHtml(expected)}</span>`;
+          } else {
+            diffHtml += `<span style="color:#E11D48;text-decoration:underline;font-weight:700;">${escapeHtml(expected)}</span>`;
+          }
+        }
+        ui.spellFeedback = {
+          ok: false,
+          html: `仲差少少！你寫咗「<strong>${escapeHtml(val || '空白')}</strong>」<br/>正確串法（紅字係唔同嘅字母）：<span style="font-size:20px;letter-spacing:1px;">${diffHtml}</span>${item.tip ? `<br/>💡 ${escapeHtml(item.tip)}` : ''}`
+        };
+      }
+      render();
+      const el = document.getElementById('spell-input');
+      if (el && !ui.spellFeedback.ok) {
+        el.value = val;
+        el.focus();
+      }
+    }
+
+    function showSpellAnswer() {
+      const item = getCurrentVocabCat().items[ui.spellIndex];
+      ui.spellRevealCount = item.en.length;
+      ui.spellFeedback = {
+        ok: false,
+        html: `正確寫法：<strong>${escapeHtml(item.en)}</strong>（${escapeHtml(item.zh)}）${item.tip ? `<br/>💡 ${escapeHtml(item.tip)}` : ''}`
+      };
+      speak(item.en);
+      render();
+    }
+
+    function moveSpelling(delta) {
+      const cat = getCurrentVocabCat();
+      ui.spellIndex = (ui.spellIndex + delta + cat.items.length) % cat.items.length;
+      ui.spellRevealCount = 0;
+      ui.spellFeedback = null;
+      render();
+    }
+
+    function renderWordListView(cat) {
+      return `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>英文（點擊發音）</th>
+                <th>中文意思</th>
+                <th>分類／複數</th>
+                <th>例句／貼士</th>
+                <th>熟記</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${cat.items.map(item => {
+                const key = cat.id + ':' + item.en;
+                const done = progress.masteredWords.includes(key);
+                return `
+                  <tr>
+                    <td>
+                      <button class="speak-chip" onclick="speak(${jsStr(item.en)})">🔊 ${escapeHtml(item.en)}</button>
+                    </td>
+                    <td style="font-weight:600;">${escapeHtml(item.zh)}</td>
+                    <td>
+                      <span class="badge badge-blue">${escapeHtml(item.type)}</span>
+                      ${item.plural ? `<div style="margin-top:4px;font-size:14px;">複數：<strong>${escapeHtml(item.plural)}</strong></div>` : ''}
+                    </td>
+                    <td style="font-size:14px;color:#374151;">
+                      ${item.example ? `<div><button class="btn btn-sm" style="min-height:32px;padding:2px 8px;" onclick="speak(${jsStr(item.example)})">🔊 ${escapeHtml(item.example)}</button></div>` : ''}
+                      ${item.tip ? `<div style="color:#B45309;margin-top:2px;">💡 ${escapeHtml(item.tip)}</div>` : ''}
+                    </td>
+                    <td>
+                      <button class="btn btn-sm ${done ? 'btn-green' : ''}" onclick="toggleMastered(${jsStr(key)})">${done ? '✅' : '⬜'}</button>
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    /* ============================================================
+       11. RENDER: GRAMMAR INTERACTIVE CARDS + 3-Q MINI QUIZ
+       ============================================================ */
+    function renderGrammar() {
+      const mod = GRAMMAR_MODULES.find(m => m.id === ui.grammarId) || GRAMMAR_MODULES[0];
+      const pills = GRAMMAR_MODULES.map(m => `
+        <button class="pill-btn amber ${m.id === mod.id ? 'active' : ''}" onclick="selectGrammar('${m.id}')">
+          ${m.icon} ${m.title}
+        </button>
+      `).join('');
+
+      const rulesHtml = mod.rules.map(r => {
+        let extra = '';
+        if (r.showIrregularTable) {
+          extra = `
+            <div class="table-wrap mt-12">
+              <table>
+                <thead><tr><th>單數 Singular</th><th>複數 Plural（點擊聽音）</th><th>中文</th></tr></thead>
+                <tbody>
+                  ${IRREGULAR_PLURALS.map(([s, p, zh]) => `
+                    <tr>
+                      <td><button class="speak-chip" onclick="speak(${jsStr(s)})">🔊 ${s}</button></td>
+                      <td><button class="speak-chip" style="background:#ECFDF5;border-color:#A7F3D0;color:#065F46;" onclick="speak(${jsStr(p)})">🔊 ${p}</button></td>
+                      <td>${zh}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+        if (r.showQuantifierTable) {
+          const qItems = VOCAB_CATEGORIES.find(c => c.id === 'quantifiers_vocab').items;
+          extra = `
+            <div class="table-wrap mt-12">
+              <table>
+                <thead><tr><th>單數</th><th>複數（容器轉複數）</th><th>中文</th></tr></thead>
+                <tbody>
+                  ${qItems.map(q => `
+                    <tr>
+                      <td><button class="speak-chip" onclick="speak(${jsStr(q.en)})">🔊 ${q.en}</button></td>
+                      <td><button class="speak-chip" style="background:#F5F3FF;border-color:#DDD6FE;color:#5B21B6;" onclick="speak(${jsStr(q.plural)})">🔊 ${q.plural}</button></td>
+                      <td>${q.zh}${q.tip ? `<div style="color:#B45309;font-size:12px;">💡 ${q.tip}</div>` : ''}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+        if (r.showPossAdjTable) {
+          const rows = [
+            ['I', 'my', 'my book'],
+            ['you', 'your', 'your bag'],
+            ['he', 'his', 'his bike'],
+            ['she', 'her', 'her umbrella'],
+            ['it', 'its（無撇號）', 'its tail'],
+            ['we', 'our', 'our classroom'],
+            ['they', 'their', 'their names']
+          ];
+          extra = `
+            <div class="table-wrap mt-12">
+              <table>
+                <thead><tr><th>人稱代名詞</th><th>所有格形容詞（後必跟名詞）</th><th>例句（點擊發音）</th></tr></thead>
+                <tbody>
+                  ${rows.map(([p, a, ex]) => `
+                    <tr>
+                      <td><strong>${p}</strong></td>
+                      <td><span class="code-en">${a}</span></td>
+                      <td><button class="speak-chip" onclick="speak(${jsStr(ex)})">🔊 ${ex}</button></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+        if (r.showConfusableTable) {
+          const rows = [
+            ['Whose', '邊個嘅（+ 名詞）', "Whose jacket is this?", "Who's", 'Who is（邊個係）', "Who's that man?"],
+            ['His', '佢嘅（+ 名詞）', 'His hat is blue.', "He's", 'He is / He has', "He's got fair hair."],
+            ['Their', '佢哋嘅（+ 名詞）', 'Their names are Sparks and Specks.', "They're", 'They are', "They're my friends."],
+            ['Its', '佢嘅（+ 名詞，無撇號）', 'Its tail is funny.', "It's", 'It is', "It's a cute bird."]
+          ];
+          extra = `
+            <div class="table-wrap mt-12">
+              <table>
+                <thead><tr><th>所有格（+名詞）</th><th>意思</th><th>例句</th><th>縮寫形式</th><th>等於</th><th>例句</th></tr></thead>
+                <tbody>
+                  ${rows.map(([a, am, ae, b, bm, be]) => `
+                    <tr>
+                      <td><strong style="color:#1D4ED8;">${a}</strong></td>
+                      <td>${am}</td>
+                      <td><button class="btn btn-sm" onclick="speak(${jsStr(ae)})">🔊 ${ae}</button></td>
+                      <td><strong style="color:#BE123C;">${b}</strong></td>
+                      <td>${bm}</td>
+                      <td><button class="btn btn-sm" onclick="speak(${jsStr(be)})">🔊 ${be}</button></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="rule-box">
+            <h3>${r.heading}</h3>
+            ${r.points ? `<ul>${r.points.map(pt => `<li>${pt}</li>`).join('')}</ul>` : ''}
+            ${r.examples ? `<div class="example-list">${r.examples.map(ex => `<button class="speak-chip" onclick="speak(${jsStr(ex)})">🔊 ${escapeHtml(ex)}</button>`).join('')}</div>` : ''}
+            ${extra}
+          </div>
+        `;
+      }).join('');
+
+      const miniQs = mod.miniQuizIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+      const miniHtml = miniQs.map((q, i) => renderSingleInteractiveQ(q, i + 1, 'grammar')).join('');
+
+      return `
+        <div class="between mb-12">
+          <div>
+            <h2 style="margin:0;">📖 文法互動速查卡</h2>
+            <div class="text-muted">${mod.badge}：${mod.title}（${mod.subtitle}）</div>
+          </div>
+          <button class="btn btn-purple btn-sm" onclick="startCategoryMock('${mod.id}')">📝 專考此文法類別</button>
+        </div>
+
+        <div class="pills-row">${pills}</div>
+        ${rulesHtml}
+
+        <div class="section-heading">
+          <h2>⚡ 即時 3 題小試牛刀（${mod.title}）</h2>
+          <span class="sub">答對即拎星星，答錯會自動存入錯題本</span>
+        </div>
+        ${miniHtml}
+      `;
+    }
+
+    function selectGrammar(id) {
+      ui.grammarId = id;
+      render();
+    }
+
+    function renderSingleInteractiveQ(q, num, context) {
+      const st = ui.grammarQuizState[q.id] || {};
+      let inputHtml = '';
+
+      if (q.type === 'mcq') {
+        inputHtml = `
+          <div class="mcq-grid">
+            ${q.options.map(opt => {
+              let cls = 'mcq-opt';
+              if (st.checked) {
+                if (opt === q.answer) cls += ' correct';
+                else if (opt === st.input && !st.ok) cls += ' wrong';
+              } else if (st.input === opt) {
+                cls += ' selected';
+              }
+              return `<button class="${cls}" onclick="answerGrammarMcq('${q.id}', ${jsStr(opt)})">${escapeHtml(opt)}</button>`;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        inputHtml = `
+          <form onsubmit="answerGrammarInput(event, '${q.id}')" class="row">
+            <input id="gq-${q.id}" class="text-ans" style="flex:1 1 260px;" type="text" value="${escapeHtml(st.input || '')}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="輸入英文答案..." />
+            <button type="submit" class="btn btn-primary">檢查答案</button>
+          </form>
+        `;
+      }
+
+      return `
+        <div class="q-card">
+          <div class="between">
+            <span class="badge badge-amber">第 ${num} 題</span>
+            <button class="btn btn-sm" onclick="speak(${jsStr(q.prompt.replace(/___/g, 'blank').replace(/[^\x20-\x7E]/g, ' '))})">🔊 讀題目英文</button>
+          </div>
+          <div class="q-prompt">${escapeHtml(q.prompt)}</div>
+          ${inputHtml}
+          ${st.checked ? `
+            <div class="feedback ${st.ok ? 'ok' : 'err'}">
+              ${st.ok ? '🎉 ' : '💡 '} ${escapeHtml(st.msg)}
+              ${!st.ok ? `<div style="margin-top:4px;">正確答案：<strong>${escapeHtml(q.answer)}</strong>（已自動加入錯題本）</div>` : ''}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function answerGrammarMcq(qId, opt) {
+      const q = QUESTIONS.find(x => x.id === qId);
+      const res = gradeQuestion(q, opt);
+      ui.grammarQuizState[qId] = { input: opt, checked: true, ok: res.ok, msg: res.msg };
+      if (res.ok) {
+        addStars(1, '答啱文法題！');
+        checkGrammarModuleDone();
+      } else {
+        recordMistake(qId, opt);
+      }
+      render();
+    }
+
+    function answerGrammarInput(e, qId) {
+      e.preventDefault();
+      const el = document.getElementById('gq-' + qId);
+      const val = el ? el.value : '';
+      const q = QUESTIONS.find(x => x.id === qId);
+      const res = gradeQuestion(q, val);
+      ui.grammarQuizState[qId] = { input: val, checked: true, ok: res.ok, msg: res.msg };
+      if (res.ok) {
+        addStars(2, '文法填充答啱！');
+        checkGrammarModuleDone();
+      } else {
+        recordMistake(qId, val);
+      }
+      render();
+    }
+
+    function checkGrammarModuleDone() {
+      const mod = GRAMMAR_MODULES.find(m => m.id === ui.grammarId);
+      if (!mod) return;
+      const allOk = mod.miniQuizIds.every(id => ui.grammarQuizState[id] && ui.grammarQuizState[id].ok);
+      if (allOk && !progress.completedGrammar.includes(mod.id)) {
+        progress.completedGrammar.push(mod.id);
+        addStars(3, `完成「${mod.title}」小試牛刀！`);
+      }
+    }
+
+    /* ============================================================
+       12. RENDER: SORTING GAMES (3 LEVELS)
+       ============================================================ */
+    function initGameLevel() {
+      ui.sortFeedback = null;
+      ui.sortMistakes = 0;
+      ui.sortIndex = 0;
+      ui.sortBuckets = { A: [], B: [] };
+
+      if (ui.gameLevel === 'nature') {
+        ui.sortQueue = shuffle(NATURE_SORT_DATA);
+      } else if (ui.gameLevel === 'food') {
+        const list = ui.foodIncludeExtra ? FOOD_SORT_DATA : FOOD_SORT_DATA.filter(x => x.group === 'core');
+        ui.sortQueue = shuffle(list);
+      } else if (ui.gameLevel === 'quantifier') {
+        ui.matchLeftIdx = null;
+        ui.matchSolved = [];
+        ui.matchRightOrder = shuffle(QUANTIFIER_MATCH_PAIRS.map((_, i) => i));
+        ui.matchFeedback = null;
+        ui.oddIdx = 0;
+        ui.oddFeedback = null;
+        ui.oddScore = 0;
+      }
+    }
+
+    function selectGameLevel(level) {
+      ui.gameLevel = level;
+      initGameLevel();
+      render();
+    }
+
+    function renderGames() {
+      const pills = `
+        <div class="pills-row">
+          <button class="pill-btn green ${ui.gameLevel === 'nature' ? 'active' : ''}" onclick="selectGameLevel('nature')">🏔️ 關卡 1：Nature 大自然分類 (11)</button>
+          <button class="pill-btn green ${ui.gameLevel === 'food' ? 'active' : ''}" onclick="selectGameLevel('food')">🥗 關卡 2：可數 vs 不可數食物</button>
+          <button class="pill-btn green ${ui.gameLevel === 'quantifier' ? 'active' : ''}" onclick="selectGameLevel('quantifier')">🧃 關卡 3：量詞配對 & Odd-One-Out</button>
+        </div>
+      `;
+
+      let content = '';
+      if (ui.gameLevel === 'nature') {
+        content = renderSortGame({
+          title: '關卡 1：Nature 大自然分類',
+          subtitle: '點選下方「Land 陸地（6 個）」或「Water 水域（5 個）」幫每個生字歸位！',
+          binA: { key: 'Land', label: '🏔️ Land 陸地', sub: '共 6 個', cls: 'land' },
+          binB: { key: 'Water', label: '🌊 Water 水域', sub: '共 5 個', cls: 'water' },
+          gameId: 'nature'
+        });
+      } else if (ui.gameLevel === 'food') {
+        content = `
+          <div class="row mb-12">
+            <button class="btn btn-sm ${!ui.foodIncludeExtra ? 'btn-primary' : ''}" onclick="setFoodMode(false)">課本 p.63（16 字）</button>
+            <button class="btn btn-sm ${ui.foodIncludeExtra ? 'btn-primary' : ''}" onclick="setFoodMode(true)">進階挑戰（16 字 + money, sheep, sugar, flour, butter）</button>
+          </div>
+          ${renderSortGame({
+            title: '關卡 2：Countable vs Uncountable 食物分類',
+            subtitle: '判斷每個字係可數（How many）定不可數（How much）！',
+            binA: { key: 'Countable', label: '🔢 Countable 可數', sub: '配 How many / are there', cls: 'countable' },
+            binB: { key: 'Uncountable', label: '💧 Uncountable 不可數', sub: '配 How much / is there', cls: 'uncountable' },
+            gameId: 'food'
+          })}
+        `;
+      } else {
+        content = renderQuantifierGame();
+      }
+
+      return `
+        <h2 style="margin:0 0 12px;">🗂️ 分類小遊戲（點擊歸類，支援 iPad 觸控）</h2>
+        ${pills}
+        ${content}
+      `;
+    }
+
+    function setFoodMode(includeExtra) {
+      ui.foodIncludeExtra = includeExtra;
+      initGameLevel();
+      render();
+    }
+
+    function renderSortGame(cfg) {
+      const done = ui.sortIndex >= ui.sortQueue.length;
+      const cur = ui.sortQueue[ui.sortIndex];
+
+      return `
+        <div class="card">
+          <div class="between mb-12">
+            <div>
+              <h3 style="margin:0;">${cfg.title}</h3>
+              <div class="text-muted">${cfg.subtitle}</div>
+            </div>
+            <button class="btn btn-sm" onclick="initGameLevel();render();">🔄 重新洗牌</button>
+          </div>
+
+          ${!done ? `
+            <div class="sort-card">
+              <div class="text-muted">第 ${ui.sortIndex + 1} / ${ui.sortQueue.length} 個</div>
+              <div style="font-size:34px;font-weight:700;margin:8px 0 4px;">${escapeHtml(cur.en)}</div>
+              <div style="font-size:18px;color:#4B5563;margin-bottom:12px;">${escapeHtml(cur.zh)}</div>
+              <button class="btn btn-soft btn-sm" onclick="speak(${jsStr(cur.en)})">🔊 聽讀音</button>
+            </div>
+
+            <div class="sort-bins">
+              <button class="sort-bin ${cfg.binA.cls}" onclick="pickSortBucket('${cfg.binA.key}', 'A', '${cfg.gameId}')">
+                <div style="font-size:22px;font-weight:700;">${cfg.binA.label}</div>
+                <div style="font-size:13px;opacity:0.85;">${cfg.binA.sub}</div>
+                <div class="sorted-chips">${ui.sortBuckets.A.map(w => `<span class="mini-chip">${escapeHtml(w)}</span>`).join('')}</div>
+              </button>
+              <button class="sort-bin ${cfg.binB.cls}" onclick="pickSortBucket('${cfg.binB.key}', 'B', '${cfg.gameId}')">
+                <div style="font-size:22px;font-weight:700;">${cfg.binB.label}</div>
+                <div style="font-size:13px;opacity:0.85;">${cfg.binB.sub}</div>
+                <div class="sorted-chips">${ui.sortBuckets.B.map(w => `<span class="mini-chip">${escapeHtml(w)}</span>`).join('')}</div>
+              </button>
+            </div>
+          ` : `
+            <div class="feedback ok" style="text-align:center;padding:24px;">
+              <div style="font-size:34px;">🏆</div>
+              <div style="font-size:20px;margin:6px 0;">全數分類完成！</div>
+              <div>總共答錯 ${ui.sortMistakes} 次，好叻呀！</div>
+              <button class="btn btn-green mt-16" onclick="initGameLevel();render();">🔄 再玩一次</button>
+            </div>
+            <div class="sort-bins mt-16">
+              <div class="sort-bin ${cfg.binA.cls}" style="cursor:default;">
+                <div style="font-weight:700;">${cfg.binA.label}（${ui.sortBuckets.A.length}）</div>
+                <div class="sorted-chips">${ui.sortBuckets.A.map(w => `<span class="mini-chip">${escapeHtml(w)}</span>`).join('')}</div>
+              </div>
+              <div class="sort-bin ${cfg.binB.cls}" style="cursor:default;">
+                <div style="font-weight:700;">${cfg.binB.label}（${ui.sortBuckets.B.length}）</div>
+                <div class="sorted-chips">${ui.sortBuckets.B.map(w => `<span class="mini-chip">${escapeHtml(w)}</span>`).join('')}</div>
+              </div>
+            </div>
+          `}
+
+          ${ui.sortFeedback ? `<div class="feedback ${ui.sortFeedback.ok ? 'ok' : 'err'}">${ui.sortFeedback.msg}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function pickSortBucket(bucketKey, slot, gameId) {
+      const cur = ui.sortQueue[ui.sortIndex];
+      if (!cur) return;
+      if (cur.bucket === bucketKey) {
+        ui.sortBuckets[slot].push(cur.en);
+        ui.sortIndex++;
+        ui.sortFeedback = { ok: true, msg: `✅ 答啱！${cur.en}（${cur.zh}）→ ${cur.bucket}。${cur.tip}` };
+        speak(cur.en);
+        if (ui.sortIndex >= ui.sortQueue.length) {
+          if (!progress.completedGames.includes(gameId)) progress.completedGames.push(gameId);
+          addStars(5, '完成分類小遊戲！');
+        }
+      } else {
+        ui.sortMistakes++;
+        ui.sortFeedback = { ok: false, msg: `❌ 再諗諗！提示：${cur.tip}` };
+      }
+      render();
+    }
+
+    function renderQuantifierGame() {
+      return `
+        <div class="seg-bar">
+          <button class="seg-btn ${ui.qGameSub === 'match' ? 'active' : ''}" onclick="ui.qGameSub='match';render();">🔗 量詞配對 (12 組)</button>
+          <button class="seg-btn ${ui.qGameSub === 'odd' ? 'active' : ''}" onclick="ui.qGameSub='odd';render();">🔍 Odd-One-Out 找錯配搭 (${ODD_ONE_OUT_DATA.length} 題)</button>
+        </div>
+        ${ui.qGameSub === 'match' ? renderQuantifierMatch() : renderOddOneOut()}
+      `;
+    }
+
+    function renderQuantifierMatch() {
+      const allDone = ui.matchSolved.length === QUANTIFIER_MATCH_PAIRS.length;
+      return `
+        <div class="card">
+          <div class="between mb-12">
+            <div>
+              <h3 style="margin:0;">🔗 量詞配對遊戲</h3>
+              <div class="text-muted">先點選左邊「容器量詞」，再點選右邊對應的「食物／飲品」！（已完成 ${ui.matchSolved.length} / ${QUANTIFIER_MATCH_PAIRS.length}）</div>
+            </div>
+            <button class="btn btn-sm" onclick="initGameLevel();render();">🔄 重新開始</button>
+          </div>
+
+          ${allDone ? `
+            <div class="feedback ok" style="text-align:center;">
+              🎉 12 組量詞全部配對成功！記得複數只轉容器（例如 <strong>two loaves of bread</strong>）！
+            </div>
+          ` : `
+            <div class="grid grid-2">
+              <div>
+                <div style="font-weight:700;margin-bottom:8px;color:#1D4ED8;">1️⃣ 選容器量詞</div>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  ${QUANTIFIER_MATCH_PAIRS.map((p, i) => {
+                    const solved = ui.matchSolved.includes(i);
+                    const sel = ui.matchLeftIdx === i;
+                    return `<button class="mcq-opt ${solved ? 'correct' : sel ? 'selected' : ''}" ${solved ? 'disabled' : ''} onclick="pickMatchLeft(${i})">${p.left} ${solved ? `<strong>${p.right}</strong> ✅` : ''}</button>`;
+                  }).join('')}
+                </div>
+              </div>
+              <div>
+                <div style="font-weight:700;margin-bottom:8px;color:#047857;">2️⃣ 配對食物／飲品</div>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  ${ui.matchRightOrder.map(idx => {
+                    const p = QUANTIFIER_MATCH_PAIRS[idx];
+                    const solved = ui.matchSolved.includes(idx);
+                    return `<button class="mcq-opt ${solved ? 'correct' : ''}" ${solved ? 'disabled' : ''} onclick="pickMatchRight(${idx})">${p.right}（${p.zh.replace(/^一[樽杯條盒瓶罐塊碗紙公斤袋包]+/, '')}）</button>`;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+          `}
+
+          ${ui.matchFeedback ? `<div class="feedback ${ui.matchFeedback.ok ? 'ok' : 'err'}">${ui.matchFeedback.msg}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function pickMatchLeft(i) {
+      ui.matchLeftIdx = i;
+      render();
+    }
+
+    function pickMatchRight(rightIdx) {
+      if (ui.matchLeftIdx === null) {
+        ui.matchFeedback = { ok: false, msg: '請先點選左邊的容器量詞！' };
+        render();
+        return;
+      }
+      const leftPair = QUANTIFIER_MATCH_PAIRS[ui.matchLeftIdx];
+      const rightPair = QUANTIFIER_MATCH_PAIRS[rightIdx];
+
+      // Allow valid interchangeable matches too (e.g. a carton of milk, a bottle of water)
+      const validDirect = ui.matchLeftIdx === rightIdx;
+      if (validDirect) {
+        ui.matchSolved.push(rightIdx);
+        ui.matchLeftIdx = null;
+        ui.matchFeedback = { ok: true, msg: `✅ 配對成功！${leftPair.left} ${leftPair.right}（${leftPair.zh}）→ 複數：${leftPair.plural}` };
+        speak(`${leftPair.left} ${leftPair.right}`);
+        if (ui.matchSolved.length === QUANTIFIER_MATCH_PAIRS.length) {
+          if (!progress.completedGames.includes('quantifier')) progress.completedGames.push('quantifier');
+          addStars(5, '完成全部 12 組量詞配對！');
+        }
+      } else {
+        ui.matchFeedback = { ok: false, msg: `❌ 再試一次！「${leftPair.left}」最適合配課本配搭「${leftPair.zh}」喔！` };
+      }
+      render();
+    }
+
+    function renderOddOneOut() {
+      const done = ui.oddIdx >= ODD_ONE_OUT_DATA.length;
+      const item = ODD_ONE_OUT_DATA[ui.oddIdx];
+
+      if (done) {
+        return `
+          <div class="card" style="text-align:center;">
+            <div style="font-size:38px;">🎯</div>
+            <h3>Odd-One-Out 挑戰完成！</h3>
+            <p>得分：<strong>${ui.oddScore} / ${ODD_ONE_OUT_DATA.length}</strong></p>
+            <button class="btn btn-primary" onclick="ui.oddIdx=0;ui.oddScore=0;ui.oddFeedback=null;render();">🔄 再挑戰一次</button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="card">
+          <div class="between mb-12">
+            <span class="badge badge-rose">NRU p.19 Ex 12 題型</span>
+            <span class="text-muted">第 ${ui.oddIdx + 1} / ${ODD_ONE_OUT_DATA.length} 題</span>
+          </div>
+          <div class="q-prompt">找出<strong>不合適</strong>的配搭（Odd-One-Out）：<span class="code-en" style="font-size:22px;">${escapeHtml(item.quantifier)} ___</span></div>
+          <div class="mcq-grid">
+            ${item.options.map(opt => {
+              let cls = 'mcq-opt';
+              if (ui.oddFeedback) {
+                if (opt === item.odd) cls += ' correct';
+                else if (opt === ui.oddFeedback.picked && !ui.oddFeedback.ok) cls += ' wrong';
+              }
+              return `<button class="${cls}" ${ui.oddFeedback ? 'disabled' : ''} onclick="pickOdd(${jsStr(opt)})">${escapeHtml(opt)}</button>`;
+            }).join('')}
+          </div>
+          ${ui.oddFeedback ? `
+            <div class="feedback ${ui.oddFeedback.ok ? 'ok' : 'err'}">
+              ${ui.oddFeedback.ok ? '🎉 搵啱咗！' : '💡 唔係呢個！'} ${escapeHtml(item.hint)}
+            </div>
+            <div class="mt-12"><button class="btn btn-primary" onclick="nextOdd()">下一題 ➡️</button></div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function pickOdd(opt) {
+      const item = ODD_ONE_OUT_DATA[ui.oddIdx];
+      const ok = opt === item.odd;
+      if (ok) {
+        ui.oddScore++;
+        addStars(1, '一眼睇穿錯誤配搭！');
+      }
+      ui.oddFeedback = { ok, picked: opt };
+      render();
+    }
+
+    function nextOdd() {
+      ui.oddIdx++;
+      ui.oddFeedback = null;
+      if (ui.oddIdx >= ODD_ONE_OUT_DATA.length && !progress.completedGames.includes('quantifier')) {
+        progress.completedGames.push('quantifier');
+        addStars(3, '完成 Odd-One-Out 特訓！');
+      }
+      render();
+    }
+
+    /* ============================================================
+       13. RENDER: MISTAKE BUSTER (TARGETED DRILLS)
+       ============================================================ */
+    function getTrapQuestions() {
+      const allTrap = QUESTIONS.filter(q => q.trap);
+      if (ui.trapFilter === 'all') return allTrap;
+      return allTrap.filter(q => q.trap === ui.trapFilter);
+    }
+
+    function renderTraps() {
+      const list = getTrapQuestions();
+      const curTrapInfo = TRAP_CATEGORIES.find(t => t.id === ui.trapFilter);
+      const q = list[ui.trapIdx % Math.max(1, list.length)];
+
+      const pills = `
+        <div class="pills-row">
+          <button class="pill-btn rose ${ui.trapFilter === 'all' ? 'active' : ''}" onclick="selectTrapFilter('all')">🔥 全部 5 類混合 (${QUESTIONS.filter(x => x.trap).length})</button>
+          ${TRAP_CATEGORIES.map(t => `
+            <button class="pill-btn rose ${ui.trapFilter === t.id ? 'active' : ''}" onclick="selectTrapFilter('${t.id}')">
+              ${t.icon} ${t.title} (${QUESTIONS.filter(x => x.trap === t.id).length})
+            </button>
+          `).join('')}
+        </div>
+      `;
+
+      const banner = curTrapInfo ? `
+        <div class="callout-trap">
+          <div class="title">${curTrapInfo.icon} 重點提醒：${curTrapInfo.title}</div>
+          <div>❌ 常見錯例：<span style="text-decoration:line-through;color:#9F1239;">${escapeHtml(curTrapInfo.wrongEx)}</span></div>
+          <div>✅ 正確寫法：<strong style="color:#065F46;">${escapeHtml(curTrapInfo.rightEx)}</strong></div>
+          <div style="margin-top:6px;font-size:14px;color:#374151;">💡 ${escapeHtml(curTrapInfo.rule)}</div>
+        </div>
+      ` : `
+        <div class="callout-trap">
+          <div class="title">🎯 專屬「易錯特訓」5 大失分位</div>
+          <div style="font-size:14px;color:#374151;">根據功課真實錯題整理：1. 人名漏 's ｜ 2. 複數句與大細階 ｜ 3. of 死物所有格唔加多餘字 ｜ 4. 拼字與句號 ｜ 5. Can I / Odd-One-Out / Apple Pie。點選上方分類可以逐項特訓！</div>
+        </div>
+      `;
+
+      let qBody = '';
+      if (q) {
+        const fb = ui.trapFeedback;
+        qBody = `
+          <div class="q-card">
+            <div class="between">
+              <span class="badge badge-rose">特訓第 ${(ui.trapIdx % list.length) + 1} / ${list.length} 題 ｜ ${MODULE_LABELS[q.module]}</span>
+              <span class="text-muted">${q.type === 'mcq' ? '選擇題' : q.type === 'rewrite' ? '句子改寫（留意大細階及標點）' : '填充題'}</span>
+            </div>
+            <div class="q-prompt">${escapeHtml(q.prompt)}</div>
+
+            ${q.type === 'mcq' ? `
+              <div class="mcq-grid">
+                ${q.options.map(opt => {
+                  let cls = 'mcq-opt';
+                  if (fb) {
+                    if (opt === q.answer) cls += ' correct';
+                    else if (opt === fb.picked && !fb.ok) cls += ' wrong';
+                  }
+                  return `<button class="${cls}" ${fb ? 'disabled' : ''} onclick="submitTrapMcq('${q.id}', ${jsStr(opt)})">${escapeHtml(opt)}</button>`;
+                }).join('')}
+              </div>
+            ` : `
+              <form onsubmit="submitTrapInput(event, '${q.id}')" class="row">
+                <input id="trap-input" class="text-ans" style="flex:1 1 280px;" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="輸入英文答案..." value="${escapeHtml(fb ? fb.picked : '')}" ${fb && fb.ok ? 'disabled' : ''} />
+                <button type="submit" class="btn btn-rose">檢查答案</button>
+              </form>
+            `}
+
+            ${fb ? `
+              <div class="feedback ${fb.ok ? 'ok' : 'err'}">
+                ${fb.ok ? '🎉 ' : '💡 '} ${escapeHtml(fb.msg)}
+                ${!fb.ok ? `<div style="margin-top:4px;">正確答案：<strong>${escapeHtml(q.answer)}</strong>（已自動加入錯題本）</div>` : ''}
+              </div>
+            ` : ''}
+
+            <div class="between mt-16">
+              <button class="btn" onclick="moveTrap(-1)">⬅️ 上一題</button>
+              <button class="btn btn-primary" onclick="moveTrap(1)">下一題 ➡️</button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <h2 style="margin:0 0 12px;">🎯 專屬「易錯特訓」（Mistake Buster）</h2>
+        ${pills}
+        ${banner}
+        ${qBody}
+      `;
+    }
+
+    function selectTrapFilter(f) {
+      ui.trapFilter = f;
+      ui.trapIdx = 0;
+      ui.trapFeedback = null;
+      render();
+    }
+
+    function submitTrapMcq(qId, opt) {
+      const q = QUESTIONS.find(x => x.id === qId);
+      const res = gradeQuestion(q, opt);
+      ui.trapFeedback = { ok: res.ok, msg: res.msg, picked: opt };
+      if (res.ok) addStars(2, '攻克易錯陷阱！');
+      else recordMistake(qId, opt);
+      render();
+    }
+
+    function submitTrapInput(e, qId) {
+      e.preventDefault();
+      const val = document.getElementById('trap-input')?.value || '';
+      const q = QUESTIONS.find(x => x.id === qId);
+      const res = gradeQuestion(q, val);
+      ui.trapFeedback = { ok: res.ok, msg: res.msg, picked: val };
+      if (res.ok) addStars(2, '攻克易錯陷阱！');
+      else recordMistake(qId, val);
+      render();
+    }
+
+    function moveTrap(delta) {
+      const list = getTrapQuestions();
+      ui.trapIdx = (ui.trapIdx + delta + list.length) % list.length;
+      ui.trapFeedback = null;
+      render();
+    }
+
+    /* ============================================================
+       14. RENDER: MOCK TEST (FULL OR BY CATEGORY)
+       ============================================================ */
+    function startCategoryMock(scope) {
+      ui.mockConfig.scope = scope;
+      ui.tab = 'mock';
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === 'mock'));
+      startMockTest();
+    }
+
+    function startMockTest() {
+      let pool = [];
+      if (ui.mockConfig.scope === 'all') {
+        // Balanced selection across all modules + extra weight for trap questions
+        const modules = ['can', 'plurals', 'quantifiers', 'possessives', 'how_much_many', 'vocab'];
+        const target = ui.mockConfig.count;
+        const perMod = Math.max(2, Math.floor(target / modules.length));
+        modules.forEach(m => {
+          const mQs = shuffle(QUESTIONS.filter(q => q.module === m));
+          pool.push(...mQs.slice(0, perMod));
+        });
+        const usedIds = new Set(pool.map(q => q.id));
+        const remainingTraps = shuffle(QUESTIONS.filter(q => q.trap && !usedIds.has(q.id)));
+        const remainingAll = shuffle(QUESTIONS.filter(q => !usedIds.has(q.id)));
+        for (const q of [...remainingTraps, ...remainingAll]) {
+          if (pool.length >= target) break;
+          if (!usedIds.has(q.id)) {
+            pool.push(q);
+            usedIds.add(q.id);
+          }
+        }
+        pool = shuffle(pool);
+      } else {
+        pool = shuffle(QUESTIONS.filter(q => q.module === ui.mockConfig.scope));
+      }
+
+      ui.mockQuestions = pool;
+      ui.mockAnswers = {};
+      ui.mockResults = null;
+      ui.mockActive = true;
+      ui.mockSubmitted = false;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderMock() {
+      if (!ui.mockActive) {
+        const scopePills = [
+          ['all', '🌟 綜合全範圍（平衡 5 大文法 + 生字 + 易錯位）'],
+          ['can', `🦸 只考 Can / Can't (${QUESTIONS.filter(q => q.module === 'can').length} 題)`],
+          ['plurals', `🐾 只考 Plurals 複數 (${QUESTIONS.filter(q => q.module === 'plurals').length} 題)`],
+          ['quantifiers', `🥛 只考不可數與量詞 (${QUESTIONS.filter(q => q.module === 'quantifiers').length} 題)`],
+          ['possessives', `🎒 只考 Possessives 所有格 (${QUESTIONS.filter(q => q.module === 'possessives').length} 題)`],
+          ['how_much_many', `🥧 只考 How much / How many (${QUESTIONS.filter(q => q.module === 'how_much_many').length} 題)`],
+          ['vocab', `📚 只考 GSLang 生字 (${QUESTIONS.filter(q => q.module === 'vocab').length} 題)`]
+        ];
+
+        return `
+          <div class="card">
+            <h2 style="margin:0 0 8px;">📝 模擬測驗模式（Mock Test）</h2>
+            <p class="text-muted" style="margin-top:0;">你可以揀「綜合模擬測驗」，或者<strong>單獨揀一個類別</strong>做專項測驗！交卷後會即時批改、顯示逐題中文解析，並自動將錯題加入錯題本。</p>
+
+            <div style="font-weight:700;margin:16px 0 8px;">1️⃣ 選擇測驗範圍：</div>
+            <div class="pills-row">
+              ${scopePills.map(([id, label]) => `
+                <button class="pill-btn purple ${ui.mockConfig.scope === id ? 'active' : ''}" onclick="ui.mockConfig.scope='${id}';render();">${label}</button>
+              `).join('')}
+            </div>
+
+            ${ui.mockConfig.scope === 'all' ? `
+              <div style="font-weight:700;margin:14px 0 8px;">2️⃣ 選擇題數：</div>
+              <div class="row mb-12">
+                <button class="btn ${ui.mockConfig.count === 15 ? 'btn-purple' : ''}" onclick="ui.mockConfig.count=15;render();">快速小測（15 題）</button>
+                <button class="btn ${ui.mockConfig.count === 25 ? 'btn-purple' : ''}" onclick="ui.mockConfig.count=25;render();">標準模擬卷（25 題，推薦）</button>
+                <button class="btn ${ui.mockConfig.count === 30 ? 'btn-purple' : ''}" onclick="ui.mockConfig.count=30;render();">完整挑戰卷（30 題）</button>
+              </div>
+            ` : ''}
+
+            <div class="mt-16">
+              <button class="btn btn-purple" style="font-size:17px;padding:12px 26px;" onclick="startMockTest()">🚀 開始測驗</button>
+            </div>
+
+            ${progress.mockHistory.length > 0 ? `
+              <div class="mt-16" style="border-top:1px solid var(--border);padding-top:14px;">
+                <div style="font-weight:700;margin-bottom:8px;">📊 最近測驗成績紀錄</div>
+                <div class="row">
+                  ${progress.mockHistory.slice(-5).reverse().map(h => `
+                    <span class="badge badge-purple" style="padding:6px 12px;font-size:13px;">
+                      ${escapeHtml(h.label)}：${h.score}/${h.total} (${Math.round((h.score / h.total) * 100)}%)
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      const answeredCount = ui.mockQuestions.filter(q => (ui.mockAnswers[q.id] || '').trim() !== '').length;
+
+      let summaryHtml = '';
+      if (ui.mockSubmitted && ui.mockResults) {
+        const { score, total, wrongIds, byMod } = ui.mockResults;
+        const pct = Math.round((score / total) * 100);
+        const cheer = pct >= 90 ? '🏆 太厲害啦！準備非常充足！' : pct >= 75 ? '🌟 表現好好！溫多幾次錯題就滿分！' : '💪 加油！按下面將錯題再練一次就會好快進步！';
+        summaryHtml = `
+          <div class="card mb-12" style="background:linear-gradient(135deg,#F5F3FF,#EFF6FF);border-color:#C4B5FD;">
+            <div class="between">
+              <div>
+                <div style="font-size:28px;font-weight:700;color:#5B21B6;">總分：${score} / ${total}（${pct}%）</div>
+                <div style="font-size:16px;font-weight:600;margin-top:4px;">${cheer}</div>
+              </div>
+              <div class="row">
+                ${wrongIds.length > 0 ? `<button class="btn btn-rose" onclick="switchTab('mistakes')">📕 立即重做 ${wrongIds.length} 題錯題</button>` : ''}
+                <button class="btn btn-purple" onclick="ui.mockActive=false;render();">🔄 再考一份</button>
+              </div>
+            </div>
+            <div class="row mt-12">
+              ${Object.entries(byMod).map(([m, s]) => `
+                <span class="badge ${s.ok === s.tot ? 'badge-green' : 'badge-amber'}" style="padding:6px 11px;font-size:13px;">
+                  ${MODULE_LABELS[m]}：${s.ok}/${s.tot}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="between mb-12">
+          <div>
+            <h2 style="margin:0;">📝 模擬測驗（共 ${ui.mockQuestions.length} 題）</h2>
+            <div class="text-muted">範圍：${ui.mockConfig.scope === 'all' ? '綜合全範圍' : MODULE_LABELS[ui.mockConfig.scope]} ｜ 已作答 ${answeredCount} / ${ui.mockQuestions.length}</div>
+          </div>
+          <button class="btn btn-sm" onclick="ui.mockActive=false;render();">⬅️ 返回選擇範圍</button>
+        </div>
+
+        ${summaryHtml}
+
+        ${ui.mockQuestions.map((q, idx) => {
+          const val = ui.mockAnswers[q.id] || '';
+          const res = ui.mockSubmitted && ui.mockResults ? ui.mockResults.details[q.id] : null;
+          return `
+            <div class="q-card" style="${res ? (res.ok ? 'border-color:#A7F3D0;' : 'border-color:#FECDD3;') : ''}">
+              <div class="between">
+                <span class="badge badge-purple">第 ${idx + 1} 題 ｜ ${MODULE_LABELS[q.module]}</span>
+                <span class="text-muted">${q.type === 'mcq' ? '選擇題' : q.type === 'rewrite' ? '句子改寫' : '填充題'}</span>
+              </div>
+              <div class="q-prompt">${escapeHtml(q.prompt)}</div>
+
+              ${q.type === 'mcq' ? `
+                <div class="mcq-grid">
+                  ${q.options.map(opt => {
+                    let cls = 'mcq-opt';
+                    if (res) {
+                      if (opt === q.answer) cls += ' correct';
+                      else if (opt === val && !res.ok) cls += ' wrong';
+                    } else if (val === opt) {
+                      cls += ' selected';
+                    }
+                    return `<button class="${cls}" ${ui.mockSubmitted ? 'disabled' : ''} onclick="setMockAns('${q.id}', ${jsStr(opt)})">${escapeHtml(opt)}</button>`;
+                  }).join('')}
+                </div>
+              ` : `
+                <input class="text-ans" type="text" value="${escapeHtml(val)}" ${ui.mockSubmitted ? 'disabled' : ''} oninput="ui.mockAnswers['${q.id}']=this.value" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="輸入英文答案..." />
+              `}
+
+              ${res ? `
+                <div class="feedback ${res.ok ? 'ok' : 'err'}">
+                  ${res.ok ? '✅ 答啱！' : `❌ 答錯（你寫咗：${escapeHtml(val || '空白')}）｜ 正解：<strong>${escapeHtml(q.answer)}</strong><br/>💡 ${escapeHtml(res.msg)}`}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
+
+        ${!ui.mockSubmitted ? `
+          <div style="text-align:center;margin-top:20px;">
+            <button class="btn btn-green" style="font-size:18px;padding:14px 36px;" onclick="submitMockTest()">✅ 交卷並即時批改</button>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function setMockAns(qId, val) {
+      ui.mockAnswers[qId] = val;
+      render();
+    }
+
+    function submitMockTest() {
+      let score = 0;
+      const details = {};
+      const wrongIds = [];
+      const byMod = {};
+
+      ui.mockQuestions.forEach(q => {
+        const val = ui.mockAnswers[q.id] || '';
+        const res = gradeQuestion(q, val);
+        details[q.id] = res;
+        if (!byMod[q.module]) byMod[q.module] = { ok: 0, tot: 0 };
+        byMod[q.module].tot++;
+        if (res.ok) {
+          score++;
+          byMod[q.module].ok++;
+        } else {
+          wrongIds.push(q.id);
+          recordMistake(q.id, val);
+        }
+      });
+
+      ui.mockResults = { score, total: ui.mockQuestions.length, details, wrongIds, byMod };
+      ui.mockSubmitted = true;
+
+      progress.mockHistory.push({
+        label: ui.mockConfig.scope === 'all' ? '綜合卷' : MODULE_LABELS[ui.mockConfig.scope],
+        score,
+        total: ui.mockQuestions.length,
+        at: Date.now()
+      });
+      if (progress.mockHistory.length > 20) progress.mockHistory.shift();
+      addStars(Math.max(2, Math.round(score / 3)), `完成模擬測驗（${score}/${ui.mockQuestions.length}）`);
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ============================================================
+       15. RENDER: MISTAKE NOTEBOOK
+       ============================================================ */
+    function renderMistakes() {
+      const allIds = Object.keys(progress.mistakes);
+      const filteredIds = ui.mistakeFilter === 'all'
+        ? allIds
+        : allIds.filter(id => {
+            const q = QUESTIONS.find(x => x.id === id);
+            return q && q.module === ui.mistakeFilter;
+          });
+
+      if (allIds.length === 0) {
+        return `
+          <div class="card" style="text-align:center;padding:36px 20px;">
+            <div style="font-size:48px;">🎉</div>
+            <h2 style="margin:10px 0 6px;">錯題本空空如也！</h2>
+            <p class="text-muted">目前未有任何錯題。去做「易錯特訓」或「模擬測驗」，答錯嘅題目會自動收錄喺呢度方便重練。</p>
+            <div class="row mt-16" style="justify-content:center;">
+              <button class="btn btn-rose" onclick="switchTab('traps')">🎯 去易錯特訓</button>
+              <button class="btn btn-purple" onclick="switchTab('mock')">📝 去模擬測驗</button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (ui.mistakePracticeActive) {
+        const qId = ui.mistakeQueue[ui.mistakeIdx];
+        const q = QUESTIONS.find(x => x.id === qId);
+        if (!q) {
+          ui.mistakePracticeActive = false;
+          return renderMistakes();
+        }
+        const fb = ui.mistakeFeedback;
+
+        return `
+          <div class="between mb-12">
+            <h2 style="margin:0;">🔥 錯題重練（第 ${ui.mistakeIdx + 1} / ${ui.mistakeQueue.length} 題）</h2>
+            <button class="btn btn-sm" onclick="ui.mistakePracticeActive=false;render();">⬅️ 返回錯題清單</button>
+          </div>
+          <div class="q-card">
+            <span class="badge badge-rose">${MODULE_LABELS[q.module]}</span>
+            <div class="q-prompt">${escapeHtml(q.prompt)}</div>
+            ${q.type === 'mcq' ? `
+              <div class="mcq-grid">
+                ${q.options.map(opt => {
+                  let cls = 'mcq-opt';
+                  if (fb) {
+                    if (opt === q.answer) cls += ' correct';
+                    else if (opt === fb.picked && !fb.ok) cls += ' wrong';
+                  }
+                  return `<button class="${cls}" ${fb ? 'disabled' : ''} onclick="submitMistakeRetry('${q.id}', ${jsStr(opt)})">${escapeHtml(opt)}</button>`;
+                }).join('')}
+              </div>
+            ` : `
+              <form onsubmit="submitMistakeInput(event, '${q.id}')" class="row">
+                <input id="mistake-input" class="text-ans" style="flex:1 1 260px;" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="再寫一次正確答案..." />
+                <button type="submit" class="btn btn-green">檢查答案</button>
+              </form>
+            `}
+            ${fb ? `
+              <div class="feedback ${fb.ok ? 'ok' : 'err'}">
+                ${fb.ok ? '🎉 答啱啦！呢題已經由錯題本移除！' : `💡 仲差少少：${escapeHtml(fb.msg)}<br/>正解：<strong>${escapeHtml(q.answer)}</strong>`}
+              </div>
+              <div class="mt-12">
+                <button class="btn btn-primary" onclick="nextMistakeRetry()">${ui.mistakeIdx + 1 < ui.mistakeQueue.length ? '下一條錯題 ➡️' : '完成重練 ✅'}</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      const modCounts = {};
+      allIds.forEach(id => {
+        const q = QUESTIONS.find(x => x.id === id);
+        if (q) modCounts[q.module] = (modCounts[q.module] || 0) + 1;
+      });
+
+      return `
+        <div class="between mb-12">
+          <div>
+            <h2 style="margin:0;">📕 我的錯題本（共 ${allIds.length} 題）</h2>
+            <div class="text-muted">重做答啱後會自動從錯題本剔除！</div>
+          </div>
+          <div class="row">
+            <button class="btn btn-rose" onclick="startMistakeRetry()">🔥 開始重做（${filteredIds.length} 題）</button>
+            <button class="btn btn-sm" onclick="clearAllMistakes()">🗑️ 清空錯題本</button>
+          </div>
+        </div>
+
+        <div class="pills-row">
+          <button class="pill-btn rose ${ui.mistakeFilter === 'all' ? 'active' : ''}" onclick="ui.mistakeFilter='all';render();">全部 (${allIds.length})</button>
+          ${Object.entries(modCounts).map(([m, c]) => `
+            <button class="pill-btn rose ${ui.mistakeFilter === m ? 'active' : ''}" onclick="ui.mistakeFilter='${m}';render();">${MODULE_LABELS[m]} (${c})</button>
+          `).join('')}
+        </div>
+
+        ${filteredIds.map(id => {
+          const q = QUESTIONS.find(x => x.id === id);
+          const rec = progress.mistakes[id];
+          if (!q) return '';
+          return `
+            <div class="q-card">
+              <div class="between">
+                <span class="badge badge-rose">${MODULE_LABELS[q.module]} ｜ 錯咗 ${rec.count} 次</span>
+                <button class="btn btn-sm" onclick="removeMistake('${id}');render();">✅ 標記已懂</button>
+              </div>
+              <div class="q-prompt" style="font-size:17px;margin:8px 0;">${escapeHtml(q.prompt)}</div>
+              <div style="font-size:14px;">
+                <div>❌ 上次填寫：<span style="color:#BE123C;">${escapeHtml(rec.userAns)}</span></div>
+                <div>✅ 正確答案：<strong style="color:#065F46;">${escapeHtml(q.answer)}</strong></div>
+                <div style="color:#92400E;margin-top:4px;">💡 ${escapeHtml(q.hint)}</div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    function startMistakeRetry() {
+      const ids = Object.keys(progress.mistakes).filter(id => {
+        if (ui.mistakeFilter === 'all') return true;
+        const q = QUESTIONS.find(x => x.id === id);
+        return q && q.module === ui.mistakeFilter;
+      });
+      if (ids.length === 0) return;
+      ui.mistakeQueue = shuffle(ids);
+      ui.mistakeIdx = 0;
+      ui.mistakeFeedback = null;
+      ui.mistakePracticeActive = true;
+      render();
+    }
+
+    function submitMistakeRetry(qId, val) {
+      const q = QUESTIONS.find(x => x.id === qId);
+      const res = gradeQuestion(q, val);
+      ui.mistakeFeedback = { ok: res.ok, msg: res.msg, picked: val };
+      if (res.ok) {
+        removeMistake(qId);
+        addStars(2, '成功改正錯題！');
+      } else {
+        recordMistake(qId, val);
+      }
+      render();
+    }
+
+    function submitMistakeInput(e, qId) {
+      e.preventDefault();
+      const val = document.getElementById('mistake-input')?.value || '';
+      submitMistakeRetry(qId, val);
+    }
+
+    function nextMistakeRetry() {
+      ui.mistakeIdx++;
+      ui.mistakeFeedback = null;
+      if (ui.mistakeIdx >= ui.mistakeQueue.length) {
+        ui.mistakePracticeActive = false;
+        showToast('🎉 完成今輪錯題重練！');
+      }
+      render();
+    }
+
+    function clearAllMistakes() {
+      if (confirm('確定清空所有錯題紀錄？')) {
+        progress.mistakes = {};
+        saveProgress();
+        render();
+      }
+    }
+
+    /* ============================================================
+       16. MASTER RENDER
+       ============================================================ */
+    function render() {
+      updateTopStats();
+      const root = document.getElementById('app-root');
+      if (ui.tab === 'home') root.innerHTML = renderHome();
+      else if (ui.tab === 'vocab') root.innerHTML = renderVocab();
+      else if (ui.tab === 'grammar') root.innerHTML = renderGrammar();
+      else if (ui.tab === 'games') root.innerHTML = renderGames();
+      else if (ui.tab === 'traps') root.innerHTML = renderTraps();
+      else if (ui.tab === 'mock') root.innerHTML = renderMock();
+      else if (ui.tab === 'mistakes') root.innerHTML = renderMistakes();
+    }
+
+    // Boot
+    initGameLevel();
+    render();
+  </script>
+</body>
+</html>
