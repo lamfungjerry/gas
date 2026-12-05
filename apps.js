@@ -45,6 +45,12 @@ const apps = [
         url: "https://lamfungjerry.github.io/gas/engtest2/",
         icon: "icons/engtest2.png"
       },
+      {
+        pos: [2, 4],
+        title: "隨身發音",
+        url: "https://lamfungjerry.github.io/gas/other/speak.html",
+        icon: "icons/speak.png"
+      },
       
       {
         pos: [6, 1],

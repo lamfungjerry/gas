@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>隨身發音詞典</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="隨身發音" />
+  <meta name="theme-color" content="#F7F8FA" />
+  <link rel="apple-touch-icon" href="../icons/speak.png" />
+  <link rel="icon" type="image/png" href="../icons/speak.png" />
+
+  <style>
+    :root {
+      --bg: #F7F8FA;
+      --card: #FFFFFF;
+      --border: #E5E7EB;
+      --text: #111827;
+      --muted: #6B7280;
+      --accent: #10B981;
+      --accent-dark: #059669;
+      --accent-soft: #ECFDF5;
+      --blue: #2563EB;
+      --blue-soft: #EFF6FF;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --rose: #E11D48;
+      --rose-soft: #FFF1F2;
+      --radius: 18px;
+      --shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "PingFang HK", "PingFang TC", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Noto Sans TC", sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding-top: calc(12px + var(--safe-top));
+      padding-bottom: calc(36px + var(--safe-bottom));
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10B981, #14B8A6);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand .sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .net-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #A7F3D0;
+      white-space: nowrap;
+    }
+
+    .net-badge.offline {
+      background: #F3F4F6;
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    /* Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    /* Input Area */
+    .input-box {
+      position: relative;
+    }
+
+    textarea#text-input {
+      width: 100%;
+      min-height: 92px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 2px solid #D1D5DB;
+      background: #FAFAFA;
+      color: var(--text);
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.45;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    textarea#text-input:focus {
+      border-color: var(--accent);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 10px 16px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-speak {
+      background: linear-gradient(135deg, #10B981, #059669);
+      border-color: #059669;
+      color: #FFFFFF;
+      font-size: 17px;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-speak.speaking {
+      background: linear-gradient(135deg, #F43F5E, #E11D48);
+      border-color: #E11D48;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+    }
+
+    .btn-soft {
+      background: var(--blue-soft);
+      border-color: #BFDBFE;
+      color: var(--blue);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 6px 12px;
+      font-size: 14px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    /* Pill Groups */
+    .control-group {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .pill-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+
+    .pill {
+      min-height: 36px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: #374151;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: #FFFFFF;
+    }
+
+    .pill.green.active {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #FFFFFF;
+    }
+
+    /* Advanced Voice Picker */
+    details.voice-details {
+      margin-top: 10px;
+      border-top: 1px solid #F3F4F6;
+      padding-top: 10px;
+    }
+
+    details.voice-details summary {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.voice-details summary::-webkit-details-marker { display: none; }
+
+    select#voice-select {
+      width: 100%;
+      margin-top: 8px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #FAFAFA;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    /* Word Chips (tap individual word from sentence) */
+    .word-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .word-chip {
+      min-height: 36px;
+      padding: 5px 11px;
+      border-radius: 10px;
+      border: 1px solid #DBEAFE;
+      background: var(--blue-soft);
+      color: #1E40AF;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .word-chip:active { transform: scale(0.95); }
+
+    /* Definition Panel */
+    .def-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .def-word {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .phonetic {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #F3F4F6;
+      color: #4B5563;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .zh-box {
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: var(--accent-soft);
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .zh-sub {
+      margin-top: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #047857;
+    }
+
+    .pos-block {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #F3F4F6;
+    }
+
+    .pos-tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 6px;
+      background: var(--amber-soft);
+      color: #B45309;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: lowercase;
+      margin-bottom: 6px;
+    }
+
+    .def-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 15px;
+      color: #1F2937;
+    }
+
+    .def-list li { margin-bottom: 6px; }
+
+    .def-example {
+      margin-top: 3px;
+      font-size: 13px;
+      color: var(--muted);
+      font-style: italic;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mini-speak {
+      border: none;
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .status-note {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* History / Favorites */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .seg {
+      display: inline-flex;
+      background: #EEF0F4;
+      padding: 3px;
+      border-radius: 11px;
+      gap: 3px;
+    }
+
+    .seg button {
+      min-height: 36px;
+      padding: 5px 12px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .seg button.active {
+      background: #FFFFFF;
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .hist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 4px;
+      border-bottom: 1px solid #F3F4F6;
+    }
+
+    .hist-item:last-child { border-bottom: none; }
+
+    .hist-main {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .hist-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .hist-zh {
+      font-size: 13px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      font-size: 17px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-btn.fav {
+      background: var(--amber-soft);
+      border-color: #FDE68A;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 18px 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(18px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #111827;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 100;
+      transition: transform 0.22s ease;
+      pointer-events: none;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">🔊</div>
+        <div>
+          <h1>隨身發音詞典</h1>
+          <div class="sub">iPhone 本地即時發音 ＋ 聯網查詞解釋</div>
+        </div>
+      </div>
+      <div class="net-badge" id="net-badge">● 網絡正常</div>
+    </header>
+
+    <!-- Input & Speech Controls -->
+    <section class="card">
+      <div class="input-box">
+        <textarea
+          id="text-input"
+          placeholder="輸入或貼上英文生字、句子（亦可輸入中文）..."
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+        ></textarea>
+      </div>
+
+      <div class="action-row">
+        <button class="btn btn-speak" id="btn-speak" onclick="handleSpeakAndLookup()">🔊 發音並查解釋</button>
+        <button class="btn btn-soft" onclick="pasteFromClipboard()" title="貼上剪貼簿">📋</button>
+        <button class="btn" onclick="clearInput()" title="清除">✕</button>
+      </div>
+
+      <div class="control-group">
+        <div class="pills" id="lang-pills">
+          <span class="pill-label">口音</span>
+          <button class="pill green" data-lang="en-GB" onclick="setLang('en-GB')">🇬🇧 英式</button>
+          <button class="pill green" data-lang="en-US" onclick="setLang('en-US')">🇺🇸 美式</button>
+          <button class="pill green" data-lang="zh-HK" onclick="setLang('zh-HK')">🇭🇰 粵語</button>
+          <button class="pill green" data-lang="zh-TW" onclick="setLang('zh-TW')">🇹🇼 國語</button>
+        </div>
+
+        <div class="pills" id="rate-pills">
+          <span class="pill-label">語速</span>
+          <button class="pill" data-rate="0.65" onclick="setRate(0.65)">🐢 0.65x</button>
+          <button class="pill" data-rate="0.85" onclick="setRate(0.85)">👍 0.85x</button>
+          <button class="pill" data-rate="1" onclick="setRate(1)">🔊 1.0x</button>
+          <button class="pill" data-rate="1.2" onclick="setRate(1.2)">⚡ 1.2x</button>
+        </div>
+
+        <div class="pills" id="repeat-pills">
+          <span class="pill-label">重複</span>
+          <button class="pill" data-repeat="1" onclick="setRepeat(1)">讀 1 次</button>
+          <button class="pill" data-repeat="3" onclick="setRepeat(3)">連讀 3 次</button>
+          <button class="pill" data-repeat="0" onclick="setRepeat(0)">🔁 循環</button>
+        </div>
+      </div>
+
+      <details class="voice-details">
+        <summary>
+          <span>🎙️ 進階：揀選 iPhone 本機語音（<span id="current-voice-label">自動最佳</span>）</span>
+          <span>▾</span>
+        </summary>
+        <select id="voice-select" onchange="onVoiceSelectChange()"></select>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px;">
+          提示：iPhone 可喺「設定 → 輔助使用 → 朗讀內容 → 聲音」下載更自然嘅進階離線英語語音（例如 Daniel / Serena / Samantha）。靜音撥鍵開啟時，部分 iOS 版本可能無聲。
+        </div>
+      </details>
+
+      <div id="word-chips" class="word-chips hidden"></div>
+    </section>
+
+    <!-- Online Definition / Translation Result (Graceful Offline Fallback) -->
+    <section class="card hidden" id="def-card">
+      <div class="def-header">
+        <div>
+          <div class="def-word" id="def-word"></div>
+          <div id="def-phonetic-wrap"></div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="icon-btn" id="btn-def-speak" onclick="speakCurrentDefWord()" title="再讀一次">🔊</button>
+          <button class="icon-btn" id="btn-def-fav" onclick="toggleCurrentFav()" title="收藏">☆</button>
+        </div>
+      </div>
+      <div id="def-body"></div>
+    </section>
+
+    <!-- History & Favorites -->
+    <section class="card">
+      <div class="tabs-bar">
+        <div class="seg">
+          <button id="tab-hist" class="active" onclick="setListTab('history')">🕒 最近紀錄</button>
+          <button id="tab-fav" onclick="setListTab('favs')">⭐ 收藏字詞</button>
+        </div>
+        <button class="btn btn-sm" id="btn-clear-list" onclick="clearHistory()">清空紀錄</button>
+      </div>
+      <div id="list-container"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ============================================================
+       State & LocalStorage
+       ============================================================ */
+    const PREF_KEY = 'local_speak_pref_v1';
+    const HIST_KEY = 'local_speak_hist_v1';
+    const CACHE_KEY = 'local_speak_cache_v1';
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveJSON(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    const prefs = Object.assign({
+      lang: 'en-GB',
+      rate: 0.85,
+      repeat: 1,
+      voiceByLang: {}
+    }, loadJSON(PREF_KEY, {}));
+
+    let historyList = loadJSON(HIST_KEY, []); // [{ text, zh, fav, ts }]
+    let defCache = loadJSON(CACHE_KEY, {});   // { key: { zh, zhExtra, phonetic, meanings, ts } }
+
+    let currentLookupText = '';
+    let listTab = 'history';
+    let allVoices = [];
+    let isSpeaking = false;
+    let repeatRemaining = 0;
+    let repeatTimer = null;
+    let activeFetchController = null;
+
+    // Keep strong reference so iOS Safari doesn't GC active SpeechSynthesisUtterance
+    window.__activeUtterance = null;
+
+    /* ============================================================
+       UI Helpers
+       ============================================================ */
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function updateNetworkBadge() {
+      const el = document.getElementById('net-badge');
+      const online = navigator.onLine !== false;
+      el.textContent = online ? '● 網絡正常' : '○ 離線（本地發音可用）';
+      el.classList.toggle('offline', !online);
+    }
+
+    window.addEventListener('online', updateNetworkBadge);
+    window.addEventListener('offline', updateNetworkBadge);
+
+    /* ============================================================
+       iOS-Friendly Local Speech Synthesis
+       ============================================================ */
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+      allVoices = window.speechSynthesis.getVoices() || [];
+      renderVoiceSelect();
+    }
+
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+      // iOS Safari sometimes populates voices slightly after load
+      setTimeout(loadVoices, 300);
+      setTimeout(loadVoices, 1000);
+    }
+
+    function pickBestVoice(langCode) {
+      if (!allVoices.length && 'speechSynthesis' in window) {
+        allVoices = window.speechSynthesis.getVoices() || [];
+      }
+      const savedURI = prefs.voiceByLang[langCode];
+      if (savedURI) {
+        const found = allVoices.find(v => v.voiceURI === savedURI);
+        if (found) return found;
+      }
+
+      const target = langCode.toLowerCase();
+      const prefix = target.split('-')[0];
+      const exact = allVoices.filter(v => v.lang.toLowerCase().replace('_', '-') === target);
+
+      // Prefer Apple / iOS natural local voices
+      const preferredNames = {
+        'en-gb': /serena|daniel|martha|arthur|kate|stephanie|google uk/i,
+        'en-us': /samantha|ava|allison|nicky|alex|zoe|google us/i,
+        'zh-hk': /sinji|sin-ji|cantonese|hong kong/i,
+        'zh-tw': /meijia|mei-jia|taiwan/i
+      };
+      const nameRx = preferredNames[target];
+      if (nameRx) {
+        const bestLocal = exact.find(v => v.localService && nameRx.test(v.name)) || exact.find(v => nameRx.test(v.name));
+        if (bestLocal) return bestLocal;
+      }
+
+      return (
+        exact.find(v => v.localService) ||
+        exact[0] ||
+        allVoices.find(v => v.lang.toLowerCase().startsWith(prefix) && v.localService) ||
+        allVoices.find(v => v.lang.toLowerCase().startsWith(prefix)) ||
+        null
+      );
+    }
+
+    function renderVoiceSelect() {
+      const sel = document.getElementById('voice-select');
+      const label = document.getElementById('current-voice-label');
+      const prefix = prefs.lang.split('-')[0].toLowerCase();
+      const matching = allVoices.filter(v => v.lang.toLowerCase().startsWith(prefix));
+      const list = matching.length ? matching : allVoices;
+
+      const best = pickBestVoice(prefs.lang);
+      const savedURI = prefs.voiceByLang[prefs.lang] || '';
+
+      let html = `<option value="">自動選擇最佳本機語音${best ? `（${escapeHtml(best.name)}）` : ''}</option>`;
+      list.forEach(v => {
+        const tag = v.localService ? '本機' : '雲端';
+        const selected = v.voiceURI === savedURI ? 'selected' : '';
+        html += `<option value="${escapeHtml(v.voiceURI)}" ${selected}>${escapeHtml(v.name)} (${escapeHtml(v.lang)} · ${tag})</option>`;
+      });
+      sel.innerHTML = html;
+      label.textContent = best ? best.name : '系統預設';
+    }
+
+    function onVoiceSelectChange() {
+      const val = document.getElementById('voice-select').value;
+      if (val) prefs.voiceByLang[prefs.lang] = val;
+      else delete prefs.voiceByLang[prefs.lang];
+      saveJSON(PREF_KEY, prefs);
+      renderVoiceSelect();
+      const sample = prefs.lang.startsWith('zh') ? '你好' : 'Hello';
+      speakLocalNow(sample, 1, prefs.lang);
+    }
+
+    function detectTextLang(text) {
+      const hasChinese = /[\u4e00-\u9fff]/.test(text);
+      const hasLatin = /[A-Za-z]/.test(text);
+      if (hasChinese && !hasLatin) {
+        return prefs.lang.startsWith('zh') ? prefs.lang : 'zh-HK';
+      }
+      if (hasLatin && !hasChinese) {
+        return prefs.lang.startsWith('en') ? prefs.lang : 'en-GB';
+      }
+      return prefs.lang;
+    }
+
+    function stopSpeaking() {
+      clearTimeout(repeatTimer);
+      repeatTimer = null;
+      repeatRemaining = 0;
+      isSpeaking = false;
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      window.__activeUtterance = null;
+      updateSpeakButton();
+    }
+
+    function updateSpeakButton() {
+      const btn = document.getElementById('btn-speak');
+      if (isSpeaking) {
+        btn.textContent = '⏹ 停止朗讀';
+        btn.classList.add('speaking');
+      } else {
+        btn.textContent = '🔊 發音並查解釋';
+        btn.classList.remove('speaking');
+      }
+    }
+
+    function speakLocalNow(text, repeatCount, forcedLang) {
+      const clean = String(text || '').trim();
+      if (!clean) return;
+      if (!('speechSynthesis' in window)) {
+        showToast('此瀏覽器不支援本地語音');
+        return;
+      }
+
+      const synth = window.speechSynthesis;
+      clearTimeout(repeatTimer);
+      repeatTimer = null;
+      if (synth.speaking || synth.pending) {
+        try { synth.cancel(); } catch (e) {}
+      }
+
+      const lang = forcedLang || detectTextLang(clean);
+      const voice = pickBestVoice(lang);
+      const isLoop = repeatCount === 0;
+      repeatRemaining = isLoop ? 999 : Math.max(1, repeatCount || 1);
+
+      function fireOnce() {
+        const u = new SpeechSynthesisUtterance(clean);
+        u.lang = voice ? voice.lang : lang;
+        if (voice) u.voice = voice;
+        u.rate = prefs.rate;
+        u.pitch = 1.0;
+        u.volume = 1.0;
+
+        u.onstart = () => {
+          isSpeaking = true;
+          updateSpeakButton();
+        };
+
+        u.onend = () => {
+          repeatRemaining--;
+          if (repeatRemaining > 0 && isSpeaking) {
+            repeatTimer = setTimeout(() => {
+              if (isSpeaking) fireOnce();
+            }, 650);
+          } else {
+            isSpeaking = false;
+            window.__activeUtterance = null;
+            updateSpeakButton();
+          }
+        };
+
+        u.onerror = () => {
+          isSpeaking = false;
+          window.__activeUtterance = null;
+          updateSpeakButton();
+        };
+
+        window.__activeUtterance = u;
+        isSpeaking = true;
+        updateSpeakButton();
+        // Direct synchronous speak call inside user gesture for iOS Safari reliability
+        synth.speak(u);
+      }
+
+      fireOnce();
+    }
+
+    /* ============================================================
+       Online Dictionary + Translation (Optional, Graceful Offline)
+       ============================================================ */
+    function isSingleEnglishWord(text) {
+      return /^[A-Za-z]+(?:[-'][A-Za-z]+)?$/.test(text.trim());
+    }
+
+    async function fetchWithTimeout(url, ms = 4000) {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), ms);
+      try {
+        const res = await fetch(url, { signal: ctrl.signal });
+        clearTimeout(t);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return await res.json();
+      } catch (err) {
+        clearTimeout(t);
+        throw err;
+      }
+    }
+
+    async function fetchGoogleTranslate(text) {
+      const isZh = /[\u4e00-\u9fff]/.test(text) && !/[A-Za-z]/.test(text);
+      const tl = isZh ? 'en' : 'zh-TW';
+      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${tl}&dt=t&dt=bd&q=${encodeURIComponent(text)}`;
+      const data = await fetchWithTimeout(url, 3800);
+      const mainTrans = Array.isArray(data?.[0])
+        ? data[0].map(seg => seg?.[0] || '').join('').trim()
+        : '';
+      const extraDict = [];
+      if (Array.isArray(data?.[1])) {
+        data[1].forEach(entry => {
+          const pos = entry?.[0] || '';
+          const terms = Array.isArray(entry?.[1]) ? entry[1].slice(0, 5) : [];
+          if (terms.length) extraDict.push({ pos, terms });
+        });
+      }
+      if (!mainTrans && !extraDict.length) throw new Error('Empty translation');
+      return { zh: mainTrans, zhExtra: extraDict };
+    }
+
+    async function fetchMyMemory(text) {
+      const isZh = /[\u4e00-\u9fff]/.test(text) && !/[A-Za-z]/.test(text);
+      const pair = isZh ? 'zh-TW|en' : 'en|zh-TW';
+      const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${pair}`;
+      const data = await fetchWithTimeout(url, 3800);
+      const trans = data?.responseData?.translatedText?.trim();
+      if (!trans || trans.toLowerCase() === text.toLowerCase()) throw new Error('No MyMemory match');
+      return { zh: trans, zhExtra: [] };
+    }
+
+    async function fetchEnglishDict(word) {
+      const url = `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word.toLowerCase())}`;
+      const data = await fetchWithTimeout(url, 3800);
+      if (!Array.isArray(data) || !data.length) throw new Error('No dict entry');
+      const entry = data[0];
+      let phonetic = entry.phonetic || '';
+      if (!phonetic && Array.isArray(entry.phonetics)) {
+        const ph = entry.phonetics.find(p => p.text);
+        if (ph) phonetic = ph.text;
+      }
+      const meanings = [];
+      (entry.meanings || []).slice(0, 4).forEach(m => {
+        const defs = (m.definitions || []).slice(0, 3).map(d => ({
+          definition: d.definition,
+          example: d.example || ''
+        }));
+        if (defs.length) {
+          meanings.push({ partOfSpeech: m.partOfSpeech, definitions: defs });
+        }
+      });
+      return { phonetic, meanings };
+    }
+
+    async function lookupExplanation(text) {
+      const clean = text.trim();
+      if (!clean) return;
+      currentLookupText = clean;
+
+      const card = document.getElementById('def-card');
+      const wordEl = document.getElementById('def-word');
+      const phWrap = document.getElementById('def-phonetic-wrap');
+      const bodyEl = document.getElementById('def-body');
+
+      card.classList.remove('hidden');
+      wordEl.textContent = clean;
+      phWrap.innerHTML = '';
+      updateDefFavButton();
+
+      const cacheKey = clean.toLowerCase();
+      const cached = defCache[cacheKey];
+
+      // Show cached explanation immediately if available (great offline!)
+      if (cached) {
+        renderDefinitionBody(cached, !navigator.onLine);
+        if (!navigator.onLine) return;
+      } else if (navigator.onLine === false) {
+        bodyEl.innerHTML = `<div class="status-note">✈️ 目前無網絡連線，本地發音不受影響。連上網時會自動載入解釋。</div>`;
+        return;
+      } else {
+        bodyEl.innerHTML = `<div class="status-note">🔎 正在聯網查詢解釋…（本地發音已獨立執行）</div>`;
+      }
+
+      if (activeFetchController) {
+        try { activeFetchController.abort(); } catch (e) {}
+      }
+      activeFetchController = new AbortController();
+      const thisLookup = clean;
+
+      const tasks = [
+        fetchGoogleTranslate(clean).catch(() => fetchMyMemory(clean)),
+        isSingleEnglishWord(clean) ? fetchEnglishDict(clean) : Promise.resolve(null)
+      ];
+
+      const [transRes, dictRes] = await Promise.allSettled(tasks);
+
+      // Ignore stale responses if user already typed something else
+      if (currentLookupText !== thisLookup) return;
+
+      const trans = transRes.status === 'fulfilled' ? transRes.value : null;
+      const dict = dictRes.status === 'fulfilled' ? dictRes.value : null;
+
+      if (!trans && !dict) {
+        if (!cached) {
+          bodyEl.innerHTML = `<div class="status-note">☁️ 暫時連唔到網上詞典，已略過解釋（iPhone 本地發音完全正常）。</div>`;
+        }
+        return;
+      }
+
+      const result = {
+        zh: trans?.zh || cached?.zh || '',
+        zhExtra: trans?.zhExtra || cached?.zhExtra || [],
+        phonetic: dict?.phonetic || cached?.phonetic || '',
+        meanings: dict?.meanings || cached?.meanings || [],
+        ts: Date.now()
+      };
+
+      // Persist in cache (cap at 150 entries)
+      defCache[cacheKey] = result;
+      const keys = Object.keys(defCache);
+      if (keys.length > 150) {
+        keys.sort((a, b) => (defCache[a].ts || 0) - (defCache[b].ts || 0));
+        keys.slice(0, keys.length - 150).forEach(k => delete defCache[k]);
+      }
+      saveJSON(CACHE_KEY, defCache);
+
+      // Also attach zh summary to history item
+      if (result.zh) {
+        const h = historyList.find(x => x.text.toLowerCase() === cacheKey);
+        if (h) {
+          h.zh = result.zh;
+          saveJSON(HIST_KEY, historyList);
+          renderList();
+        }
+      }
+
+      renderDefinitionBody(result, false);
+    }
+
+    function renderDefinitionBody(data, fromOfflineCache) {
+      const phWrap = document.getElementById('def-phonetic-wrap');
+      const bodyEl = document.getElementById('def-body');
+
+      phWrap.innerHTML = data.phonetic ? `<span class="phonetic">${escapeHtml(data.phonetic)}</span>` : '';
+
+      let html = '';
+      if (data.zh) {
+        html += `<div class="zh-box">
+          <div>${escapeHtml(data.zh)}</div>
+          ${data.zhExtra && data.zhExtra.length ? `
+            <div class="zh-sub">
+              ${data.zhExtra.map(e => `<div><strong>${escapeHtml(e.pos)}</strong>：${escapeHtml(e.terms.join('、'))}</div>`).join('')}
+            </div>
+          ` : ''}
+        </div>`;
+      }
+
+      if (data.meanings && data.meanings.length) {
+        data.meanings.forEach(m => {
+          html += `
+            <div class="pos-block">
+              <span class="pos-tag">${escapeHtml(m.partOfSpeech)}</span>
+              <ol class="def-list">
+                ${m.definitions.map(d => `
+                  <li>
+                    <div>${escapeHtml(d.definition)}</div>
+                    ${d.example ? `
+                      <div class="def-example">
+                        <span>“${escapeHtml(d.example)}”</span>
+                        <button class="mini-speak" onclick="speakLocalNow(${JSON.stringify(d.example).replace(/"/g, '&quot;')}, 1)">🔊 讀例句</button>
+                      </div>
+                    ` : ''}
+                  </li>
+                `).join('')}
+              </ol>
+            </div>
+          `;
+        });
+      }
+
+      if (fromOfflineCache) {
+        html += `<div class="status-note" style="margin-top:10px;">💾 離線快取解釋</div>`;
+      }
+
+      bodyEl.innerHTML = html || `<div class="status-note">暫未找到額外釋義。</div>`;
+    }
+
+    /* ============================================================
+       Word Chips, History & Controls
+       ============================================================ */
+    function renderWordChips(text) {
+      const box = document.getElementById('word-chips');
+      const words = (text.match(/[A-Za-z]+(?:[-'][A-Za-z]+)*/g) || []);
+      const unique = [];
+      const seen = new Set();
+      words.forEach(w => {
+        const k = w.toLowerCase();
+        if (!seen.has(k)) {
+          seen.add(k);
+          unique.push(w);
+        }
+      });
+
+      if (unique.length <= 1) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+
+      box.classList.remove('hidden');
+      box.innerHTML = `<span class="pill-label" style="width:100%;">點按單字發音及查解釋：</span>` +
+        unique.slice(0, 24).map(w => `
+          <button class="word-chip" onclick="tapWordChip(${JSON.stringify(w).replace(/"/g, '&quot;')})">🔊 ${escapeHtml(w)}</button>
+        `).join('');
+    }
+
+    function tapWordChip(word) {
+      // Synchronous speech FIRST for iOS Safari
+      speakLocalNow(word, 1);
+      addToHistory(word);
+      lookupExplanation(word);
+    }
+
+    function addToHistory(text) {
+      const clean = text.trim();
+      if (!clean) return;
+      const key = clean.toLowerCase();
+      const existingIdx = historyList.findIndex(x => x.text.toLowerCase() === key);
+      let fav = false;
+      let zh = defCache[key]?.zh || '';
+      if (existingIdx !== -1) {
+        fav = !!historyList[existingIdx].fav;
+        zh = historyList[existingIdx].zh || zh;
+        historyList.splice(existingIdx, 1);
+      }
+      historyList.unshift({ text: clean, zh, fav, ts: Date.now() });
+      if (historyList.length > 60) {
+        // Keep favorites, trim oldest non-favorites
+        const favs = historyList.filter(x => x.fav);
+        const others = historyList.filter(x => !x.fav).slice(0, Math.max(20, 60 - favs.length));
+        historyList = [...historyList.filter(x => x.fav || others.includes(x))];
+      }
+      saveJSON(HIST_KEY, historyList);
+      renderList();
+    }
+
+    function handleSpeakAndLookup() {
+      if (isSpeaking) {
+        stopSpeaking();
+        return;
+      }
+      const input = document.getElementById('text-input');
+      const text = input.value.trim();
+      if (!text) {
+        showToast('請先輸入或貼上英文生字或句子');
+        input.focus();
+        return;
+      }
+      // 1. Trigger local iPhone speech IMMEDIATELY inside user tap gesture
+      speakLocalNow(text, prefs.repeat);
+      // 2. Render tappable words if sentence
+      renderWordChips(text);
+      // 3. Save to history
+      addToHistory(text);
+      // 4. Fetch online explanation in background (gracefully skipped if offline)
+      lookupExplanation(text);
+    }
+
+    function speakCurrentDefWord() {
+      if (currentLookupText) speakLocalNow(currentLookupText, 1);
+    }
+
+    function toggleCurrentFav() {
+      if (!currentLookupText) return;
+      toggleFav(currentLookupText);
+      updateDefFavButton();
+    }
+
+    function updateDefFavButton() {
+      const btn = document.getElementById('btn-def-fav');
+      const item = historyList.find(x => x.text.toLowerCase() === currentLookupText.toLowerCase());
+      const isFav = !!(item && item.fav);
+      btn.textContent = isFav ? '⭐' : '☆';
+      btn.classList.toggle('fav', isFav);
+    }
+
+    function toggleFav(text) {
+      const key = text.toLowerCase();
+      let item = historyList.find(x => x.text.toLowerCase() === key);
+      if (!item) {
+        item = { text, zh: defCache[key]?.zh || '', fav: true, ts: Date.now() };
+        historyList.unshift(item);
+      } else {
+        item.fav = !item.fav;
+      }
+      saveJSON(HIST_KEY, historyList);
+      renderList();
+      if (currentLookupText.toLowerCase() === key) updateDefFavButton();
+      showToast(item.fav ? '⭐ 已加入收藏' : '已取消收藏');
+    }
+
+    async function pasteFromClipboard() {
+      try {
+        const clip = await navigator.clipboard.readText();
+        if (clip && clip.trim()) {
+          document.getElementById('text-input').value = clip.trim();
+          renderWordChips(clip.trim());
+          showToast('📋 已貼上，按「發音並查解釋」即可朗讀');
+        } else {
+          showToast('剪貼簿目前係空嘅');
+        }
+      } catch (e) {
+        showToast('請直接長按輸入框貼上');
+        document.getElementById('text-input').focus();
+      }
+    }
+
+    function clearInput() {
+      stopSpeaking();
+      const input = document.getElementById('text-input');
+      input.value = '';
+      document.getElementById('word-chips').classList.add('hidden');
+      input.focus();
+    }
+
+    function setLang(lang) {
+      prefs.lang = lang;
+      saveJSON(PREF_KEY, prefs);
+      syncControlPills();
+      renderVoiceSelect();
+    }
+
+    function setRate(rate) {
+      prefs.rate = rate;
+      saveJSON(PREF_KEY, prefs);
+      syncControlPills();
+    }
+
+    function setRepeat(rep) {
+      prefs.repeat = rep;
+      saveJSON(PREF_KEY, prefs);
+      syncControlPills();
+    }
+
+    function syncControlPills() {
+      document.querySelectorAll('#lang-pills .pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.lang === prefs.lang);
+      });
+      document.querySelectorAll('#rate-pills .pill').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.rate) === Number(prefs.rate));
+      });
+      document.querySelectorAll('#repeat-pills .pill').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.repeat) === Number(prefs.repeat));
+      });
+    }
+
+    function setListTab(tab) {
+      listTab = tab;
+      document.getElementById('tab-hist').classList.toggle('active', tab === 'history');
+      document.getElementById('tab-fav').classList.toggle('active', tab === 'favs');
+      document.getElementById('btn-clear-list').classList.toggle('hidden', tab === 'favs');
+      renderList();
+    }
+
+    function clearHistory() {
+      if (!confirm('清空未收藏嘅紀錄？（已收藏字詞會保留）')) return;
+      historyList = historyList.filter(x => x.fav);
+      saveJSON(HIST_KEY, historyList);
+      renderList();
+    }
+
+    function replayHistoryItem(text) {
+      document.getElementById('text-input').value = text;
+      renderWordChips(text);
+      speakLocalNow(text, 1);
+      lookupExplanation(text);
+    }
+
+    function renderList() {
+      const box = document.getElementById('list-container');
+      const items = listTab === 'favs' ? historyList.filter(x => x.fav) : historyList;
+
+      if (!items.length) {
+        box.innerHTML = `<div class="empty-state">${listTab === 'favs' ? '未有收藏字詞，按 ☆ 即可收藏。' : '未有發音紀錄，喺上面輸入英文生字試吓啦！'}</div>`;
+        return;
+      }
+
+      box.innerHTML = items.map(item => {
+        const qText = JSON.stringify(item.text).replace(/"/g, '&quot;');
+        return `
+          <div class="hist-item">
+            <div class="hist-main" onclick="replayHistoryItem(${qText})">
+              <div class="hist-text">${escapeHtml(item.text)}</div>
+              ${item.zh ? `<div class="hist-zh">${escapeHtml(item.zh)}</div>` : ''}
+            </div>
+            <button class="icon-btn" onclick="speakLocalNow(${qText}, 1)" title="發音">🔊</button>
+            <button class="icon-btn ${item.fav ? 'fav' : ''}" onclick="toggleFav(${qText})" title="收藏">${item.fav ? '⭐' : '☆'}</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Enter key submits on mobile/desktop (Shift+Enter inserts newline)
+    document.getElementById('text-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        handleSpeakAndLookup();
+      }
+    });
+
+    // Init
+    updateNetworkBadge();
+    syncControlPills();
+    renderVoiceSelect();
+    renderList();
+  </script>
+</body>
+</html>
