@@ -51,6 +51,12 @@ const apps = [
         url: "https://lamfungjerry.github.io/gas/other/speak.html",
         icon: "icons/speak.png"
       },
+      {
+        pos: [3, 1],
+        title: "默生字助手",
+        url: "https://lamfungjerry.github.io/gas/other/vocab.html",
+        icon: "icons/vocab.png"
+      },
       
       {
         pos: [6, 1],
