@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>9.18 &amp; 9.19《公共採購法》及《施行細則》互動溫習懶人包（法例精校版）</title>
+  <title>9.18 &amp; 9.19《公共採購法》及《施行細則》互動溫習懶人包（法例＋協和精校版 v3）</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -303,8 +303,23 @@
       border: 1px solid rgba(255,255,255,0.22);
       border-radius: 12px; padding: 12px 13px;
       font-size: 13.5px; line-height: 1.65;
+      display: flex; flex-direction: column; gap: 6px;
     }
     .calc-result strong { color: #fde047; }
+    .calc-auth-box {
+      margin-top: 4px;
+      padding: 10px 11px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .calc-pill {
+      display: inline-block; padding: 1px 7px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; margin-right: 4px;
+    }
+    .calc-pill.main { background: #fde047; color: #0f172a; }
+    .calc-pill.sub { background: rgba(255,255,255,0.2); color: #f8fafc; }
 
     /* Day Filter Bar & Cards (Page 8) */
     .filter-row {
@@ -482,7 +497,7 @@
     <div class="topbar-inner">
       <div class="brand">
         <span id="brandBadge" class="brand-badge">9.18 &amp; 9.19</span>
-        <span class="brand-title">公共採購法互動溫習懶人包（法例精校版）</span>
+        <span class="brand-title">公共採購法互動溫習懶人包（v3 精校版）</span>
       </div>
       <div class="top-actions">
         <button id="maskToggleBtn" class="pill-btn" type="button" title="遮蓋重點數字自我測驗">
@@ -618,19 +633,20 @@
         { front: "工程 1,500萬 / 9,000萬 / 25萬", back: "經《法》第146條修訂第74/99/M號法令：公開招標 ≥1,500萬（第42條）；預先評定資格限制招標 ≥9,000萬（第43條）；直接磋商 ≤25萬（第45條）" },
         { front: "≤ 75 萬元（三合一）", back: "① 小額不動產修復保養可歸類「取得服務」（《法》第15條、《細則》第9條）；② 財貨／服務免除網頁公開上限（《細則》第60條）；③ 電郵／傳真交標門檻（《細則》第7條）" },
         { front: "> 300萬 ／ > 900萬", back: "須訂立「書面合同」門檻：財貨／服務 >300 萬元（《法》第99條）；公共工程 >900 萬元（《法》第147條新增第74/99/M號法令第108-A條）" },
-        { front: "≤ 2% ／ 5%", back: "臨時擔保上限（估計判給金額 2%）／ 確定擔保標準（判給總價 5%）（《法》第46條；確定擔保接通知 10 日（自然日）內交，見第102條）" },
+        { front: "≤ 2% ／ 5%", back: "臨時擔保上限（估計判給金額 2%，《法》第46條第1款）／ 確定擔保標準（判給總價 5%，第46條第2款；接通知 10 日自然日內交，外地最多延至 15 日，第102條）" },
         { front: "15 個工作日 vs 15 日", back: "【工作日】招標／談判最少提交期（《細則》第5條）、判給等決定網頁公開（《細則》第64條）；【日（自然日）】開標訴願默示駁回（《法》第71條）、補擔保、繳罰款、行政違法辯護" },
         { front: "3 個工作日", back: "① 諮詢／直接磋商最少提交期（《細則》第5條第3款，特別緊急除外）；② 網頁公開一般資料（解釋、更正、延期、名單等，《細則》第62條）" },
         { front: "至少 90 日（自然日）", back: "投標書最少有效期（《法》第59條），到期前未明確反對延長則自動以相同期間延長，僅可延長一次" },
         { front: "開標後核心工作日（按順序）", back: "截標後 2 工作日公佈名單（《細則》第63條）→ 5 工作日內開標（第19條）→ 補件 2 工作日（《法》第68條）→ 10 工作日發會議紀錄證明書（《細則》第25條）→ 5 工作日移交評標會（第26條）→ 7 工作日判給通知（第29條）" },
         { front: "10 個工作日 vs 10 日", back: "【工作日】申延交標（《法》第52條）、發開標證明書（《細則》第25條）、遺失補標；【日（自然日）】開標訴願陳述（《法》第71條）、淘汰預先聽證（第73條）、交確定擔保及接擬本（第102條）" },
         { front: "5 個工作日 vs 5 日", back: "【工作日】截標後開標（《細則》第19條）、移交評標會（第26條）、提前通知簽約（《法》第104條）；【日（自然日）】競爭性談判通知（《法》第85條）、擬本異議駁回放棄判給、遺漏步驟異議／訴願" },
-        { front: "奇數 · 3正3候", back: "開標／評標委員會組成（《細則》第11條）；同一人嚴禁同時兼任兩會（《法》第36條第2款）" },
-        { front: "3 年冷卻期（誰迴避？誰聲明？）", back: "參與前 3 年內與候選人／投標人有勞動／管理／控權關係者必須迴避：對象涵蓋「工作人員＋委員會成員」（《法》第11條）；首次開標前作書面聲明主體為「各委員會成員」（《細則》第12條）" },
+        { front: "奇數 · 3正3候", back: "開標／評標委員會組成（《細則》第11條第3款）；同一人嚴禁同時兼任兩會（《法》第36條第2款）" },
+        { front: "3 年冷卻期（誰迴避？存哪裡？）", back: "參與前 3 年內與候選人／投標人有勞動／管理／控權關係者必須迴避：涵蓋「工作人員＋委員會成員」（《法》第11條）；首次開標前由「各委員會成員」作書面聲明並「附於相關卷宗內」（《細則》第12條第1款）" },
         { front: "不作判給 vs 必須撤銷（誰決定？）", back: "不作判給（《法》第63條，如推遲 ≥6 個月、限制競爭強制不判）→「判給實體」決定；必須撤銷（《法》第64條，如流標、超上限）→「許可開展程序的實體」決定" },
-        { front: "≤ 250萬 ／ ≤ 75萬", back: "免除公共採購網頁公開金額上限（《細則》第60條）：工程 ≤250 萬元；財貨／服務 ≤75 萬元" },
+        { front: "≤ 250萬 ／ ≤ 75萬", back: "免除公共採購網頁公開金額上限（《細則》第60條）：工程 ≤250 萬元；財貨／服務 ≤75 萬元（超額若屬法定保密、專營、公共部門供應、不動產租賃等仍免除）" },
         { front: "集中採購 ＆ 限制競爭罰則", back: "自治機構（如協和）「可」參與財政局集中採購，合同上限 2 年（《法》第95、97條）；限制競爭罰估計金額 5%–10%（或 5萬–50萬），附加剝奪參與權最多 2 年（第125、127條）" },
-        { front: "100 / 50 / 20 / 10 / 5 / 3 萬", back: "協和開支授權（9.8–9.14批示）：財委100萬、院長50萬（招待費2萬）、副院長級20/10/5萬、行政主任3萬（免除諮詢全部減半）" }
+        { front: "協和開支上限（9.8–9.14 通告／批示）", back: "財委100萬（平常管理每月固定開支不論金額！報廢≤25萬；支票雙簽）、院長50萬（招待費2萬）、副院長級20/10/5萬（李君／孫國強招待費5千）、行政主任3萬（運營財務／後勤調度／採購）——免諮詢全減半" },
+        { front: "協和 9.7 司長轉授 ＆ 救濟途徑", back: "9.7 第113/2025號司長批示（經第74/2026號批示修改）轉授院長：接受／退還保證金及取消銀行／保險擔保（再轉授李君／孫國強）、核准工程計劃、認可工程接收筆錄（再轉授趙穎）及特區名義簽約；9.7–9.14 行為均提起「必要行政上訴」" }
       ];
 
       const QUIZ_DATA = [
@@ -643,7 +659,7 @@
             "直接磋商；無須訂立書面合同"
           ],
           ans: 1,
-          exp: "財貨／服務 ≥10 萬但 <450 萬採用「諮詢程序」（《法》第24條）；開支超過澳門元 300 萬元須訂立書面合同（《法》第99條）。"
+          exp: "財貨／服務 ≥10 萬但 <450 萬採用「諮詢程序」（《法》第24條）；開支超過澳門元 300 萬元須訂立書面合同（《法》第99條，除符合第99條第2款法定免除情形外）。"
         },
         {
           q: "2. 一項金額為澳門元 60 萬元的診室小額不動產修葺保養項目，按《公共採購法》及《施行細則》可歸類為哪類開支，以及是否須在公共採購網頁公開？",
@@ -672,7 +688,7 @@
           opts: [
             "委員會由奇數成員組成，最少 3 名正選及最少 3 名候補",
             "同一名人士不得同時擔任開標委員會及評標委員會成員",
-            "參與程序的工作人員及委員會成員，參與前 3 年內曾與候選人／投標人有勞動關係者必須迴避",
+            "參與程序的工作人員及委員會成員，參與前 3 年內曾與候選人／投標人有勞動關係者必須迴避；委員會成員書面聲明應附於相關卷宗內",
             "諮詢程序在任何情況下均不得設立獨一委員會"
           ],
           ans: 3,
@@ -712,7 +728,7 @@
           exp: "《法》第64條第1款(一)項：所有投標書最低金額高於第24條或第25條程序上限時，由「許可開展程序的實體」必須撤銷程序（留意與第63條「判給實體」決定不作判給之區分）。"
         },
         {
-          q: "8. 協和採購範疇行政主任擬批准一筆 2 萬元（採諮詢方式）的辦公用品採購開支，請問該行政主任有權批准嗎？",
+          q: "8. 協和採購範疇行政主任擬批准一筆 2 萬元（採諮詢方式）的分管範疇辦公用品採購開支，請問該行政主任有權批准嗎？",
           opts: [
             "有權批准（行政主任授權上限 3 萬元；免除諮詢方減半至 1.5 萬元）",
             "無權批准（必須交由副院長批准）",
@@ -720,7 +736,7 @@
             "無權批准（必須交由財務委員會批准）"
           ],
           ans: 0,
-          exp: "依協和內部授權（9.14，第6/CMM-PUMCH/2026批示），採購範疇行政主任開支授權上限為澳門元 30,000（免除諮詢減半至 15,000）。此題採諮詢方式且 2 萬 ≤ 3 萬，故有權批准！"
+          exp: "依 9.14 第6/CMM-PUMCH/2026批示第四款，採購範疇行政主任開支授權上限為澳門元 30,000（免除諮詢減半至 15,000）。此題採諮詢方式且 2 萬 ≤ 3 萬，故有權批准！⚠️ 留意：按《法》第25條，2 萬元本屬直接磋商範圍；若本題改為「免除諮詢（直接磋商）」，其上限減半至 1.5 萬元便無權批准，須升交 5 萬級副院長（免諮詢 2.5 萬）或以上批核。"
         },
         {
           q: "9. 【工作日 vs 自然日陷阱】以下哪一項法定期間在法例原文中是以「日（自然日）」而非「工作日」計算？",
@@ -743,6 +759,28 @@
           ],
           ans: 2,
           exp: "《細則》第7條第1款：僅當估計判給金額 ≤ 澳門元 75 萬元，或屬《法》第19條第2至4款規定的外地採購，且基礎文件明確容許時，方可透過電郵或傳真提交投標書。"
+        },
+        {
+          q: "11. 【協和免諮詢減半陷阱】協和擬以「直接磋商（免除諮詢）」採購一項估計金額為澳門元 8 萬元的服務，請問以下哪一級人員（在分管範疇內）具有權限批准該筆開支？",
+          opts: [
+            "10 萬級副院長（如孫國強／李君），因 8 萬 ≤ 10 萬",
+            "20 萬級副院長（如李偉成／柳曉輝）或以上，因免除諮詢上限減半（20 萬減半為 10 萬）",
+            "5 萬級副院長（如胡冰水），因金額低於 10 萬元",
+            "行政主任（張自強），因屬採購範疇直接磋商"
+          ],
+          ans: 1,
+          exp: "依 9.11–9.14 批示，屬免除諮詢時各級授權上限全部減半：10 萬級副院長減半後僅為 5 萬元（批不到 8 萬）；須由 20 萬級副院長（減半上限 10 萬元）或院長（減半 25 萬）／財務委員會（減半 50 萬）批准！"
+        },
+        {
+          q: "12. 【協和財務委員會例外考點】協和澳門醫學中心當月須支付一筆澳門元 180 萬元的水電及清潔服務固定開支，按 9.9 授權通告，財務委員會是否有權許可該筆開支？",
+          opts: [
+            "無權批准，因超出財務委員會 100 萬元一般開支上限，必須報策略發展委員會",
+            "無權批准，必須報社會文化司司長核准",
+            "有權批准，因屬「平常管理行為」的每月固定開支，不論金額多少均在財務委員會授權範圍內",
+            "僅在採公開招標時方有權批准"
+          ],
+          ans: 2,
+          exp: "依 9.9（2025年第42期公報第二組通告）第一款(三)項，財務委員會獲授權許可屬「平常管理行為」的每月固定開支（包括薪金、津貼、獎金、租賃、水電費、清潔服務費、管理費、運輸通訊、期刊等），「不論金額多少」，不受 100 萬元一般開支上限限制！"
         }
       ];
 
@@ -862,22 +900,23 @@
           id: "p3",
           tag: "第 3 章（上）· 門檻",
           title: "五大程序與金額門檻＋速查器",
-          sub: "輸入任意金額即時判斷程序、條號、擔保、書面合同、電郵提交、網頁公開與協和授權",
+          sub: "自動聯動「有諮詢」vs「免除諮詢減半」協和授權 · 完整標註法定免除與例外但書",
           color: "#7c3aed",
           grad: "linear-gradient(135deg, #4c1d95, #7c3aed)",
           render: () => `
             <div class="calc-box">
-              <div class="calc-title">🧮 互動採購金額速查器（即時聯動協和授權）</div>
+              <div class="calc-title">🧮 互動採購金額速查器（自動聯動協和「免諮詢減半」授權）</div>
               <div class="seg-row">
                 <button type="button" class="seg-btn active" id="segGoods" data-cat="goods">📦 租賃／取得財貨或服務</button>
                 <button type="button" class="seg-btn" id="segWorks" data-cat="works">🏗️ 公共工程</button>
               </div>
               <div class="calc-input-row">
-                <input id="amtInput" class="calc-input" type="number" min="0" step="10000" value="350000" placeholder="輸入估計金額（澳門元）" />
+                <input id="amtInput" class="calc-input" type="number" min="1" step="10000" value="350000" placeholder="輸入估計金額（澳門元）" />
                 <span style="font-weight:800;font-size:13px;white-space:nowrap;">澳門元</span>
               </div>
               <div class="quick-chips">
                 <button type="button" class="q-chip" data-amt="8000">8 千</button>
+                <button type="button" class="q-chip" data-amt="20000">2 萬</button>
                 <button type="button" class="q-chip" data-amt="80000">8 萬</button>
                 <button type="button" class="q-chip" data-amt="350000">35 萬</button>
                 <button type="button" class="q-chip" data-amt="750000">75 萬</button>
@@ -929,7 +968,7 @@
                 <li><strong>工程公開招標</strong>（第74/99/M號法令第42條）：估計判給金額 <span class="num red">≥ 1,500 萬元</span>。</li>
                 <li><strong>無預先評定資格的限制招標</strong>（第74/99/M號法令第44條）：<span class="num">&gt; 25 萬 至 &lt; 1,500 萬元</span>。</li>
                 <li><strong>工程直接磋商</strong>（第74/99/M號法令第45條）：估計判給金額 <span class="num green">≤ 25 萬元</span>。</li>
-                <li><strong>工程書面合同</strong>（第74/99/M號法令新增第108-A條）：工程開支 <span class="num red">&gt; 900 萬元</span> 須訂立書面合同（免除由具職權實體以批示許可；其中委託起 <span class="num purple">90 日</span><span class="day-tag cal">自然日</span>內完成屬法定免除情形之一）。</li>
+                <li><strong>工程書面合同</strong>（第74/99/M號法令新增第108-A條）：工程開支 <span class="num red">&gt; 900 萬元</span> 須訂立書面合同（免除由具職權實體以批示許可；法定免除含：緊急施工／公共安全、委託起 <span class="num purple">90 日</span><span class="day-tag cal">自然日</span>內完成、調價開支、特別緊急且低於 1,500 萬元）。</li>
               </ul>
             </div>
           `
@@ -1031,8 +1070,8 @@
                 <span class="law-ref">《法》第45–49、102條</span>
               </div>
               <ul class="point-list">
-                <li><strong>臨時擔保</strong>（保證投標義務）：不得超過估計判給金額的 <span class="num red">2%</span>（《法》第46條）。</li>
-                <li><strong>確定擔保</strong>（保證履行合同義務）：判給總價的 <span class="num red">5%</span>（例外可說明理由另定，第46條）；接獲通知起 <span class="num red">10 日</span><span class="day-tag cal">自然日</span>內提供（外地或具理由最多延至 <span class="num red">15 日</span><span class="day-tag cal">自然日</span>，第102條）；被執行後須於通知起 <span class="num red">15 日</span><span class="day-tag cal">自然日</span>內補充（第49條第2款）。</li>
+                <li><strong>臨時擔保</strong>（保證投標義務）：不得超過估計判給金額的 <span class="num red">2%</span>（《法》第46條第1款）。</li>
+                <li><strong>確定擔保</strong>（保證履行合同義務）：判給總價的 <span class="num red">5%</span>（例外可說明理由另定，第46條第2–3款）；接獲通知起 <span class="num red">10 日</span><span class="day-tag cal">自然日</span>內提供（外地或具理由最多延至 <span class="num red">15 日</span><span class="day-tag cal">自然日</span>，第102條）；被執行後須於通知起 <span class="num red">15 日</span><span class="day-tag cal">自然日</span>內補充（第49條第2款）。</li>
                 <li><strong>強制 vs 免除</strong>（第45條）：公開／限制／競爭性談判<strong>必須提供</strong>（臨時擔保經許可可免除並於程序方案註明）；諮詢／直接磋商<strong>無須提供</strong>（必要時可在邀請書要求）。</li>
                 <li><strong>4 種提供方式</strong> <span class="law-ref">第47條</span>：現金存款、銀行擔保、保證保險、指定電子支付方式。</li>
                 <li><strong>喪失擔保</strong> <span class="law-ref">第48條</span>：無合理理由不交確定擔保、<strong>對合同擬本聲明異議被駁回後</strong>放棄判給、不簽約、偽造文件／虛假聲明、限制競爭等 → 喪失<strong>臨時擔保</strong>；可歸責於獲判給人確定不履行致解約 → 喪失<strong>確定擔保</strong>。</li>
@@ -1044,7 +1083,7 @@
           id: "p6",
           tag: "第 5 章 · 委員會與開標",
           title: "開標／評標委員會、迴避與開標流程",
-          sub: "嚴禁兼任 · 3 年迴避對象與書面聲明主體 · 按真實先後順序記清工作日與自然日",
+          sub: "嚴禁兼任 · 3 年迴避對象與書面聲明歸檔卷宗 · 按真實先後記清工作日與自然日",
           color: "#0284c7",
           grad: "linear-gradient(135deg, #075985, #0284c7)",
           render: () => `
@@ -1054,7 +1093,7 @@
                 <span class="law-ref">《法》第36條、《細則》第11條</span>
               </div>
               <ul class="point-list">
-                <li><strong>法定人數</strong>：<span class="num blue">奇數成員</span>，最少 <span class="num blue">3 名正選</span> ＋ 最少 <span class="num blue">3 名候補</span>（含 1 主席、1 秘書）。</li>
+                <li><strong>法定人數</strong>（《細則》第11條第3款）：<span class="num blue">奇數成員</span>，最少 <span class="num blue">3 名正選</span> ＋ 最少 <span class="num blue">3 名候補</span>（含 1 主席、1 秘書）。</li>
                 <li><strong>嚴格職務分離</strong> <span class="hot-badge">必考</span>：同一人<strong>不得同時擔任</strong>開標委員會及評標委員會成員（《法》第36條第2款）。</li>
                 <li><strong>彈性安排</strong>：可經說明理由委任<strong>私營領域專業人士</strong>加入；<strong>諮詢程序</strong>經說明理由可設<strong>獨一委員會</strong>（按金額直接磋商非強制設委員會；不按金額直接磋商須設獨一委員會但經說明理由可免除）。</li>
               </ul>
@@ -1067,7 +1106,7 @@
               </div>
               <ul class="point-list">
                 <li><strong>3 年迴避冷卻期（《法》第11條第1款）</strong>：<strong>參與採購程序的工作人員、開標委員會及評標委員會成員</strong>在參與前 <span class="num red">3 年內</span>，曾與任何<strong>候選人或投標人</strong>存在勞動關係、擔任行政管理／監察機關據位人或秘書、或為控權股東／實際控制人者，<strong>必須迴避</strong>。</li>
-                <li><strong>書面聲明主體（《細則》第12條第1款、《法》第11條第3款）</strong>：須於首次開標會議前作書面聲明並附入會議紀錄者為<strong>各委員會成員</strong>（包括獲委任的私營領域專業人士）。</li>
+                <li><strong>書面聲明主體與歸檔（《細則》第12條第1款、《法》第11條第3款）</strong>：須於首次開標會議前作書面聲明並<strong>將該聲明附於相關卷宗內</strong>者為<strong>各委員會成員</strong>（包括獲委任的私營領域專業人士）。</li>
               </ul>
             </div>
 
@@ -1199,7 +1238,7 @@
           id: "p9",
           tag: "第 7 章（中）· 閃卡",
           title: "必背核心數字閃卡速記牆",
-          sub: "點擊任意卡片翻面自測 · 已全面精校條號、工作日與自然日",
+          sub: "點擊任意卡片翻面自測 · 已全面精校條號、工作日與自然日及協和 9.7–9.14",
           color: "#059669",
           grad: "linear-gradient(135deg, #065f46, #10b981)",
           render: () => `
@@ -1220,8 +1259,8 @@
         {
           id: "p10",
           tag: "第 7 章（下）· 跨科聯動",
-          title: "協和內部授權（9.8–9.14）跨科聯動",
-          sub: "筆試情境題常將《公共採購法》與協和開支授權金額合併考核",
+          title: "協和內部授權（9.7–9.14 通告／批示）全覽",
+          sub: "對齊官方公報：含平常管理開支例外、擔保退還轉授權、最新名單與必要行政上訴",
           color: "#4338ca",
           grad: "linear-gradient(135deg, #312e81, #4f46e5)",
           render: () => `
@@ -1232,22 +1271,38 @@
               </div>
               <div class="ladder">
                 <div class="tier" style="border-left-color:#dc2626;">
-                  <div class="tier-top"><span class="tier-name">財務委員會（9.9）</span><span class="num red">100 萬元</span></div>
-                  <p class="tier-desc">免除諮詢減半至 <span class="num">50 萬元</span>；超出 100 萬須報策略發展委員會／上級核准。</p>
+                  <div class="tier-top"><span class="tier-name">財務委員會（9.9 通告）</span><span class="num red">100 萬元</span></div>
+                  <p class="tier-desc">免除諮詢減半至 <span class="num">50 萬元</span>（一般超限報策略發展委員會）；<strong>⚠️ 例外：平常管理行為每月固定開支（薪金、租賃、水電、清潔、管理費、通訊、期刊等）不論金額多少均可批准！</strong>另可批 ≤<span class="num red">25 萬</span>動產轉讓／報廢；支票及支付指令須<strong>兩人簽署（雙簽制）</strong>。</p>
                 </div>
                 <div class="tier" style="border-left-color:#d97706;">
-                  <div class="tier-top"><span class="tier-name">協和院長（9.8）</span><span class="num">50 萬元</span></div>
-                  <p class="tier-desc">免除諮詢減半至 <span class="num">25 萬元</span>（另：招待費上限 2 萬元）。</p>
+                  <div class="tier-top"><span class="tier-name">協和院長 劉正印（9.8、9.10 通告；9.7 司長批示）</span><span class="num">50 萬元</span></div>
+                  <p class="tier-desc">免除諮詢減半至 <span class="num">25 萬元</span>；招待費上限 <span class="num">2 萬元</span>。獲司長 9.7 轉授：<strong>接受／退還保證金存款及取消銀行／保險擔保</strong>、核准公共工程計劃、<strong>認可工程委託／臨時／確定接收筆錄</strong>、以澳門特區名義簽署協議／合同。</p>
                 </div>
                 <div class="tier" style="border-left-color:#2563eb;">
-                  <div class="tier-top"><span class="tier-name">副院長 ／ 等同副院長級（9.11–9.14）</span><span class="num blue">20萬 / 10萬 / 5萬</span></div>
-                  <p class="tier-desc">按分管業務範疇分別為 20 萬、10 萬或 5 萬；免除諮詢減半至 <strong>10萬 / 5萬 / 2.5萬</strong>。</p>
+                  <div class="tier-top"><span class="tier-name">副院長 ／ 等同副院長級（9.11–9.14 批示，限分管範疇）</span><span class="num blue">20萬 / 10萬 / 5萬</span></div>
+                  <p class="tier-desc">
+                    <strong>20萬級（免諮詢10萬）</strong>：李偉成（9.11）、柳曉輝（9.14，原10萬升任，另簽科研合作協議）。<br/>
+                    <strong>10萬級（免諮詢5萬）</strong>：李君（9.11）、孫國強（9.12）<strong>（均另設招待費 5,000 元、獲轉授擔保退還／取消及預算結算權）</strong>；趙穎（9.14 等同副院長級，綜合保障，認可公共工程各接收筆錄）。<br/>
+                    <strong>5萬級（免諮詢2.5萬）</strong>：李莉（9.11 人資）、胡冰水（9.13 人資）、沈寧（9.11 等同副院長級）。<br/>
+                    <em>註：各級均認可財貨及勞務臨時／確定接收筆錄。</em>
+                  </p>
                 </div>
                 <div class="tier" style="border-left-color:#059669;">
-                  <div class="tier-top"><span class="tier-name">行政主任（9.11、9.14）</span><span class="num green">3 萬元</span></div>
-                  <p class="tier-desc">運營財務、後勤支援與綜合調度、採購範疇行政主任上限 3 萬；免除諮詢減半至 <span class="num green">1.5 萬元</span>。</p>
+                  <div class="tier-top"><span class="tier-name">行政主任（9.11、9.14 批示，限分管範疇）</span><span class="num green">3 萬元</span></div>
+                  <p class="tier-desc">免除諮詢減半至 <span class="num green">1.5 萬元</span>；共 3 範疇：<strong>運營財務部</strong>（阮佩儀，9.11）、<strong>後勤支援與綜合調度範疇</strong>（劉有棋，9.14）、<strong>採購範疇</strong>（張自強，9.14）。</p>
                 </div>
               </div>
+            </div>
+
+            <div class="info-box warn">
+              <div class="box-head">
+                <div class="box-title">⚖️ 共同規則與行政救濟</div>
+                <span class="law-ref">9.7–9.14 通告／批示</span>
+              </div>
+              <ul class="point-list">
+                <li><strong>分管範圍限制</strong>：9.11–9.14 所有副院長、等同副院長級人員及行政主任僅限於「<strong>分管的業務範疇內</strong>」行使授權；缺席時由合法代任人行使。</li>
+                <li><strong>救濟途徑</strong>：對 9.7–9.14 全部授權／轉授權行為均可提起<strong>必要行政上訴</strong>；原授權機關保留收回權及監管權。</li>
+              </ul>
             </div>
 
             <div class="info-box ok">
@@ -1257,19 +1312,19 @@
               <div class="timeline">
                 <div class="t-step">
                   <div class="t-num">1</div>
-                  <div class="t-body"><strong>先定開支性質</strong>：問自己係工程定財貨／服務？（小心 ≤75 萬不動產小額維修可歸「取得服務」！）</div>
+                  <div class="t-body"><strong>先定開支性質</strong>：工程定財貨／服務？（小心 ≤75 萬小額不動產維修可歸「取得服務」；水電／清潔等每月固定開支屬財委「平常管理行為」不設金額上限！）</div>
                 </div>
                 <div class="t-step">
                   <div class="t-num">2</div>
-                  <div class="t-body"><strong>再配程序、公開與授權</strong>：用金額定採購程序（≤1萬簡易／&lt;10萬直接磋商／10–450萬諮詢／≥450萬公開招標）、是否免上網公開（財貨服務 ≤75萬／工程 ≤250萬），再核對協和批核權限。</div>
+                  <div class="t-body"><strong>再配程序、公開與授權</strong>：用金額定採購程序（≤1萬簡易／&lt;10萬直接磋商／10–450萬諮詢／≥450萬公開招標）、電郵交標（≤75萬）與免公開（財貨服務 ≤75萬／工程 ≤250萬）；核對協和權限時先分清是否屬「免除諮詢減半」！</div>
                 </div>
                 <div class="t-step">
                   <div class="t-num">3</div>
-                  <div class="t-body"><strong>核清「工作日」vs「日（自然日）」及職權主體</strong>：題目問 5 / 10 / 15 天或問誰決定不判給／撤銷時，務必先查第 8 頁對照表與第 63–64 條。</div>
+                  <div class="t-body"><strong>核清「工作日」vs「日（自然日）」及職權主體</strong>：題目問 5 / 10 / 15 天或問誰決定不判給（判給實體）／撤銷（許可開展程序的實體）時，務必先查第 8 頁對照表與第 63–64 條。</div>
                 </div>
                 <div class="t-step">
                   <div class="t-num">4</div>
-                  <div class="t-body"><strong>按條號極速核對原法例</strong>：翻開印本核實細節（門檻《法》第22–28條、基礎文件第30條、擔保第45–48條、不判給／撤銷第63–64條、開標與聽證第68–73條、公開免除《細則》第60–64條）。</div>
+                  <div class="t-body"><strong>按條號極速核對原法例與公報</strong>：翻開印本核實細節（門檻《法》第22–28條、擔保第45–48條、不判給／撤銷第63–64條、開標與聽證第68–73條、公開免除《細則》第60–64條、協和 9.7–9.14）。</div>
                 </div>
               </div>
             </div>
@@ -1277,16 +1332,16 @@
         },
         {
           id: "p11",
-          tag: "實戰自測 · 10 題",
+          tag: "實戰自測 · 12 題",
           title: "考前快問快答（即時評分＋條號解析）",
-          sub: "涵蓋金額門檻、工作日 vs 自然日陷阱、職權主體、電郵提交與協和授權",
+          sub: "涵蓋金額門檻、工作日 vs 自然日陷阱、免諮詢減半、平常管理開支例外與電郵提交",
           color: "#0f172a",
           grad: "linear-gradient(135deg, #0f172a, #334155)",
           render: () => `
             <div class="quiz-score-bar">
               <div>
                 <div style="font-size:12px;opacity:0.8;">即時作答進度</div>
-                <div id="quizScoreText" style="font-size:17px;font-weight:900;">已答 0 / 10 題 · 答對 0 題</div>
+                <div id="quizScoreText" style="font-size:17px;font-weight:900;">已答 0 / 12 題 · 答對 0 題</div>
               </div>
               <button type="button" id="resetQuizBtn" class="pill-btn">🔄 重新測驗</button>
             </div>
@@ -1312,46 +1367,73 @@
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(mastered)); } catch (e) {}
       }
 
+      function getUnionAuth(val, exemptConsult) {
+        if (!exemptConsult) {
+          if (val <= 30000) return "行政主任（分管範疇：運營財務／後勤調度／採購，上限 3 萬）或以上";
+          if (val <= 50000) return "5 萬級副院長／等同級（李莉／胡冰水／沈寧，分管範疇）或以上";
+          if (val <= 100000) return "10 萬級副院長／等同級（李君／孫國強／趙穎，分管範疇）或以上";
+          if (val <= 200000) return "20 萬級副院長（李偉成／柳曉輝，分管範疇）或以上";
+          if (val <= 500000) return "協和院長 劉正印（上限 50 萬）或財務委員會";
+          if (val <= 1000000) return "財務委員會（上限 100 萬）";
+          return "超出財務委員會 100 萬上限，須報策略發展委員會／上級核准（惟屬 9.9「平常管理行為」每月固定開支不論金額均由財務委員會批准）";
+        } else {
+          if (val <= 15000) return "行政主任（分管範疇，免諮詢減半上限 1.5 萬）或以上";
+          if (val <= 25000) return "5 萬級副院長／等同級（免諮詢減半上限 2.5 萬）或以上";
+          if (val <= 50000) return "10 萬級副院長／等同級（免諮詢減半上限 5 萬）或以上";
+          if (val <= 100000) return "20 萬級副院長（免諮詢減半上限 10 萬）或以上";
+          if (val <= 250000) return "協和院長 劉正印（免諮詢減半上限 25 萬）或財務委員會";
+          if (val <= 500000) return "財務委員會（免諮詢減半上限 50 萬）";
+          return "超出財務委員會免諮詢 50 萬上限，須報策略發展委員會／上級核准（惟屬 9.9「平常管理行為」每月固定開支不論金額均由財務委員會批准）";
+        }
+      }
+
       function computeCalc(amt, cat) {
         const val = Number(amt);
-        if (amt === "" || !Number.isFinite(val) || val < 0) {
-          return "請輸入有效的澳門元金額。";
+        if (amt === "" || !Number.isFinite(val) || val <= 0) {
+          return "請輸入大於 0 的有效澳門元金額。";
         }
-        let proc = "", ref = "", guar = "", submitWay = "", contract = "", pub = "", unionAuth = "";
+        let proc = "", ref = "", guar = "", submitWay = "", contract = "", pub = "";
+        let isDefaultDirect = false;
+
         if (cat === "goods") {
           if (val >= 4500000) {
             proc = "須採用「公開招標」（技術複雜需預審能力可採用「預先評定資格限制招標」）";
             ref = "《法》第22、23條";
-            guar = "須交臨時擔保（≤2%）及確定擔保（5%，10日自然日內交）；提交期 ≥15 個工作日";
+            guar = "須交臨時擔保（≤2%，經許可開展程序實體許可可免除並於程序方案註明，《法》第45條）及確定擔保（5%，接通知 10 日自然日內交，外地或具理由最多延至 15 日，《法》第46、102條）；提交期 ≥15 個工作日";
           } else if (val >= 100000) {
             proc = "諮詢程序（官方登記系統隨機且僅抽一次，邀請至少 3 間）";
             ref = "《法》第24、88條";
-            guar = "無須擔保（必要時可要求）；提交期 ≥3 個工作日";
+            guar = "無須擔保（必要時可在邀請書要求）；提交期 ≥3 個工作日";
           } else if (val <= 10000) {
+            isDefaultDirect = true;
             proc = "直接磋商——適用「簡易步驟」（提交報價即可直接判給，可自選系統內外實體）";
             ref = "《法》第25、92條、《細則》第51條";
             guar = "無須擔保；按《法》第92條交報價即可直接判給，無須進行其餘步驟";
           } else {
+            isDefaultDirect = true;
             proc = "直接磋商（邀請 1 個實體；應在官方登記系統內邀請，僅系統完全沒有方可找系統外）";
             ref = "《法》第25條、《細則》第49條";
-            guar = "無須擔保（必要時可要求）；提交期 ≥3 個工作日（特別緊急除外）";
+            guar = "無須擔保（必要時可在邀請書要求）；提交期 ≥3 個工作日（特別緊急除外）";
           }
           submitWay = val <= 750000
             ? "基礎文件明確容許時，可用電郵／傳真提交（≤ 75 萬元，《細則》第7條第1款）"
             : "本地採購不可僅以電郵／傳真提交（> 75 萬元，外地採購例外，《細則》第7條第1款）";
           contract = val > 3000000
-            ? "須訂立書面合同（> 300 萬元，《法》第99條；交確定擔保起 30 日自然日內簽約）"
+            ? "須訂立書面合同（> 300 萬元，《法》第99條；交確定擔保起 30 日自然日內簽約；惟符合第99條第2款如 30 日自然日內完成、不可抗力、調價、公共安全等可免除）"
             : "法定無強制書面合同（≤ 300 萬元，《法》第99條）";
           pub = val <= 750000
-            ? "免除公共採購網頁公開（財貨／服務 ≤ 75 萬元，《細則》第60條）"
-            : "須於作出決定起 15 個工作日內在公共採購網頁公開（《細則》第64條）";
+            ? "免除網頁公開（財貨／服務 ≤ 75 萬元，《細則》第60條）"
+            : "須於作出決定起 15 個工作日內在公共採購網頁公開（一般資訊同步載於採購實體網頁；惟屬《細則》第60條(一)至(五)項法定禁止、專營、公共部門供應、保密／商業機密、不動產租賃仍免除）";
         } else {
           if (val <= 250000) {
-            proc = "工程直接磋商（≤25萬）；如屬小額不動產修復／修葺／保養可歸「取得服務」";
+            isDefaultDirect = true;
+            proc = val < 100000
+              ? "工程直接磋商（≤25萬）；如屬小額不動產修復／修葺／保養可歸「取得服務」（按 <10萬直接磋商辦理）"
+              : "工程直接磋商（≤25萬）；如屬小額不動產修復／修葺／保養可歸「取得服務」（改按 ≥10萬諮詢程序辦理）";
             ref = "《法》第146條修訂第74/99/M號法令第45條／《細則》第9條";
           } else if (val < 15000000) {
             proc = val <= 750000
-              ? "無預先評定資格的限制招標（或公開招標）；如屬 ≤75 萬小額修復保養可歸「取得服務」"
+              ? "無預先評定資格的限制招標（或公開招標）；如屬 ≤75 萬小額修復保養可歸「取得服務」（改按諮詢程序辦理）"
               : "無預先評定資格的限制招標（或公開招標，>25萬至<1,500萬）";
             ref = "《法》第146條修訂第74/99/M號法令第44條";
           } else if (val < 90000000) {
@@ -1366,28 +1448,28 @@
             ? "如歸類小額維修服務且基礎文件容許，可用電郵／傳真提交（《細則》第7條）"
             : "按工程招標及基礎文件規定提交";
           contract = val > 9000000
-            ? "須訂立書面合同（工程 > 900 萬元，《法》第147條新增第74/99/M號法令第108-A條）"
+            ? "須訂立書面合同（工程 > 900 萬元，《法》第147條新增第74/99/M號法令第108-A條；惟符合委託起 90 日自然日內完成、緊急施工／公共安全、調價、特別緊急且 <1,500 萬等可獲批示免除）"
             : "法定無強制書面合同（工程 ≤ 900 萬元，第74/99/M號法令第108-A條）";
           pub = val <= 2500000
-            ? "免除公共採購網頁公開（工程 ≤ 250 萬元，《細則》第60條）"
-            : "須於作出決定起 15 個工作日內在公共採購網頁公開（《細則》第64條）";
+            ? "免除網頁公開（工程 ≤ 250 萬元，《細則》第60條）"
+            : "須於作出決定起 15 個工作日內在公共採購網頁公開（一般資訊同步載於採購實體網頁；屬《細則》第60條(一)至(五)項情形仍免除）";
         }
 
-        if (val <= 30000) {
-          unionAuth = "行政主任（上限3萬；免諮詢1.5萬）或以上";
-        } else if (val <= 50000) {
-          unionAuth = "分管副院長（5萬級）或以上";
-        } else if (val <= 100000) {
-          unionAuth = "分管副院長／等同副院長（10萬級）或以上";
-        } else if (val <= 200000) {
-          unionAuth = "分管副院長（20萬級）或院長／財委";
-        } else if (val <= 500000) {
-          unionAuth = "協和院長（上限50萬；免諮詢25萬）或財務委員會";
-        } else if (val <= 1000000) {
-          unionAuth = "財務委員會（上限100萬；免諮詢50萬）";
-        } else {
-          unionAuth = "超出財務委員會 100 萬上限，須報策略發展委員會／上級核准";
-        }
+        const authNormal = getUnionAuth(val, false);
+        const authExempt = getUnionAuth(val, true);
+        const authHtml = isDefaultDirect
+          ? `
+            <div class="calc-auth-box">
+              <div><span class="calc-pill main">直接磋商／免諮詢（減半）</span>${authExempt}</div>
+              <div style="opacity:0.88;font-size:12.5px;"><span class="calc-pill sub">若改採諮詢（一般上限）</span>${authNormal}</div>
+            </div>
+          `
+          : `
+            <div class="calc-auth-box">
+              <div><span class="calc-pill main">有諮詢／招標（一般上限）</span>${authNormal}</div>
+              <div style="opacity:0.88;font-size:12.5px;"><span class="calc-pill sub">若依法免除諮詢（減半上限）</span>${authExempt}</div>
+            </div>
+          `;
 
         return `
           <div>📌 <strong>法定程序</strong>：${proc}（${ref}）</div>
@@ -1395,7 +1477,7 @@
           <div>📧 <strong>電子提交</strong>：${submitWay}</div>
           <div>✍️ <strong>書面合同</strong>：${contract}</div>
           <div>🌐 <strong>網頁公開</strong>：${pub}</div>
-          <div>🏥 <strong>協和開支授權</strong>：${unionAuth}</div>
+          <div>🏥 <strong>協和開支授權（9.8–9.14）</strong>：${authHtml}</div>
         `;
       }
 
