@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>9.18 &amp; 9.19《公共採購法》及《施行細則》互動溫習懶人包</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --ok: #059669;
+      --ok-soft: #ecfdf5;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Top Sticky Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px 8px;
+    }
+    .topbar-inner {
+      max-width: 760px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 8px; min-width: 0;
+    }
+    .brand-badge {
+      background: var(--accent); color: #fff;
+      font-size: 12px; font-weight: 800;
+      padding: 4px 8px; border-radius: 8px; flex-shrink: 0;
+      transition: background 0.3s ease;
+    }
+    .brand-title {
+      font-size: 14px; font-weight: 800; color: var(--text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .pill-btn {
+      border: 1.5px solid var(--border); background: #fff; color: var(--text);
+      border-radius: 999px; padding: 6px 11px;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+      transition: all 0.2s ease;
+    }
+    .pill-btn:active { transform: scale(0.95); }
+    .pill-btn.active {
+      background: #0f172a; color: #fff; border-color: #0f172a;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+    }
+
+    .progress-wrap {
+      max-width: 760px; margin: 8px auto 0;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .progress-track {
+      flex: 1; height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; width: 10%;
+      background: linear-gradient(90deg, var(--accent), #38bdf8);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+    }
+    .progress-meta {
+      font-size: 11.5px; font-weight: 700; color: var(--muted); white-space: nowrap;
+    }
+
+    /* Main Stage */
+    .stage {
+      max-width: 760px; margin: 0 auto;
+      padding: 14px 14px 104px;
+    }
+
+    .page-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      animation: pageIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.99); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .page-hero {
+      padding: 20px 20px 18px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::after {
+      content: ""; position: absolute; right: -28px; top: -28px;
+      width: 130px; height: 130px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12); pointer-events: none;
+    }
+    .hero-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 8px; position: relative; z-index: 1;
+    }
+    .chapter-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 800; letter-spacing: 0.02em;
+    }
+    .master-btn {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      color: #fff; border-radius: 999px;
+      padding: 5px 12px; font-size: 12px; font-weight: 700;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .master-btn.done {
+      background: #10b981; border-color: #10b981; color: #fff;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+    }
+    .page-title {
+      margin: 0; font-size: 22px; line-height: 1.3; font-weight: 900;
+      position: relative; z-index: 1;
+    }
+    .page-sub {
+      margin: 6px 0 0; font-size: 13px; opacity: 0.92; line-height: 1.45;
+      position: relative; z-index: 1;
+    }
+
+    .page-body { padding: 18px 18px 22px; display: flex; flex-direction: column; gap: 14px; }
+
+    /* Content Blocks */
+    .info-box {
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 14px 15px;
+      background: #fff;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .info-box.accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+    .info-box.warn {
+      background: var(--warn-soft);
+      border-color: #fde68a;
+    }
+    .info-box.danger {
+      background: var(--danger-soft);
+      border-color: #fecaca;
+    }
+    .info-box.ok {
+      background: var(--ok-soft);
+      border-color: #a7f3d0;
+    }
+
+    .box-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 8px; flex-wrap: wrap;
+    }
+    .box-title {
+      font-size: 15.5px; font-weight: 800; color: var(--text);
+      display: flex; align-items: center; gap: 7px;
+    }
+    .law-ref {
+      font-size: 11.5px; font-weight: 700;
+      background: rgba(15, 23, 42, 0.07); color: #334155;
+      padding: 3px 8px; border-radius: 6px; white-space: nowrap;
+    }
+    .hot-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: #dc2626; color: #fff;
+      font-size: 11px; font-weight: 800;
+      padding: 3px 8px; border-radius: 999px;
+      animation: pulseHot 2s infinite;
+    }
+    @keyframes pulseHot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0); }
+    }
+
+    .point-list {
+      margin: 0; padding: 0; list-style: none;
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    .point-list li {
+      font-size: 14.5px; line-height: 1.62; color: #1e293b;
+      padding-left: 16px; position: relative;
+    }
+    .point-list li::before {
+      content: ""; position: absolute; left: 0; top: 9px;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Key Number / Memory Mask Pills */
+    .num {
+      display: inline-block;
+      background: #fef08a; color: #854d0e;
+      font-weight: 900; padding: 0 6px; border-radius: 6px;
+      border: 1px solid #facc15;
+      transition: all 0.22s ease;
+    }
+    .num.red { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+    .num.blue { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+    .num.green { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+    .num.purple { background: #ede9fe; color: #5b21b6; border-color: #c4b5fd; }
+
+    body.mask-mode .num:not(.revealed) {
+      background: #1e293b; color: transparent; border-color: #0f172a;
+      cursor: pointer; user-select: none; position: relative;
+    }
+    body.mask-mode .num:not(.revealed)::after {
+      content: "點擊顯示"; position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: #f8fafc; font-size: 10.5px; font-weight: 800; letter-spacing: 0.02em;
+    }
+    .num.revealed { animation: popReveal 0.26s ease; }
+    @keyframes popReveal {
+      0% { transform: scale(0.9); }
+      60% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    /* Threshold Visual Ladder */
+    .ladder { display: flex; flex-direction: column; gap: 10px; }
+    .tier {
+      border-radius: 14px; padding: 13px 14px;
+      border-left: 6px solid var(--accent);
+      background: #f8fafc; border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .tier-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 5px; flex-wrap: wrap;
+    }
+    .tier-name { font-size: 15.5px; font-weight: 900; color: var(--text); }
+    .tier-desc { font-size: 13.8px; color: #334155; line-height: 1.55; margin: 0; }
+
+    /* Interactive Calculator on Page 3 */
+    .calc-box {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff; border-radius: 16px; padding: 16px;
+    }
+    .calc-title { font-size: 15.5px; font-weight: 900; margin: 0 0 10px; display: flex; align-items: center; gap: 6px; }
+    .seg-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .seg-btn {
+      flex: 1; padding: 9px 10px; border-radius: 10px;
+      border: 1.5px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.1); color: #fff;
+      font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .seg-btn.active { background: #38bdf8; border-color: #38bdf8; color: #0f172a; }
+    .calc-input-row { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .calc-input {
+      flex: 1; padding: 11px 13px; border-radius: 10px; border: none;
+      font-size: 16px; font-weight: 800; color: #0f172a; background: #fff;
+      min-width: 0;
+    }
+    .quick-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .q-chip {
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25);
+      color: #fff; border-radius: 999px; padding: 4px 10px;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .calc-result {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 12px; padding: 12px 13px;
+      font-size: 13.5px; line-height: 1.65;
+    }
+    .calc-result strong { color: #fde047; }
+
+    /* Timeline Steps */
+    .timeline { display: flex; flex-direction: column; gap: 10px; }
+    .t-step {
+      display: flex; gap: 12px; align-items: flex-start;
+      background: #f8fafc; border: 1px solid var(--border);
+      border-radius: 13px; padding: 12px 13px;
+    }
+    .t-num {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 13px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .t-body { font-size: 14px; line-height: 1.58; color: #1e293b; }
+
+    /* Flashcard Grid (Page 8) */
+    .flash-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    }
+    @media (max-width: 440px) {
+      .flash-grid { grid-template-columns: 1fr; }
+    }
+    .flash-card {
+      border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 14px 13px; background: #fff; cursor: pointer;
+      min-height: 92px; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+      transition: all 0.24s ease; position: relative;
+    }
+    .flash-card:active { transform: scale(0.97); }
+    .flash-card.flipped {
+      background: #0f172a; color: #fff; border-color: #0f172a;
+    }
+    .flash-front { font-size: 20px; font-weight: 900; color: var(--accent); }
+    .flash-hint { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+    .flash-back { font-size: 13.5px; line-height: 1.5; color: #f8fafc; font-weight: 600; }
+
+    /* Quiz (Page 10) */
+    .quiz-card {
+      border: 1.5px solid var(--border); border-radius: 15px;
+      padding: 15px; background: #fff; margin-bottom: 12px;
+    }
+    .quiz-q { font-size: 15px; font-weight: 800; line-height: 1.55; margin: 0 0 11px; color: var(--text); }
+    .quiz-opts { display: flex; flex-direction: column; gap: 8px; }
+    .quiz-opt {
+      text-align: left; padding: 11px 13px; border-radius: 11px;
+      border: 1.5px solid var(--border); background: #f8fafc;
+      font-size: 14px; font-weight: 600; color: var(--text);
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    .quiz-opt:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .quiz-exp {
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      background: #eff6ff; border-left: 4px solid #2563eb;
+      font-size: 13px; line-height: 1.55; color: #1e3a8a;
+    }
+    .quiz-score-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #0f172a; color: #fff; border-radius: 14px; padding: 13px 16px;
+      margin-bottom: 14px;
+    }
+
+    /* Bottom Navigation Dock */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+    .bottom-inner {
+      max-width: 760px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center;
+    }
+    .nav-btn {
+      padding: 12px 14px; border-radius: 13px; border: none;
+      font-size: 14.5px; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      transition: all 0.18s ease;
+    }
+    .nav-btn:active { transform: scale(0.96); }
+    .nav-prev { background: #e2e8f0; color: #0f172a; }
+    .nav-next { background: var(--accent); color: #fff; box-shadow: 0 4px 14px rgba(29, 78, 216, 0.28); }
+    .nav-btn:disabled { opacity: 0.38; cursor: not-allowed; box-shadow: none; }
+    .nav-toc {
+      padding: 12px 14px; border-radius: 13px;
+      border: 1.5px solid var(--border); background: #fff; color: #0f172a;
+      font-size: 13.5px; font-weight: 800; cursor: pointer;
+    }
+
+    /* Drawer Modal */
+    .drawer-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(15, 23, 42, 0.55);
+      display: none; align-items: flex-end; justify-content: center;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: 100%; max-width: 760px; max-height: 82vh;
+      background: #fff; border-radius: 22px 22px 0 0;
+      padding: 18px 16px 24px; overflow-y: auto;
+      animation: slideUp 0.24s ease;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to   { transform: translateY(0); opacity: 1; }
+    }
+    .drawer-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .drawer-title { font-size: 16px; font-weight: 900; }
+    .toc-list { display: flex; flex-direction: column; gap: 8px; }
+    .toc-item {
+      width: 100%; text-align: left; padding: 12px 13px;
+      border-radius: 13px; border: 1.5px solid var(--border);
+      background: #f8fafc; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .toc-item.current { border-color: var(--accent); background: var(--accent-soft); }
+    .toc-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .toc-num {
+      width: 26px; height: 26px; border-radius: 8px;
+      color: #fff; font-size: 12px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .toc-name { font-size: 14px; font-weight: 800; color: var(--text); }
+    .toc-check { font-size: 12px; font-weight: 800; color: #059669; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span id="brandBadge" class="brand-badge">9.18 &amp; 9.19</span>
+        <span class="brand-title">公共採購法互動溫習懶人包</span>
+      </div>
+      <div class="top-actions">
+        <button id="maskToggleBtn" class="pill-btn" type="button" title="遮蓋重點數字自我測驗">
+          <span id="maskIcon">🙈</span>
+          <span id="maskLabel">遮蓋數字</span>
+        </button>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+      <span id="progressMeta" class="progress-meta">第 1 / 10 頁 · 已熟讀 0 頁</span>
+    </div>
+  </header>
+
+  <!-- Main Paginated Stage -->
+  <main class="stage" id="stageArea">
+    <article id="pageContainer" class="page-card"></article>
+  </main>
+
+  <!-- Bottom Sticky Controls -->
+  <nav class="bottom-nav" aria-label="章節導覽">
+    <div class="bottom-inner">
+      <button id="prevBtn" class="nav-btn nav-prev" type="button">← 上一頁</button>
+      <button id="tocBtn" class="nav-toc" type="button">📑 目錄 (1/10)</button>
+      <button id="nextBtn" class="nav-btn nav-next" type="button">下一頁 →</button>
+    </div>
+  </nav>
+
+  <!-- Chapter Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-label="章節目錄">
+    <div class="drawer">
+      <div class="drawer-head">
+        <span class="drawer-title">📚 快速跳轉章節（共 10 頁）</span>
+        <button id="closeDrawerBtn" class="pill-btn" type="button">✕ 關閉</button>
+      </div>
+      <div id="tocList" class="toc-list"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "cmm_pumch_procurement_mastered_v1";
+
+      const FLASHCARDS = [
+        { front: "2026年9月1日", back: "第10/2025號法律《公共採購法》及第19/2026號行政法規《施行細則》正式生效日" },
+        { front: "≥ 450 萬元", back: "財貨／服務須採用「公開招標」（第22條）或「預先評定資格限制招標」（第23條）門檻" },
+        { front: "10萬 – <450萬", back: "財貨／服務可採用「諮詢程序」（第24條），須從供應商資料庫隨機抽選" },
+        { front: "< 10 萬元", back: "財貨／服務可採用「直接磋商」（第25條），僅邀請 1 個實體" },
+        { front: "≥ 1,500 萬元", back: "公共工程「公開招標」門檻（直接磋商門檻為 ≤ 25 萬元）" },
+        { front: "≤ 75 萬元", back: "小額不動產修復、修葺或保養歸類為「取得服務」而非工程（《法》第15條、《細則》第9條）" },
+        { front: "> 300 萬元", back: "租賃財貨、取得財貨或服務須訂立「書面合同」的開支金額門檻" },
+        { front: "≤ 2% ／ 5%", back: "臨時擔保上限（估計判給金額 2%）／ 確定擔保標準（判給總價 5%）（第46條）" },
+        { front: "15 個工作日", back: "公開／限制招標／競爭性談判最少提交期（《細則》第5條）；亦為判給／不判給／撤銷之網頁公開期限" },
+        { front: "3 個工作日", back: "諮詢及直接磋商最少提交投標書期限（《細則》第5條第3款）" },
+        { front: "至少 90 日", back: "投標書最少有效期（報價有效期），到期未明示反對則自動延長相同期間，僅可延長一次" },
+        { front: "2 / 5 / 7 / 10 日", back: "補件 2 工作日 → 移交評標會 5 工作日 → 判給通知 7 工作日 → 開標會議紀錄證明書 10 工作日" },
+        { front: "奇數 · 3正3候", back: "開標／評標委員會組成；同一人嚴禁同時兼任兩會（第36條第2款）" },
+        { front: "3 年冷卻期", back: "委員會成員參與前 3 年內曾與投標人有勞動／管理／控權關係者必須迴避（第11條）" },
+        { front: "至少 6 個月", back: "判給實體決定推遲取得財貨及服務達 6 個月以上，有權不作判給（第63條）" },
+        { front: "100 / 50 / 20 / 10 / 5 / 3 萬", back: "協和開支授權：財委100萬、院長50萬、副院長級20/10/5萬、行政主任3萬（免除諮詢全部減半）" }
+      ];
+
+      const QUIZ_DATA = [
+        {
+          q: "1. 協和澳門醫學中心擬購買一批估計金額為澳門元 380 萬元的醫療耗材，按《公共採購法》金額門檻應採用哪種程序，以及是否須訂立書面合同？",
+          opts: [
+            "公開招標；須訂立書面合同",
+            "諮詢程序；須訂立書面合同（超過 300 萬元）",
+            "諮詢程序；無須訂立書面合同",
+            "直接磋商；無須訂立書面合同"
+          ],
+          ans: 1,
+          exp: "財貨／服務 ≥10 萬但 <450 萬採用「諮詢程序」（《法》第24條）；開支超過澳門元 300 萬元須訂立書面合同。"
+        },
+        {
+          q: "2. 一項金額為澳門元 60 萬元的診室小額不動產修葺保養項目，按《公共採購法》及《施行細則》應歸類為哪類開支？",
+          opts: [
+            "工程的開支",
+            "取得財貨的開支",
+            "取得服務的開支（≤ 75 萬元小額不動產修復／修葺／保養）",
+            "租賃財貨的開支"
+          ],
+          ans: 2,
+          exp: "《法》第15條第2款及《細則》第9條明文規定：金額等於或少於澳門元 75 萬元的小額不動產修復、修葺或保養開支，歸類為「取得服務的開支」。"
+        },
+        {
+          q: "3. 公開招標程序中，臨時擔保與確定擔保的法定金額標準分別為：",
+          opts: [
+            "臨時擔保不得超過 2%；確定擔保為判給總價 5%",
+            "臨時擔保不得超過 5%；確定擔保為判給總價 10%",
+            "臨時擔保不得超過 2%；確定擔保為判給總價 4%",
+            "公開招標無須提供臨時擔保"
+          ],
+          ans: 0,
+          exp: "《法》第46條：臨時擔保不得超過估計判給金額的 2%；確定擔保為判給總價的 5%（經說明理由的例外情況可另定）。"
+        },
+        {
+          q: "4. 關於開標委員會與評標委員會的組成及迴避，下列哪項說法「錯誤」？",
+          opts: [
+            "委員會由奇數成員組成，最少 3 名正選及最少 3 名候補",
+            "同一名人士不得同時擔任開標委員會及評標委員會成員",
+            "成員參與前 3 年內曾與投標人存在勞動關係者必須迴避",
+            "諮詢程序在任何情況下均不得設立獨一委員會"
+          ],
+          ans: 3,
+          exp: "《法》第36條第4款：經適當說明理由，許可開展程序的實體可在諮詢程序中許可設立「獨一委員會」，負責開標、評標及編製判給建議書。"
+        },
+        {
+          q: "5. 開標會議中，某投標人因欠交資歷文件被「有條件獲接納」，該投標人須在自通知之日起多少個工作日內補交？",
+          opts: [
+            "1 個工作日",
+            "2 個工作日",
+            "3 個工作日",
+            "5 個工作日"
+          ],
+          ans: 1,
+          exp: "《法》第68條第5款：開標委員會應給予有條件獲接納的投標人自通知之日起「2 個工作日」補交欠缺文件或補足遺漏資料。"
+        },
+        {
+          q: "6. 關於「最低價準則」的適用條件，以下哪項正確？",
+          opts: [
+            "所有諮詢程序都必須使用最低價準則",
+            "僅限擬採購標的在質量、條件、性能、特徵等方面均相同時方可採用",
+            "只要估計金額低於 450 萬元即可隨意採用",
+            "新法已全面廢除最低價準則"
+          ],
+          ans: 1,
+          exp: "新法明確規定，最低價準則「僅基於擬採購的標的在質量、條件、性能、特徵等方面均相同時方可採用」，否則應採用「整體最有利投標書」準則。"
+        },
+        {
+          q: "7. 某諮詢程序（估計 200 萬元）收到的所有投標書最低報價均為 480 萬元（超出 450 萬元諮詢上限），許可開展程序的實體依法應如何處理？",
+          opts: [
+            "直接改判給最低報價 480 萬元的投標人",
+            "必須按《法》第 64 條「撤銷程序」",
+            "要求所有投標人即場減價至 450 萬元以下",
+            "轉為直接磋商程序"
+          ],
+          ans: 1,
+          exp: "《法》第64條第1款（一）項：所提交的所有投標書的最低金額高於第24條或第25條規定的程序金額上限時，許可開展程序的實體「應撤銷程序」。"
+        },
+        {
+          q: "8. 協和採購範疇行政主任擬批准一筆 2 萬元（採諮詢方式）的辦公用品採購開支，請問該行政主任有權批准嗎？",
+          opts: [
+            "有權批准（行政主任授權上限 3 萬元；免除諮詢方減半至 1.5 萬元）",
+            "無權批准（必須交由副院長批准）",
+            "無權批准（必須交由院長批准）",
+            "無權批准（必須交由財務委員會批准）"
+          ],
+          ans: 0,
+          exp: "依 9.14（第6/CMM-PUMCH/2026批示），採購範疇行政主任開支授權上限為澳門元 30,000（免除諮詢減半至 15,000）。此題採諮詢方式且 2 萬 ≤ 3 萬，故有權批准！"
+        }
+      ];
+
+      const PAGES = [
+        {
+          id: "p1",
+          tag: "第 1 章 · 總覽",
+          title: "新法總覽與核心原則",
+          sub: "2026 年 9 月 1 日正式生效 · 掌握立法精神與兩大數碼配套",
+          color: "#1d4ed8",
+          grad: "linear-gradient(135deg, #1e3a8a, #2563eb)",
+          render: () => `
+            <div class="info-box accent">
+              <div class="box-head">
+                <div class="box-title">🚀 新法生效與三大核心原則</div>
+                <span class="hot-badge">必考基礎</span>
+              </div>
+              <ul class="point-list">
+                <li><strong>生效日期</strong>：第 10/2025 號法律《公共採購法》（《法》）與第 19/2026 號行政法規《施行細則》（《細則》）於 <span class="num red">2026 年 9 月 1 日</span> 正式生效。</li>
+                <li><strong>三大核心原則</strong>：<span class="num blue">公開透明</span>、<span class="num blue">公平競爭</span>、<span class="num blue">客觀公正</span>。</li>
+                <li><strong>廢止舊法</strong>：廢止第 122/84/M 號法令、第 63/85/M 號法令、第 5/2021 號法律等舊開支採購制度。</li>
+                <li><strong>適用對象</strong> <span class="law-ref">《法》第1條</span>：所有公共部門（非自治、行政自治及<strong>自治部門及機構</strong> — <strong>澳門協和醫院</strong>屬自治公務法人，全面適用）。</li>
+              </ul>
+            </div>
+
+            <div class="info-box">
+              <div class="box-head">
+                <div class="box-title">💻 兩大全新數碼配套</div>
+                <span class="law-ref">《細則》第2條</span>
+              </div>
+              <ul class="point-list">
+                <li><strong>公共採購網站（www.pcp.gov.mo）</strong>：統一發佈招標公告、判給結果、不判給及撤銷程序決定。</li>
+                <li><strong>官方登記系統（供應商資料庫）</strong>：由<strong>財政局</strong>構建及管理；部門進行<strong>諮詢程序</strong>時須透過資料庫<span class="num green">隨機抽選</span>供應商。</li>
+              </ul>
+            </div>
+
+            <div class="info-box warn">
+              <div class="box-head">
+                <div class="box-title">🇲🇴 本地優先原則 &amp; 3 項外地例外</div>
+                <span class="law-ref">《法》第19條</span>
+              </div>
+              <ul class="point-list">
+                <li><strong>原則</strong>：僅接納住所設在<strong>澳門特別行政區</strong>的自然人、法人或集團參與。</li>
+                <li><strong>僅在下列 3 種情況之一，方允許僅由外地實體參與</strong>：
+                  <br/>① 本地市場不存在類似財貨或合資格服務提供者；
+                  <br/>② 價格明顯低於澳門特區實行的價格；
+                  <br/>③ 具備其他公認公共利益優勢（技術支援、質量或效率）。</li>
+              </ul>
+            </div>
+
+            <div class="info-box">
+              <div class="box-head">
+                <div class="box-title">📚 補充適用法律</div>
+                <span class="law-ref">《法》第148條</span>
+              </div>
+              <ul class="point-list">
+                <li>按性質補充適用：《民法典》、《商法典》、《行政程序法典》、第 52/99/M 號法令（行政違法行為）及《個人資料保護法》。</li>
+              </ul>
+            </div>
+          `
+        },
+        {
+          id: "p2",
+          tag: "第 2 章 · 開支制度",
+          title: "四大開支分類與嚴禁分拆",
+          sub: "分清工程 vs 服務邊界 · 緊記 75 萬元陷阱與開支單一性",
+          color: "#0f766e",
+          grad: "linear-gradient(135deg, #115e59, #0d9488)",
+          render: () => `
+            <div class="info-box">
+              <div class="box-head">
+                <div class="box-title">📂 四大開支分類</div>
+                <span class="law-ref">《法》第12–15條</span>
+              </div>
+              <ul class="point-list">
+                <li><strong>工程開支</strong> <span class="law-ref">第12條</span>：興建、復建、拆卸、修復、修葺、保養或改建不動產（含「設計連建造」模式）。</li>
+                <li><strong>租賃財貨開支</strong> <span class="law-ref">第13條</span>：暫時享益動產或不動產，以及融資租賃。</li>
+                <li><strong>取得財貨開支</strong> <span class="law-ref">第14條</span>：獲得長期使用或日常消費的動產（現貨或訂購生產）及不動產。</li>
+                <li><strong>取得服務開支</strong> <span class="law-ref">第15條</span>：一般服務及智力性質服務（含研究）。</li>
+              </ul>
+            </div>
+
+            <div class="info-box danger">
+              <div class="box-head">
+                <div class="box-title">⚠️ 超高頻陷阱：小額不動產維修歸哪類？</div>
+                <span class="hot-badge">必考紅牌</span>
+              </div>
+              <ul class="point-list">
+                <li>金額 <span class="num red">等於或少於澳門元 75 萬元</span> 的小額不動產修復、修葺或保養開支，歸類為「<strong>取得服務的開支</strong>」（而非工程開支）！ <span class="law-ref">《法》第15條第2款、《細則》第9條</span></li>
+              </ul>
+            </div>
+
+            <div class="info-box warn">
+              <div class="box-head">
+                <div class="box-title">🚫 開支單一性（嚴禁拆單規避）</div>
+                <span class="law-ref">《法》第16條、《細則》第10條</span>
+              </div>
+              <ul class="point-list">
+                <li>在一合理期間內，同一採購實體向同一或同類供應商作出的同類採購，須按<strong>合計估算金額</strong>決定程序類型。</li>
+                <li>無合理理由將採購項目及開支分拆，視為<strong>規避法定採購程序</strong>。</li>
+              </ul>
+            </div>
+
+            <div class="info-box accent">
+              <div class="box-head">
+                <div class="box-title">🧩 分別判給規則</div>
+                <span class="law-ref">《法》第17條</span>
+              </div>
+              <ul class="point-list">
+                <li>基礎文件允許時，可在同一程序按評分高低順序<strong>分別判給</strong>，直至達到採購目的。</li>
+                <li>但決定適用哪種程序類型時，仍須以分別判給的<strong>估計總金額</strong>計算。</li>
+              </ul>
+            </div>
+          `
+        },
+        {
+          id: "p3",
+          tag: "第 3 章（上）· 門檻",
+          title: "五大程序與金額門檻＋速查器",
+          sub: "輸入任意金額即時判斷程序、條號、擔保與協和授權級別",
+          color: "#7c3aed",
+          grad: "linear-gradient(135deg, #4c1d95, #7c3aed)",
+          render: () => `
+            <div class="calc-box">
+              <div class="calc-title">🧮 互動採購金額速查器（即時聯動協和授權）</div>
+              <div class="seg-row">
+                <button type="button" class="seg-btn active" id="segGoods" data-cat="goods">📦 租賃／取得財貨或服務</button>
+                <button type="button" class="seg-btn" id="segWorks" data-cat="works">🏗️ 公共工程</button>
+              </div>
+              <div class="calc-input-row">
+                <input id="amtInput" class="calc-input" type="number" min="0" step="10000" value="350000" placeholder="輸入估計金額（澳門元）" />
+                <span style="font-weight:800;font-size:13px;white-space:nowrap;">澳門元</span>
+              </div>
+              <div class="quick-chips">
+                <button type="button" class="q-chip" data-amt="25000">2.5 萬</button>
+                <button type="button" class="q-chip" data-amt="80000">8 萬</button>
+                <button type="button" class="q-chip" data-amt="350000">35 萬</button>
+                <button type="button" class="q-chip" data-amt="3500000">350 萬</button>
+                <button type="button" class="q-chip" data-amt="5000000">500 萬</button>
+                <button type="button" class="q-chip" data-amt="16000000">1,600 萬</button>
+              </div>
+              <div id="calcResult" class="calc-result"></div>
+            </div>
+
+            <div class="info-box">
+              <div class="box-head">
+                <div class="box-title">📊 財貨／服務金額階梯</div>
+                <span class="law-ref">《法》第22–25條</span>
+              </div>
+              <div class="ladder">
+                <div class="tier" style="border-left-color:#dc2626;">
+                  <div class="tier-top">
+                    <span class="tier-name">公開招標 ／ 預先評定資格限制招標</span>
+                    <span class="num red">≥ 450 萬元</span>
+                  </div>
+                  <p class="tier-desc"><strong>公開招標（第22條）</strong>：符合要件者均可投標。<br/><strong>預先評定資格限制招標（第23、81條）</strong>：技術複雜需先評審資歷／財力／技術，擬甄選候選人<strong>不得少於 <span class="num purple">3 名</span></strong>。</p>
+                </div>
+                <div class="tier" style="border-left-color:#d97706;">
+                  <div class="tier-top">
+                    <span class="tier-name">諮詢程序</span>
+                    <span class="num">≥ 10 萬 至 &lt; 450 萬元</span>
+                  </div>
+                  <p class="tier-desc">《法》第24條：僅獲邀請且已於官方登記（供應商資料庫）登錄的實體方可投標（系統隨機抽選）。</p>
+                </div>
+                <div class="tier" style="border-left-color:#059669;">
+                  <div class="tier-top">
+                    <span class="tier-name">直接磋商</span>
+                    <span class="num green">&lt; 10 萬元</span>
+                  </div>
+                  <p class="tier-desc">《法》第25條：僅邀請 <strong>1 個實體</strong>，應優先邀請已於官方登記登錄的實體。</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-box accent">
+              <div class="box-head">
+                <div class="box-title">🏗️ 公共工程金額對照（修訂第 74/99/M 號法令）</div>
+              </div>
+              <ul class="point-list">
+                <li><strong>公開招標</strong>：估計判給金額 <span class="num red">≥ 澳門元 1,500 萬元</span>。</li>
+                <li><strong>直接磋商（按金額）</strong>：估計判給金額 <span class="num green">≤ 澳門元 25 萬元</span>。</li>
+              </ul>
+            </div>
+          `
+        },
+        {
+          id: "p4",
+          tag: "第 3 章（下）· 例外",
+          title: "不按金額選擇的特別程序",
+          sub: "競爭性談判（第26條）與不論金額直接磋商（第28條）",
+          color: "#9333ea",
+          grad: "linear-gradient(135deg, #581c87, #9333ea)",
+          render: () => `
+            <div class="info-box accent">
+              <div class="box-head">
+                <div class="box-title">🤝 競爭性談判（3 大法定情形）</div>
+                <span class="law-ref">《法》第26條</span>
+              </div>
+              <ul class="point-list">
+                <li><strong>① 招標流標</strong>：在公開招標或預先評定資格限制招標中，無人投標、無投標書獲接納或全部被淘汰，且<strong>承投規則最初條件未被實質修改</strong>。</li>
+                <li><strong>② 規格難以預定</strong>：標的複雜性或性質不容許按招標規則釐訂必要合同規格。</li>
+                <li><strong>③ 總金額難預定</strong>：標的性質不容許預先訂定總金額。</li>
+              </ul>
+            </div>
+
+            <div class="info-box warn">
+              <div class="box-head">
+                <div class="box-title">⚡ 不論金額的直接磋商</div>
+                <span class="law-ref">《法》第28條</span>
+              </div>
+              <ul class="point-list">
+                <li><strong>① 技術或藝術能力</strong>：尤其執行<strong>研究、計劃、技術顧問服務及監察服務</strong>，判給某一特定實體更符合公共利益。</li>
+                <li><strong>② 諮詢流標</strong>：在諮詢程序中，所有獲邀請實體均未提交投標書、無獲接納或全部被淘汰。</li>
+                <li><strong>③ 其他法定特別情形</strong>：如不可抗力緊急情況、專屬權／知識產權保護等（開卷筆試時直接翻閱《法》第 28 條逐項核對）。</li>
+              </ul>
+            </div>
+
+            <div class="info-box danger">
+              <div class="box-head">
+                <div class="box-title">🔑 流標轉程序的必做前置動作</div>
+                <span class="hot-badge">細則考點</span>
+              </div>
+              <ul class="point-list">
+                <li>不論是由「公開／限制招標流標 → 競爭性談判」，或是由「諮詢流標 → 直接磋商」，許可開展程序的實體都<strong>必須先按《法》第 64 條撤銷原程序</strong>，方可發佈新公告或發出投標邀請書！</li>
+              </ul>
+            </div>
+          `
+        },
+        {
+          id: "p5",
+          tag: "第 4 章 · 文件與擔保",
+          title: "基礎文件、法定提交期與擔保",
+          sub: "秒記 15 日 vs 3 日、90 日報價期、2% 臨時擔保與 5% 確定擔保",
+          color: "#d97706",
+          grad: "linear-gradient(135deg, #92400e, #d97706)",
+          render: () => `
+            <div class="info-box">
+              <div class="box-head">
+                <div class="box-title">📄 基礎文件組合</div>
+                <span class="law-ref">《法》第33條、《細則》第3條</span>
+              </div>
+              <ul class="point-list">
+                <li><strong>公開招標</strong>：程序方案 ＋ 承投規則。</li>
+                <li><strong>限制招標 ／ 競爭性談判</strong>：程序方案 ＋ 承投規則 ＋ 投標邀請書。</li>
+                <li><strong>諮詢 ／ 直接磋商</strong>：投標邀請書（必要時亦可編製程序方案及承投規則）。</li>
+                <li><strong>承投規則必載項</strong>：標的／數量／主要技術要求、執行起止日期、保養期、支付方式及預付款、預先許可免除書面合同、受本法及細則約束。</li>
+              </ul>
+            </div>
+
+            <div class="info-box accent">
+              <div class="box-head">
+                <div class="box-title">⏱️ 法定提交期限與報價有效期</div>
+                <span class="law-ref">《細則》第5條</span>
+              </div>
+              <ul class="point-list">
+                <li><strong>公開招標 ／ 限制招標 ／ 競爭性談判</strong>：提交期限至少 <span class="num blue">15 個工作日</span>。</li>
+                <li><strong>諮詢 ／ 直接磋商</strong>：提交期限至少 <span class="num blue">3 個工作日</span>（直接磋商經說明理由且特別緊急除外）。</li>
+                <li><strong>投標書有效期（報價有效期）</strong>：截止提交日起至少 <span class="num purple">90 日</span>；到期前未明確反對者視為以相同期間延長，<strong>僅可延長一次</strong>。</li>
+              </ul>
+            </div>
+
+            <div class="info-box danger">
+              <div class="box-head">
+                <div class="box-title">🛡️ 臨時擔保 vs 確定擔保</div>
+                <span class="law-ref">《法》第45–47條</span>
+              </div>
+              <ul class="point-list">
+                <li><strong>臨時擔保</strong>（保證投標義務）：不得超過估計判給金額的 <span class="num red">2%</span>。</li>
+                <li><strong>確定擔保</strong>（保證履行合同義務）：判給總價的 <span class="num red">5%</span>（例外可說明理由另定）。</li>
+                <li><strong>強制 vs 免除</strong>：公開／限制／競爭性談判<strong>必須提供</strong>（臨時擔保經許可可免除並於程序方案註明）；諮詢／直接磋商<strong>無須提供</strong>（必要時可在邀請書要求）。</li>
+                <li><strong>4 種提供方式</strong> <span class="law-ref">第47條</span>：現金存款、銀行擔保、保證保險、指定電子支付方式。</li>
+                <li><strong>沒收（喪失）</strong>：無合理理由不交確定擔保、放棄判給、不簽約、偽造文件／虛假聲明、限制競爭 → 喪失<strong>臨時擔保</strong>；可歸責於獲判給人確定不履行致解約 → 喪失<strong>確定擔保</strong>。</li>
+              </ul>
+            </div>
+          `
+        },
+        {
+          id: "p6",
+          tag: "第 5 章 · 委員會與開標",
+          title: "開標／評標委員會、迴避與開標流程",
+          sub: "嚴禁兼任 · 3 年迴避期 · 2 / 5 / 10 個工作日時間軸",
+          color: "#0284c7",
+          grad: "linear-gradient(135deg, #075985, #0284c7)",
+          render: () => `
+            <div class="info-box accent">
+              <div class="box-head">
+                <div class="box-title">👥 委員會組成與職務分離</div>
+                <span class="law-ref">《法》第36條、《細則》第三章</span>
+              </div>
+              <ul class="point-list">
+                <li><strong>法定人數</strong>：<span class="num blue">奇數成員</span>，最少 <span class="num blue">3 名正選</span> ＋ 最少 <span class="num blue">3 名候補</span>（含 1 主席、1 秘書）。</li>
+                <li><strong>嚴格職務分離</strong> <span class="hot-badge">必考</span>：同一人<strong>不得同時擔任</strong>開標委員會及評標委員會成員。</li>
+                <li><strong>兩大彈性</strong>：可經說明理由委任<strong>私營領域專業人士</strong>加入；<strong>諮詢程序</strong>經說明理由可設<strong>獨一委員會</strong>。</li>
+              </ul>
+            </div>
+
+            <div class="info-box warn">
+              <div class="box-head">
+                <div class="box-title">⚖️ 廉潔義務與 3 年迴避冷卻期</div>
+                <span class="law-ref">《法》第11條</span>
+              </div>
+              <ul class="point-list">
+                <li>參與採購程序前 <span class="num red">3 年內</span>，曾與候選人／投標人有<strong>勞動關係</strong>、擔任行政管理／監察機關據位人或秘書、或為控權股東／實際控制人者，<strong>必須迴避</strong>並作書面聲明。</li>
+              </ul>
+            </div>
+
+            <div class="info-box">
+              <div class="box-head">
+                <div class="box-title">🔄 開標標準流程時間軸</div>
+                <span class="law-ref">《法》第67–71條</span>
+              </div>
+              <div class="timeline">
+                <div class="t-step">
+                  <div class="t-num">1</div>
+                  <div class="t-body"><strong>先審資歷文件</strong>：宣讀「獲接納」、「有條件獲接納」、「不獲接納」投標人名單。</div>
+                </div>
+                <div class="t-step">
+                  <div class="t-num">2</div>
+                  <div class="t-body"><strong>有條件獲接納補件</strong>：自通知之日起 <span class="num">2 個工作日</span> 內補交欠缺文件／資料（第68條第5款）。</div>
+                </div>
+                <div class="t-step">
+                  <div class="t-num">3</div>
+                  <div class="t-body"><strong>即場聲明異議</strong>：開標委員會須立即決定；<strong>未先提聲明異議，不得提起行政上訴</strong>（第71條第2款）。</div>
+                </div>
+                <div class="t-step">
+                  <div class="t-num">4</div>
+                  <div class="t-body"><strong>編製最後名單 → 審投標書</strong>：確認獲接納投標人最後名單後，方可審查投標書。</div>
+                </div>
+                <div class="t-step">
+                  <div class="t-num">5</div>
+                  <div class="t-body"><strong>會後移交與證明書</strong>：開標結束起 <span class="num blue">10 個工作日</span> 內依職權發出會議紀錄證明書；訴願決定／默示駁回／無訴願起 <span class="num green">5 個工作日</span> 內移交文件予評標委員會。</div>
+                </div>
+              </div>
+            </div>
+          `
+        },
+        {
+          id: "p7",
+          tag: "第 6 章 · 判給與合同",
+          title: "判給、不判給、撤銷、合同與公開",
+          sub: "精準區分「有權不判給」vs「必須撤銷」· 300萬合同與15日公開",
+          color: "#be123c",
+          grad: "linear-gradient(135deg, #881337, #e11d48)",
+          render: () => `
+            <div class="info-box accent">
+              <div class="box-head">
+                <div class="box-title">🏆 兩大判給準則與通知期限</div>
+              </div>
+              <ul class="point-list">
+                <li><strong>整體最有利投標書</strong>：綜合考量價格、使用成本、質量、技術優點、環保特徵、技術支援、交付／執行期、保養期。</li>
+                <li><strong>最低價準則</strong>：<strong>僅限</strong>採購標的在質量、條件、性能、特徵等方面<strong>均相同</strong>時方可採用。</li>
+                <li><strong>判給通知</strong>：作出判給決定之日起 <span class="num blue">7 個工作日</span> 內通知獲判給人及未獲判給投標人。</li>
+              </ul>
+            </div>
+
+            <div class="info-box warn">
+              <div class="box-head">
+                <div class="box-title">🛑 有權不作判給（4 情形）</div>
+                <span class="law-ref">《法》第63條</span>
+              </div>
+              <ul class="point-list">
+                <li>① 決定將財貨及服務取得推遲 <span class="num red">至少 6 個月</span>；</li>
+                <li>② 投標書總價明顯高於估計判給金額；</li>
+                <li>③ 嗣後出現明顯屬公共利益的合理理由；</li>
+                <li>④ 具強烈跡象顯示限制競爭行為 → 判給實體<strong>必須不作判給</strong>。</li>
+              </ul>
+            </div>
+
+            <div class="info-box danger">
+              <div class="box-head">
+                <div class="box-title">❌ 必須撤銷程序（4 情形）</div>
+                <span class="law-ref">《法》第64條</span>
+              </div>
+              <ul class="point-list">
+                <li>① 所有投標書最低金額高於諮詢（450萬）或直接磋商（10萬）門檻上限；</li>
+                <li>② 截止後因不可預見情況須修改基礎文件基本資料；</li>
+                <li>③ 無人提交候選申請或投標書；</li>
+                <li>④ 所有投標書均不獲接納或被淘汰。</li>
+              </ul>
+            </div>
+
+            <div class="info-box ok">
+              <div class="box-head">
+                <div class="box-title">✍️ 書面合同、變更底線與網頁公開</div>
+              </div>
+              <ul class="point-list">
+                <li><strong>書面合同門檻</strong>：財貨／服務開支 <span class="num red">超過澳門元 300 萬元</span> 須訂立書面合同（免除須由具職權實體批示許可）。</li>
+                <li><strong>合同變更底線</strong> <span class="law-ref">第109–110條</span>：不得修改主要給付、不得違反公平競爭；未規定時按衡平原則處理。</li>
+                <li><strong>資訊公開</strong>：判給、不判給或撤銷決定作出起 <span class="num green">15 個工作日</span> 內，於 <strong>www.pcp.gov.mo</strong> 公開。</li>
+              </ul>
+            </div>
+          `
+        },
+        {
+          id: "p8",
+          tag: "第 7 章（上）· 閃卡",
+          title: "必背核心數字閃卡速記牆",
+          sub: "點擊任意卡片翻面自測 · 搭車／睡前 2 分鐘刷完所有關鍵數字",
+          color: "#059669",
+          grad: "linear-gradient(135deg, #065f46, #10b981)",
+          render: () => `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span style="font-size:13.5px;font-weight:700;color:#475569;">👆 點擊卡片翻看對應條文意思（共 16 張）</span>
+              <button type="button" id="flipAllBtn" class="pill-btn">🔄 全部翻面／重設</button>
+            </div>
+            <div class="flash-grid" id="flashGrid">
+              ${FLASHCARDS.map((c, idx) => `
+                <button type="button" class="flash-card" data-fidx="${idx}">
+                  <div class="flash-front">${c.front}</div>
+                  <div class="flash-hint">點擊查看意思</div>
+                </button>
+              `).join("")}
+            </div>
+          `
+        },
+        {
+          id: "p9",
+          tag: "第 7 章（下）· 跨科聯動",
+          title: "協和內部授權（9.8–9.14）跨科聯動",
+          sub: "筆試情境題常將《公共採購法》與協和開支授權金額合併考核",
+          color: "#4338ca",
+          grad: "linear-gradient(135deg, #312e81, #4f46e5)",
+          render: () => `
+            <div class="info-box accent">
+              <div class="box-head">
+                <div class="box-title">🏥 協和澳門醫學中心各級開支授權上限</div>
+                <span class="hot-badge">免諮詢全部減半</span>
+              </div>
+              <div class="ladder">
+                <div class="tier" style="border-left-color:#dc2626;">
+                  <div class="tier-top"><span class="tier-name">財務委員會（9.9）</span><span class="num red">100 萬元</span></div>
+                  <p class="tier-desc">免除諮詢減半至 <span class="num">50 萬元</span>；超出 100 萬須報策略發展委員會／上級核准。</p>
+                </div>
+                <div class="tier" style="border-left-color:#d97706;">
+                  <div class="tier-top"><span class="tier-name">協和院長（9.8）</span><span class="num">50 萬元</span></div>
+                  <p class="tier-desc">免除諮詢減半至 <span class="num">25 萬元</span>（另：招待費上限 2 萬元）。</p>
+                </div>
+                <div class="tier" style="border-left-color:#2563eb;">
+                  <div class="tier-top"><span class="tier-name">副院長 ／ 等同副院長級（9.11–9.14）</span><span class="num blue">20萬 / 10萬 / 5萬</span></div>
+                  <p class="tier-desc">按分管業務範疇分別為 20 萬、10 萬或 5 萬；免除諮詢減半至 <strong>10萬 / 5萬 / 2.5萬</strong>。</p>
+                </div>
+                <div class="tier" style="border-left-color:#059669;">
+                  <div class="tier-top"><span class="tier-name">行政主任（9.11、9.14）</span><span class="num green">3 萬元</span></div>
+                  <p class="tier-desc">運營財務、後勤支援與綜合調度、採購範疇行政主任上限 3 萬；免除諮詢減半至 <span class="num green">1.5 萬元</span>。</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-box ok">
+              <div class="box-head">
+                <div class="box-title">🎯 開卷筆試 3 步極速作答法</div>
+              </div>
+              <div class="timeline">
+                <div class="t-step">
+                  <div class="t-num">1</div>
+                  <div class="t-body"><strong>先定開支性質</strong>：問自己係工程定財貨／服務？（小心 ≤75 萬不動產小額維修歸服務！）</div>
+                </div>
+                <div class="t-step">
+                  <div class="t-num">2</div>
+                  <div class="t-body"><strong>再配程序與授權</strong>：用金額定採購程序（&lt;10萬直接磋商／10–450萬諮詢／≥450萬公開招標），再核對邊一級領導有權批核該筆開支。</div>
+                </div>
+                <div class="t-step">
+                  <div class="t-num">3</div>
+                  <div class="t-body"><strong>按條號極速核對原法例</strong>：翻開印本核實細節（門檻第22–28條、擔保第45–47條、不判給／撤銷第63–64條、開標第68–71條）。</div>
+                </div>
+              </div>
+            </div>
+          `
+        },
+        {
+          id: "p10",
+          tag: "實戰自測 · 8 題",
+          title: "考前快問快答（即時評分＋條號解析）",
+          sub: "全部題目按官方條文與協和授權設計 · 測試你真正記熟幾多",
+          color: "#0f172a",
+          grad: "linear-gradient(135deg, #0f172a, #334155)",
+          render: () => `
+            <div class="quiz-score-bar">
+              <div>
+                <div style="font-size:12px;opacity:0.8;">即時作答進度</div>
+                <div id="quizScoreText" style="font-size:17px;font-weight:900;">已答 0 / 8 題 · 答對 0 題</div>
+              </div>
+              <button type="button" id="resetQuizBtn" class="pill-btn">🔄 重新測驗</button>
+            </div>
+            <div id="quizContainer"></div>
+          `
+        }
+      ];
+
+      let currentPage = 0;
+      let maskMode = false;
+      let calcCategory = "goods";
+      let mastered = {};
+      let quizState = {};
+      let flashFlipped = {};
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) mastered = JSON.parse(saved) || {};
+      } catch (e) { mastered = {}; }
+
+      function saveMastered() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(mastered)); } catch (e) {}
+      }
+
+      function computeCalc(amt, cat) {
+        const val = Number(amt);
+        if (!Number.isFinite(val) || val < 0) {
+          return "請輸入有效的澳門元金額。";
+        }
+        let proc = "", ref = "", guar = "", contract = "", unionAuth = "";
+        if (cat === "goods") {
+          if (val >= 4500000) {
+            proc = "公開招標 ／ 預先評定資格限制招標";
+            ref = "《法》第22、23條";
+            guar = "須交臨時擔保（≤2%）及確定擔保（5%）；提交期 ≥15 工作日";
+          } else if (val >= 100000) {
+            proc = "諮詢程序（供應商資料庫隨機抽選）";
+            ref = "《法》第24條";
+            guar = "無須擔保（必要時可要求）；提交期 ≥3 工作日";
+          } else {
+            proc = "直接磋商（邀請 1 個實體）";
+            ref = "《法》第25條";
+            guar = "無須擔保（必要時可要求）；提交期 ≥3 工作日";
+          }
+          contract = val > 3000000 ? "須訂立書面合同（> 300 萬元）" : "法定無強制書面合同（≤ 300 萬元）";
+        } else {
+          if (val <= 750000) {
+            proc = val <= 250000 ? "直接磋商（≤25萬）；若屬小額修復保養可歸「取得服務」" : "限制招標／諮詢（若屬≤75萬小額修復保養歸「取得服務」）";
+            ref = "第74/99/M號法令／《細則》第9條";
+          } else if (val >= 15000000) {
+            proc = "工程公開招標";
+            ref = "修訂第74/99/M號法令（≥1,500萬）";
+          } else {
+            proc = "公開招標或限制招標（未達 1,500 萬強制公開門檻）";
+            ref = "第74/99/M號法令";
+          }
+          guar = "按公共工程承攬制度及《公共採購法》相關條文辦理";
+          contract = "按公共工程承攬合同規定辦理";
+        }
+
+        if (val <= 30000) {
+          unionAuth = "行政主任（上限3萬；免諮詢1.5萬）或以上";
+        } else if (val <= 50000) {
+          unionAuth = "分管副院長（5萬級）或以上";
+        } else if (val <= 100000) {
+          unionAuth = "分管副院長／等同副院長（10萬級）或以上";
+        } else if (val <= 200000) {
+          unionAuth = "分管副院長（20萬級）或院長／財委";
+        } else if (val <= 500000) {
+          unionAuth = "協和院長（上限50萬；免諮詢25萬）或財務委員會";
+        } else if (val <= 1000000) {
+          unionAuth = "財務委員會（上限100萬；免諮詢50萬）";
+        } else {
+          unionAuth = "超出財務委員會 100 萬上限，須報策略發展委員會／上級核准";
+        }
+
+        return `
+          <div>📌 <strong>法定程序</strong>：${proc}（${ref}）</div>
+          <div>🛡️ <strong>擔保與期限</strong>：${guar}</div>
+          <div>✍️ <strong>書面合同</strong>：${contract}</div>
+          <div>🏥 <strong>協和開支授權</strong>：${unionAuth}</div>
+        `;
+      }
+
+      function renderQuiz() {
+        const container = document.getElementById("quizContainer");
+        const scoreEl = document.getElementById("quizScoreText");
+        if (!container || !scoreEl) return;
+
+        let answered = 0, correct = 0;
+        QUIZ_DATA.forEach((item, qi) => {
+          if (quizState[qi] !== undefined) {
+            answered++;
+            if (quizState[qi] === item.ans) correct++;
+          }
+        });
+        scoreEl.textContent = `已答 ${answered} / ${QUIZ_DATA.length} 題 · 答對 ${correct} 題`;
+
+        container.innerHTML = QUIZ_DATA.map((item, qi) => {
+          const picked = quizState[qi];
+          const isDone = picked !== undefined;
+          return `
+            <div class="quiz-card">
+              <p class="quiz-q">${item.q}</p>
+              <div class="quiz-opts">
+                ${item.opts.map((opt, oi) => {
+                  let cls = "quiz-opt";
+                  if (isDone) {
+                    if (oi === item.ans) cls += " correct";
+                    else if (oi === picked) cls += " wrong";
+                  }
+                  return `<button type="button" class="${cls}" data-qi="${qi}" data-oi="${oi}" ${isDone ? "disabled" : ""}>${String.fromCharCode(65 + oi)}. ${opt}</button>`;
+                }).join("")}
+              </div>
+              ${isDone ? `<div class="quiz-exp"><strong>${picked === item.ans ? "✅ 答啱！" : "❌ 答錯！"}</strong> ${item.exp}</div>` : ""}
+            </div>
+          `;
+        }).join("");
+
+        container.querySelectorAll(".quiz-opt").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const qi = Number(btn.dataset.qi);
+            const oi = Number(btn.dataset.oi);
+            if (quizState[qi] === undefined) {
+              quizState[qi] = oi;
+              renderQuiz();
+            }
+          });
+        });
+      }
+
+      function updateHeaderAndNav() {
+        const page = PAGES[currentPage];
+        document.documentElement.style.setProperty("--accent", page.color);
+        document.getElementById("brandBadge").style.background = page.color;
+
+        const masteredCount = Object.values(mastered).filter(Boolean).length;
+        const pct = ((currentPage + 1) / PAGES.length) * 100;
+        document.getElementById("progressFill").style.width = pct + "%";
+        document.getElementById("progressMeta").textContent = `第 ${currentPage + 1} / ${PAGES.length} 頁 · 已熟讀 ${masteredCount} 頁`;
+
+        document.getElementById("prevBtn").disabled = currentPage === 0;
+        const nextBtn = document.getElementById("nextBtn");
+        nextBtn.disabled = currentPage === PAGES.length - 1;
+        nextBtn.textContent = currentPage === PAGES.length - 1 ? "已到最後頁" : "下一頁 →";
+        document.getElementById("tocBtn").textContent = `📑 目錄 (${currentPage + 1}/${PAGES.length})`;
+      }
+
+      function renderPage() {
+        const page = PAGES[currentPage];
+        const isDone = !!mastered[page.id];
+        const container = document.getElementById("pageContainer");
+
+        // Re-trigger entrance animation cleanly
+        container.style.animation = "none";
+        void container.offsetWidth;
+        container.style.animation = "";
+
+        container.innerHTML = `
+          <div class="page-hero" style="background:${page.grad};">
+            <div class="hero-top">
+              <span class="chapter-tag">${page.tag}</span>
+              <button type="button" id="masterToggleBtn" class="master-btn ${isDone ? "done" : ""}">
+                ${isDone ? "✓ 已熟讀" : "○ 標記已熟讀"}
+              </button>
+            </div>
+            <h1 class="page-title">${page.title}</h1>
+            <p class="page-sub">${page.sub}</p>
+          </div>
+          <div class="page-body">
+            ${page.render()}
+          </div>
+        `;
+
+        // Mastered toggle
+        document.getElementById("masterToggleBtn").addEventListener("click", () => {
+          mastered[page.id] = !mastered[page.id];
+          saveMastered();
+          renderPage();
+        });
+
+        // Reveal individual masked numbers on click
+        container.querySelectorAll(".num").forEach((el) => {
+          el.addEventListener("click", () => {
+            if (maskMode) el.classList.toggle("revealed");
+          });
+        });
+
+        // Page 3 Calculator bindings
+        if (page.id === "p3") {
+          const amtInput = document.getElementById("amtInput");
+          const resBox = document.getElementById("calcResult");
+          const segGoods = document.getElementById("segGoods");
+          const segWorks = document.getElementById("segWorks");
+
+          const refreshCalc = () => {
+            segGoods.classList.toggle("active", calcCategory === "goods");
+            segWorks.classList.toggle("active", calcCategory === "works");
+            resBox.innerHTML = computeCalc(amtInput.value, calcCategory);
+          };
+          segGoods.addEventListener("click", () => { calcCategory = "goods"; refreshCalc(); });
+          segWorks.addEventListener("click", () => { calcCategory = "works"; refreshCalc(); });
+          amtInput.addEventListener("input", refreshCalc);
+          container.querySelectorAll(".q-chip").forEach((chip) => {
+            chip.addEventListener("click", () => {
+              amtInput.value = chip.dataset.amt;
+              refreshCalc();
+            });
+          });
+          refreshCalc();
+        }
+
+        // Page 8 Flashcards bindings
+        if (page.id === "p8") {
+          const updateFlashCards = () => {
+            container.querySelectorAll(".flash-card").forEach((card) => {
+              const idx = Number(card.dataset.fidx);
+              const item = FLASHCARDS[idx];
+              const isFlipped = !!flashFlipped[idx];
+              card.classList.toggle("flipped", isFlipped);
+              card.innerHTML = isFlipped
+                ? `<div class="flash-back">${item.back}</div>`
+                : `<div class="flash-front">${item.front}</div><div class="flash-hint">點擊查看意思</div>`;
+            });
+          };
+          container.querySelectorAll(".flash-card").forEach((card) => {
+            card.addEventListener("click", () => {
+              const idx = Number(card.dataset.fidx);
+              flashFlipped[idx] = !flashFlipped[idx];
+              updateFlashCards();
+            });
+          });
+          document.getElementById("flipAllBtn").addEventListener("click", () => {
+            const anyUnflipped = FLASHCARDS.some((_, i) => !flashFlipped[i]);
+            FLASHCARDS.forEach((_, i) => { flashFlipped[i] = anyUnflipped; });
+            updateFlashCards();
+          });
+          updateFlashCards();
+        }
+
+        // Page 10 Quiz bindings
+        if (page.id === "p10") {
+          renderQuiz();
+          document.getElementById("resetQuizBtn").addEventListener("click", () => {
+            quizState = {};
+            renderQuiz();
+          });
+        }
+
+        updateHeaderAndNav();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderDrawer() {
+        const list = document.getElementById("tocList");
+        list.innerHTML = PAGES.map((p, idx) => `
+          <button type="button" class="toc-item ${idx === currentPage ? "current" : ""}" data-pidx="${idx}">
+            <div class="toc-left">
+              <span class="toc-num" style="background:${p.color};">${idx + 1}</span>
+              <span class="toc-name">${p.title}</span>
+            </div>
+            <span class="toc-check">${mastered[p.id] ? "✓ 已熟讀" : ""}</span>
+          </button>
+        `).join("");
+        list.querySelectorAll(".toc-item").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            currentPage = Number(btn.dataset.pidx);
+            document.getElementById("drawerBackdrop").classList.remove("open");
+            renderPage();
+          });
+        });
+      }
+
+      // Global Controls
+      document.getElementById("prevBtn").addEventListener("click", () => {
+        if (currentPage > 0) { currentPage--; renderPage(); }
+      });
+      document.getElementById("nextBtn").addEventListener("click", () => {
+        if (currentPage < PAGES.length - 1) { currentPage++; renderPage(); }
+      });
+      document.getElementById("tocBtn").addEventListener("click", () => {
+        renderDrawer();
+        document.getElementById("drawerBackdrop").classList.add("open");
+      });
+      document.getElementById("closeDrawerBtn").addEventListener("click", () => {
+        document.getElementById("drawerBackdrop").classList.remove("open");
+      });
+      document.getElementById("drawerBackdrop").addEventListener("click", (e) => {
+        if (e.target.id === "drawerBackdrop") {
+          document.getElementById("drawerBackdrop").classList.remove("open");
+        }
+      });
+
+      document.getElementById("maskToggleBtn").addEventListener("click", () => {
+        maskMode = !maskMode;
+        document.body.classList.toggle("mask-mode", maskMode);
+        const btn = document.getElementById("maskToggleBtn");
+        btn.classList.toggle("active", maskMode);
+        document.getElementById("maskIcon").textContent = maskMode ? "👁️" : "🙈";
+        document.getElementById("maskLabel").textContent = maskMode ? "顯示數字" : "遮蓋數字";
+        document.querySelectorAll(".num.revealed").forEach((el) => el.classList.remove("revealed"));
+      });
+
+      // Keyboard navigation
+      document.addEventListener("keydown", (e) => {
+        if (e.target.tagName === "INPUT") return;
+        if (e.key === "ArrowRight" && currentPage < PAGES.length - 1) { currentPage++; renderPage(); }
+        if (e.key === "ArrowLeft" && currentPage > 0) { currentPage--; renderPage(); }
+      });
+
+      // Touch swipe navigation on mobile
+      let touchStartX = 0, touchStartY = 0;
+      const stage = document.getElementById("stageArea");
+      stage.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+        touchStartY = e.changedTouches[0].clientY;
+      }, { passive: true });
+      stage.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          if (dx < 0 && currentPage < PAGES.length - 1) { currentPage++; renderPage(); }
+          if (dx > 0 && currentPage > 0) { currentPage--; renderPage(); }
+        }
+      }, { passive: true });
+
+      renderPage();
+    })();
+  </script>
+</body>
+</html>
