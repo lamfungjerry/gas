@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>隨身發音詞典</title>
+  <title>隨身發音默生字助手</title>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="隨身發音" />
+  <meta name="apple-mobile-web-app-title" content="發音默書" />
   <meta name="theme-color" content="#F7F8FA" />
   <link rel="apple-touch-icon" href="../icons/speak.png" />
   <link rel="icon" type="image/png" href="../icons/speak.png" />
@@ -16,19 +16,20 @@
       --bg: #F7F8FA;
       --card: #FFFFFF;
       --border: #E5E7EB;
-      --text: #111827;
-      --muted: #6B7280;
-      --accent: #10B981;
-      --accent-dark: #059669;
-      --accent-soft: #ECFDF5;
-      --blue: #2563EB;
-      --blue-soft: #EFF6FF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --emerald: #10B981;
+      --emerald-dark: #059669;
+      --emerald-soft: #ECFDF5;
+      --indigo: #4F46E5;
+      --indigo-dark: #4338CA;
+      --indigo-soft: #EEF2FF;
       --amber: #D97706;
       --amber-soft: #FFFBEB;
       --rose: #E11D48;
       --rose-soft: #FFF1F2;
-      --radius: 18px;
-      --shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
+      --radius: 20px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -46,8 +47,7 @@
     }
 
     body {
-      padding-top: calc(12px + var(--safe-top));
-      padding-bottom: calc(36px + var(--safe-bottom));
+      padding-bottom: calc(96px + var(--safe-bottom));
     }
 
     button, input, textarea, select {
@@ -56,10 +56,28 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    /* Top iPhone silent switch reminder */
+    .ios-tip {
+      background: #FFFBEB;
+      border-bottom: 1px solid #FDE68A;
+      padding: calc(8px + var(--safe-top)) 14px 8px;
+      font-size: 12px;
+      color: #78350F;
+      font-weight: 600;
+    }
+    .ios-tip-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
     .wrap {
       max-width: 680px;
       margin: 0 auto;
-      padding: 0 14px;
+      padding: 12px 14px 0;
     }
 
     /* Header */
@@ -68,7 +86,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .brand {
@@ -80,169 +98,197 @@
     .brand-icon {
       width: 42px;
       height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #10B981, #14B8A6);
-      color: #fff;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #10B981, #0D9488);
+      color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
+      font-size: 21px;
       box-shadow: 0 4px 10px rgba(16, 185, 129, 0.25);
       flex-shrink: 0;
     }
 
     .brand h1 {
       margin: 0;
-      font-size: 19px;
-      font-weight: 700;
+      font-size: 18px;
+      font-weight: 800;
       line-height: 1.2;
     }
 
     .brand .sub {
       font-size: 12px;
       color: var(--muted);
+      margin-top: 1px;
     }
 
-    .net-badge {
+    .status-pills {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .mini-badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
+      gap: 4px;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
       border: 1px solid #A7F3D0;
       white-space: nowrap;
     }
 
-    .net-badge.offline {
-      background: #F3F4F6;
+    .mini-badge.offline {
+      background: #F1F5F9;
       color: var(--muted);
       border-color: var(--border);
     }
 
-    /* Card */
-    .card {
+    /* Card Panel */
+    .panel {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 15px;
       box-shadow: var(--shadow);
       margin-bottom: 14px;
     }
 
     /* Input Area */
-    .input-box {
-      position: relative;
+    .input-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
     }
 
-    textarea#text-input {
+    .input-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .count-chip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+
+    textarea#main-input {
       width: 100%;
-      min-height: 92px;
-      padding: 13px 14px;
+      min-height: 86px;
+      padding: 12px 14px;
       border-radius: 14px;
-      border: 2px solid #D1D5DB;
-      background: #FAFAFA;
+      border: 2px solid #CBD5E1;
+      background: #F8FAFC;
       color: var(--text);
-      font-size: 19px;
+      font-size: 17px !important;
       font-weight: 600;
-      line-height: 1.45;
+      line-height: 1.5;
       resize: vertical;
       outline: none;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    textarea#text-input:focus {
-      border-color: var(--accent);
+    textarea#main-input:focus {
+      border-color: var(--emerald);
       background: #FFFFFF;
       box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
     }
 
-    .action-row {
-      display: grid;
-      grid-template-columns: 1fr auto auto;
-      gap: 8px;
-      margin-top: 10px;
+    .hint-line {
+      margin: 6px 0 0;
+      font-size: 12px;
+      color: var(--muted);
     }
 
+    /* Buttons */
     .btn {
-      min-height: 48px;
-      padding: 10px 16px;
-      border-radius: 13px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 12px;
       border: 1.5px solid var(--border);
       background: #FFFFFF;
       color: var(--text);
-      font-size: 16px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      transition: transform 0.1s ease, background 0.15s ease;
+      gap: 5px;
+      transition: transform 0.1s ease, background 0.14s ease;
     }
-
     .btn:active { transform: scale(0.97); }
+    .btn-xs { min-height: 36px; padding: 5px 10px; font-size: 12px; border-radius: 10px; }
 
-    .btn-speak {
+    .btn-primary {
+      width: 100%;
+      min-height: 50px;
+      font-size: 16px;
+      border: none;
       background: linear-gradient(135deg, #10B981, #059669);
-      border-color: #059669;
       color: #FFFFFF;
-      font-size: 17px;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+      box-shadow: 0 5px 14px rgba(16, 185, 129, 0.25);
     }
 
-    .btn-speak.speaking {
+    .btn-primary.multi {
+      background: linear-gradient(135deg, #4F46E5, #2563EB);
+      box-shadow: 0 5px 14px rgba(79, 70, 229, 0.25);
+    }
+
+    .btn-primary.stop {
       background: linear-gradient(135deg, #F43F5E, #E11D48);
-      border-color: #E11D48;
-      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+      box-shadow: 0 5px 14px rgba(225, 29, 72, 0.25);
     }
 
-    .btn-soft {
-      background: var(--blue-soft);
-      border-color: #BFDBFE;
-      color: var(--blue);
-    }
+    .btn-soft-indigo { background: var(--indigo-soft); border-color: #C7D2FE; color: var(--indigo); }
+    .btn-soft-rose { background: var(--rose-soft); border-color: #FECDD3; color: var(--rose); }
+    .btn-soft-amber { background: var(--amber-soft); border-color: #FDE68A; color: #92400E; }
 
-    .btn-sm {
-      min-height: 38px;
-      padding: 6px 12px;
-      font-size: 14px;
-      border-radius: 10px;
-      font-weight: 600;
-    }
-
-    /* Pill Groups */
-    .control-group {
+    /* Voice Controls */
+    .controls {
       margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #F1F5F9;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .pills {
+    .pill-row {
       display: flex;
+      align-items: center;
       gap: 6px;
       flex-wrap: wrap;
-      align-items: center;
     }
 
     .pill-label {
       font-size: 12px;
       font-weight: 700;
       color: var(--muted);
-      margin-right: 2px;
+      min-width: 30px;
     }
 
     .pill {
-      min-height: 36px;
+      min-height: 35px;
       padding: 5px 11px;
       border-radius: 999px;
       border: 1.5px solid var(--border);
       background: #FFFFFF;
-      color: #374151;
+      color: #334155;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
@@ -254,21 +300,17 @@
       color: #FFFFFF;
     }
 
-    .pill.green.active {
-      background: var(--accent-dark);
-      border-color: var(--accent-dark);
+    .pill.emerald.active {
+      background: var(--emerald-dark);
+      border-color: var(--emerald-dark);
       color: #FFFFFF;
     }
 
-    /* Advanced Voice Picker */
-    details.voice-details {
-      margin-top: 10px;
-      border-top: 1px solid #F3F4F6;
-      padding-top: 10px;
+    details.voice-adv {
+      margin-top: 4px;
     }
-
-    details.voice-details summary {
-      font-size: 13px;
+    details.voice-adv summary {
+      font-size: 12px;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
@@ -276,48 +318,155 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding: 4px 0;
     }
-
-    details.voice-details summary::-webkit-details-marker { display: none; }
+    details.voice-adv summary::-webkit-details-marker { display: none; }
 
     select#voice-select {
       width: 100%;
-      margin-top: 8px;
-      min-height: 44px;
-      padding: 8px 12px;
+      margin-top: 6px;
+      min-height: 42px;
+      padding: 7px 10px;
       border-radius: 10px;
       border: 1.5px solid var(--border);
-      background: #FAFAFA;
+      background: #F8FAFC;
       color: var(--text);
-      font-size: 15px;
-      font-weight: 500;
+      font-size: 14px;
     }
 
-    /* Word Chips (tap individual word from sentence) */
-    .word-chips {
+    /* Sticky Workspace Bar (Stats + Filters + Tools) */
+    .workspace-bar {
+      position: sticky;
+      top: 6px;
+      z-index: 25;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      margin-bottom: 14px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border);
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .word-chip {
+    .bar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .round-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+
+    .round-badge.retest {
+      background: var(--amber-soft);
+      color: #92400E;
+      border: 1px solid #FCD34D;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .stat-box {
+      border-radius: 13px;
+      padding: 7px 6px;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+    }
+    .stat-box.ok { background: var(--emerald-soft); border-color: #A7F3D0; color: #065F46; }
+    .stat-box.err { background: var(--rose-soft); border-color: #FECDD3; color: #9F1239; }
+    .stat-box .lbl { font-size: 11px; font-weight: 700; opacity: 0.85; }
+    .stat-box .val { font-size: 18px; font-weight: 800; line-height: 1.2; }
+
+    .filter-seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: #F1F5F9;
+      padding: 4px;
+      border-radius: 13px;
+    }
+
+    .filter-seg button {
       min-height: 36px;
-      padding: 5px 11px;
-      border-radius: 10px;
-      border: 1px solid #DBEAFE;
-      background: var(--blue-soft);
-      color: #1E40AF;
-      font-size: 15px;
-      font-weight: 600;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
     }
-    .word-chip:active { transform: scale(0.95); }
 
-    /* Definition Panel */
-    .def-header {
+    .filter-seg button.active {
+      background: #FFFFFF;
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    .filter-seg button.active.err-tab { color: var(--rose); }
+    .filter-seg button.active.fav-tab { color: var(--amber); }
+
+    /* Celebration Banner */
+    .celebration {
+      background: linear-gradient(135deg, #10B981, #0D9488 55%, #0284C7);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 22px 18px;
+      text-align: center;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.25);
+    }
+
+    .celebration h2 { margin: 6px 0 4px; font-size: 22px; }
+    .celebration p { margin: 0 0 14px; font-size: 14px; opacity: 0.92; }
+
+    /* Unified Word Card */
+    .word-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+
+    .word-card.status-correct {
+      background: #F0FDF9;
+      border-color: #34D399;
+    }
+
+    .word-card.status-wrong {
+      background: #FFF5F6;
+      border-color: #FB7185;
+    }
+
+    .word-card.speaking {
+      border-color: var(--indigo) !important;
+      background: #EEF2FF !important;
+      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.22), 0 0 0 3px rgba(99, 102, 241, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .wc-head {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -325,209 +474,339 @@
       margin-bottom: 10px;
     }
 
-    .def-word {
-      font-size: 24px;
-      font-weight: 700;
+    .wc-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .idx-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      background: #F1F5F9;
+      color: #475569;
+    }
+    .status-correct .idx-pill { background: var(--emerald-dark); color: #fff; }
+    .status-wrong .idx-pill { background: var(--rose); color: #fff; }
+
+    .status-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .status-pill.ok { background: #D1FAE5; color: #065F46; }
+    .status-pill.err { background: #FFE4E6; color: #9F1239; }
+
+    /* Wave animation */
+    @keyframes soundWave {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .wave {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 15px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #E0E7FF;
+    }
+    .wave span {
+      width: 3px;
+      height: 11px;
+      background: var(--indigo);
+      border-radius: 999px;
+      transform-origin: bottom;
+      animation: soundWave 0.7s ease-in-out infinite;
+    }
+    .wave span:nth-child(2) { animation-delay: 0.14s; }
+    .wave span:nth-child(3) { animation-delay: 0.28s; }
+    .wave span:nth-child(4) { animation-delay: 0.42s; }
+
+    .wc-word {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0F172A;
       line-height: 1.25;
       word-break: break-word;
     }
 
-    .phonetic {
-      display: inline-block;
-      margin-top: 4px;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: #F3F4F6;
-      color: #4B5563;
+    .wc-masked {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .wc-dots {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #CBD5E1;
+      user-select: none;
+    }
+
+    .wc-top-actions {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      min-width: 38px;
+      height: 38px;
+      padding: 0 8px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      color: #334155;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-btn.fav-on { background: var(--amber-soft); border-color: #FCD34D; }
+
+    /* Inline Explanation Box (Graceful Offline) */
+    .def-strip {
+      margin: 8px 0 12px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
       font-size: 14px;
+    }
+
+    .def-strip.loaded {
+      background: var(--emerald-soft);
+      border-color: #A7F3D0;
+    }
+
+    .def-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .def-zh {
+      font-size: 15px;
+      font-weight: 700;
+      color: #065F46;
+    }
+
+    .phonetic {
+      font-size: 13px;
       font-weight: 600;
+      color: #475569;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 1px 8px;
+      border-radius: 999px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
-    .zh-box {
-      padding: 12px 14px;
-      border-radius: 13px;
-      background: var(--accent-soft);
-      border: 1px solid #A7F3D0;
-      color: #065F46;
-      font-size: 17px;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .zh-sub {
-      margin-top: 6px;
-      font-size: 14px;
-      font-weight: 500;
-      color: #047857;
-    }
-
-    .pos-block {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid #F3F4F6;
+    .def-extra {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(5, 150, 105, 0.25);
+      font-size: 13px;
+      color: #1E293B;
     }
 
     .pos-tag {
       display: inline-block;
-      padding: 2px 9px;
+      padding: 1px 7px;
       border-radius: 6px;
-      background: var(--amber-soft);
-      color: #B45309;
-      font-size: 12px;
+      background: #FEF3C7;
+      color: #92400E;
+      font-size: 11px;
       font-weight: 700;
-      text-transform: lowercase;
-      margin-bottom: 6px;
+      margin-right: 4px;
     }
 
-    .def-list {
-      margin: 0;
+    .def-ol {
+      margin: 4px 0 6px;
       padding-left: 18px;
-      font-size: 15px;
-      color: #1F2937;
     }
+    .def-ol li { margin-bottom: 4px; }
 
-    .def-list li { margin-bottom: 6px; }
-
-    .def-example {
-      margin-top: 3px;
-      font-size: 13px;
-      color: var(--muted);
+    .ex-line {
+      color: #475569;
       font-style: italic;
+      font-size: 12.5px;
+      margin-top: 2px;
       display: flex;
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
     }
 
-    .mini-speak {
+    .mini-say {
       border: none;
-      background: var(--blue-soft);
-      color: var(--blue);
+      background: #DBEAFE;
+      color: #1D4ED8;
       border-radius: 6px;
       padding: 2px 7px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .status-note {
-      font-size: 13px;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* History / Favorites */
-    .tabs-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .seg {
-      display: inline-flex;
-      background: #EEF0F4;
-      padding: 3px;
-      border-radius: 11px;
-      gap: 3px;
-    }
-
-    .seg button {
-      min-height: 36px;
-      padding: 5px 12px;
-      border: none;
-      border-radius: 8px;
-      background: transparent;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .seg button.active {
-      background: #FFFFFF;
-      color: var(--text);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-    }
-
-    .hist-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 4px;
-      border-bottom: 1px solid #F3F4F6;
-    }
-
-    .hist-item:last-child { border-bottom: none; }
-
-    .hist-main {
-      flex: 1;
-      min-width: 0;
-      cursor: pointer;
-    }
-
-    .hist-text {
-      font-size: 16px;
+      font-size: 11px;
       font-weight: 700;
-      color: var(--text);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .hist-zh {
-      font-size: 13px;
-      color: var(--muted);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #FFFFFF;
-      font-size: 17px;
       cursor: pointer;
-      display: inline-flex;
+    }
+
+    /* Sentence Word Chips inside card */
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+    .word-chip {
+      min-height: 34px;
+      padding: 4px 10px;
+      border-radius: 9px;
+      border: 1px solid #C7D2FE;
+      background: var(--indigo-soft);
+      color: var(--indigo-dark);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Card Bottom Big Touch Buttons */
+    .speak-row {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .btn-card-speak {
+      min-height: 50px;
+      border: none;
+      border-radius: 14px;
+      background: var(--indigo);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22);
+    }
+    .btn-card-speak:active { transform: scale(0.97); }
+
+    .btn-card-slow {
+      min-height: 50px;
+      border: 1.5px solid #FCD34D;
+      border-radius: 14px;
+      background: #FEF3C7;
+      color: #78350F;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .btn-card-slow:active { transform: scale(0.97); }
+
+    .mark-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
 
-    .icon-btn.fav {
-      background: var(--amber-soft);
-      border-color: #FDE68A;
+    .btn-mark {
+      min-height: 46px;
+      border-radius: 13px;
+      border: 2px solid var(--border);
+      background: #FFFFFF;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .btn-mark.ok { border-color: #A7F3D0; color: #047857; }
+    .btn-mark.ok.active { background: var(--emerald-dark); border-color: var(--emerald-dark); color: #FFFFFF; }
+    .btn-mark.err { border-color: #FECDD3; color: #BE123C; }
+    .btn-mark.err.active { background: var(--rose); border-color: var(--rose); color: #FFFFFF; }
+
+    /* Bottom Floating Retest Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 35;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(10px + var(--safe-bottom));
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
+    }
+    .bottom-bar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+    }
+    .btn-retest {
+      flex: 1;
+      min-height: 50px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #E11D48, #F97316);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(225, 29, 72, 0.28);
     }
 
-    .empty-state {
+    /* Empty state */
+    .empty-box {
+      background: var(--card);
+      border: 1.5px dashed #CBD5E1;
+      border-radius: var(--radius);
+      padding: 28px 16px;
       text-align: center;
-      padding: 18px 8px;
       color: var(--muted);
-      font-size: 14px;
     }
 
+    /* Toast */
     .toast {
       position: fixed;
-      bottom: calc(18px + var(--safe-bottom));
+      top: calc(16px + var(--safe-top));
       left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: #111827;
+      transform: translateX(-50%) translateY(-80px);
+      background: rgba(15, 23, 42, 0.94);
       color: #FFFFFF;
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       z-index: 100;
       transition: transform 0.22s ease;
       pointer-events: none;
+      max-width: 92vw;
+      text-align: center;
     }
     .toast.show { transform: translateX(-50%) translateY(0); }
 
@@ -535,152 +814,234 @@
   </style>
 </head>
 <body>
+  <div class="ios-tip">
+    <div class="ios-tip-inner">
+      <span>💡 <strong>iPhone 提示：</strong>請關閉機側靜音鍵（非靜音），確保網頁本地發音正常出聲。</span>
+    </div>
+  </div>
+
   <div class="wrap">
+    <!-- Header -->
     <header class="header">
       <div class="brand">
         <div class="brand-icon">🔊</div>
         <div>
-          <h1>隨身發音詞典</h1>
-          <div class="sub">iPhone 本地即時發音 ＋ 聯網查詞解釋</div>
+          <h1>隨身發音默生字助手</h1>
+          <div class="sub">本地即時發音 ・ 聯網自動解釋 ・ 默書補錯一體化</div>
         </div>
       </div>
-      <div class="net-badge" id="net-badge">● 網絡正常</div>
+      <div class="status-pills">
+        <span class="mini-badge" id="voice-badge">🔊 語音就緒</span>
+        <span class="mini-badge" id="net-badge">● 網絡正常</span>
+      </div>
     </header>
 
-    <!-- Input & Speech Controls -->
-    <section class="card">
-      <div class="input-box">
-        <textarea
-          id="text-input"
-          placeholder="輸入或貼上英文生字、句子（亦可輸入中文）..."
-          autocomplete="off"
-          autocorrect="off"
-          spellcheck="false"
-        ></textarea>
-      </div>
-
-      <div class="action-row">
-        <button class="btn btn-speak" id="btn-speak" onclick="handleSpeakAndLookup()">🔊 發音並查解釋</button>
-        <button class="btn btn-soft" onclick="pasteFromClipboard()" title="貼上剪貼簿">📋</button>
-        <button class="btn" onclick="clearInput()" title="清除">✕</button>
-      </div>
-
-      <div class="control-group">
-        <div class="pills" id="lang-pills">
-          <span class="pill-label">口音</span>
-          <button class="pill green" data-lang="en-GB" onclick="setLang('en-GB')">🇬🇧 英式</button>
-          <button class="pill green" data-lang="en-US" onclick="setLang('en-US')">🇺🇸 美式</button>
-          <button class="pill green" data-lang="zh-HK" onclick="setLang('zh-HK')">🇭🇰 粵語</button>
-          <button class="pill green" data-lang="zh-TW" onclick="setLang('zh-TW')">🇹🇼 國語</button>
-        </div>
-
-        <div class="pills" id="rate-pills">
-          <span class="pill-label">語速</span>
-          <button class="pill" data-rate="0.65" onclick="setRate(0.65)">🐢 0.65x</button>
-          <button class="pill" data-rate="0.85" onclick="setRate(0.85)">👍 0.85x</button>
-          <button class="pill" data-rate="1" onclick="setRate(1)">🔊 1.0x</button>
-          <button class="pill" data-rate="1.2" onclick="setRate(1.2)">⚡ 1.2x</button>
-        </div>
-
-        <div class="pills" id="repeat-pills">
-          <span class="pill-label">重複</span>
-          <button class="pill" data-repeat="1" onclick="setRepeat(1)">讀 1 次</button>
-          <button class="pill" data-repeat="3" onclick="setRepeat(3)">連讀 3 次</button>
-          <button class="pill" data-repeat="0" onclick="setRepeat(0)">🔁 循環</button>
-        </div>
-      </div>
-
-      <details class="voice-details">
-        <summary>
-          <span>🎙️ 進階：揀選 iPhone 本機語音（<span id="current-voice-label">自動最佳</span>）</span>
-          <span>▾</span>
-        </summary>
-        <select id="voice-select" onchange="onVoiceSelectChange()"></select>
-        <div style="font-size:12px;color:var(--muted);margin-top:6px;">
-          提示：iPhone 可喺「設定 → 輔助使用 → 朗讀內容 → 聲音」下載更自然嘅進階離線英語語音（例如 Daniel / Serena / Samantha）。靜音撥鍵開啟時，部分 iOS 版本可能無聲。
-        </div>
-      </details>
-
-      <div id="word-chips" class="word-chips hidden"></div>
-    </section>
-
-    <!-- Online Definition / Translation Result (Graceful Offline Fallback) -->
-    <section class="card hidden" id="def-card">
-      <div class="def-header">
-        <div>
-          <div class="def-word" id="def-word"></div>
-          <div id="def-phonetic-wrap"></div>
+    <!-- Unified Input & Speech Settings -->
+    <section class="panel">
+      <div class="input-top">
+        <div class="input-label">
+          <span>📝 輸入生字、句子或貼上字表</span>
+          <span class="count-chip" id="input-count">0 項</span>
         </div>
         <div style="display:flex;gap:6px;">
-          <button class="icon-btn" id="btn-def-speak" onclick="speakCurrentDefWord()" title="再讀一次">🔊</button>
-          <button class="icon-btn" id="btn-def-fav" onclick="toggleCurrentFav()" title="收藏">☆</button>
+          <button type="button" class="btn btn-xs" onclick="fillSample()">範例</button>
+          <button type="button" class="btn btn-xs btn-soft-indigo" onclick="pasteText()">📋 貼上</button>
+          <button type="button" class="btn btn-xs btn-soft-rose" onclick="clearInput()">✕ 清空</button>
         </div>
       </div>
-      <div id="def-body"></div>
+
+      <textarea
+        id="main-input"
+        placeholder="打 1 個字／1 句英文即讀即查；或貼上一行一個生字批量默書：&#10;island&#10;desert&#10;compete"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+      ></textarea>
+      <p class="hint-line">單行直接「發音＋加卡片＋查解釋」；多行一鍵生成全套默生字卡（離線一樣正常發音）。</p>
+
+      <div style="margin-top:10px;">
+        <button type="button" class="btn btn-primary" id="btn-main-go" onclick="handleMainAction()">
+          🔊 發音並加入卡片
+        </button>
+      </div>
+
+      <!-- Unified Speech Settings -->
+      <div class="controls">
+        <div class="pill-row" id="lang-pills">
+          <span class="pill-label">口音</span>
+          <button type="button" class="pill emerald" data-lang="en-GB" onclick="setLang('en-GB')">🇬🇧 英式</button>
+          <button type="button" class="pill emerald" data-lang="en-US" onclick="setLang('en-US')">🇺🇸 美式</button>
+          <button type="button" class="pill emerald" data-lang="zh-HK" onclick="setLang('zh-HK')">🇭🇰 粵語</button>
+          <button type="button" class="pill emerald" data-lang="zh-TW" onclick="setLang('zh-TW')">🇹🇼 國語</button>
+        </div>
+
+        <div class="pill-row" id="rate-pills">
+          <span class="pill-label">語速</span>
+          <button type="button" class="pill" data-rate="0.65" onclick="setRate(0.65)">🐢 0.65x</button>
+          <button type="button" class="pill" data-rate="0.85" onclick="setRate(0.85)">👍 0.85x</button>
+          <button type="button" class="pill" data-rate="1" onclick="setRate(1)">🔊 1.0x</button>
+          <button type="button" class="pill" data-rate="1.2" onclick="setRate(1.2)">⚡ 1.2x</button>
+        </div>
+
+        <div class="pill-row" id="repeat-pills">
+          <span class="pill-label">連讀</span>
+          <button type="button" class="pill" data-repeat="1" onclick="setRepeat(1)">讀 1 次</button>
+          <button type="button" class="pill" data-repeat="3" onclick="setRepeat(3)">連讀 3 次</button>
+          <button type="button" class="pill" data-repeat="0" onclick="setRepeat(0)">🔁 循環</button>
+        </div>
+
+        <details class="voice-adv">
+          <summary>
+            <span>🎙️ 進階：揀選 iPhone 本機語音（<span id="voice-name-label">自動最佳</span>）</span>
+            <span>▾</span>
+          </summary>
+          <select id="voice-select" onchange="onVoiceChange()"></select>
+        </details>
+      </div>
     </section>
 
-    <!-- History & Favorites -->
-    <section class="card">
-      <div class="tabs-bar">
-        <div class="seg">
-          <button id="tab-hist" class="active" onclick="setListTab('history')">🕒 最近紀錄</button>
-          <button id="tab-fav" onclick="setListTab('favs')">⭐ 收藏字詞</button>
+    <!-- Unified Workspace Controls (Visible when cards exist or viewing favs) -->
+    <section id="workspace-bar" class="workspace-bar hidden">
+      <div class="bar-top">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span class="round-badge" id="round-badge">📖 溫習／默書清單</span>
+          <button type="button" id="btn-restore-master" class="btn btn-xs hidden" onclick="restoreMasterList()">↩️ 返回全部原表</button>
         </div>
-        <button class="btn btn-sm" id="btn-clear-list" onclick="clearHistory()">清空紀錄</button>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-xs" id="btn-mask-all" onclick="toggleMaskAll()">👁️ 全部遮蓋</button>
+          <button type="button" class="btn btn-xs btn-soft-indigo" onclick="lookupAllVisible()">📖 查全部解釋</button>
+          <button type="button" class="btn btn-xs btn-soft-rose" onclick="copyWrongWords()">📋 複製錯字</button>
+          <button type="button" class="btn btn-xs" onclick="clearCards()">🗑️ 清空</button>
+        </div>
       </div>
-      <div id="list-container"></div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="lbl">清單總數</div>
+          <div class="val" id="stat-total">0</div>
+        </div>
+        <div class="stat-box ok">
+          <div class="lbl">✅ 已答啱</div>
+          <div class="val" id="stat-correct">0</div>
+        </div>
+        <div class="stat-box err">
+          <div class="lbl">❌ 串錯</div>
+          <div class="val" id="stat-wrong">0</div>
+        </div>
+      </div>
+
+      <div class="filter-seg">
+        <button type="button" id="flt-all" class="active" onclick="setFilter('all')">全部 (0)</button>
+        <button type="button" id="flt-wrong" class="err-tab" onclick="setFilter('wrong')">只看錯字 (0)</button>
+        <button type="button" id="flt-fav" class="fav-tab" onclick="setFilter('fav')">⭐ 收藏 (0)</button>
+      </div>
     </section>
+
+    <!-- All Passed Celebration -->
+    <section id="celebration" class="celebration hidden">
+      <div style="font-size:44px;">🎉</div>
+      <h2>全部生字過關！</h2>
+      <p id="celebration-sub">所有生字已經全部默啱，好叻呀！</p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <button type="button" class="btn" style="border:none;color:#047857;" onclick="restartMasterRound()">🔁 重新默寫全部</button>
+        <button type="button" class="btn" style="background:rgba(255,255,255,0.2);border-color:rgba(255,255,255,0.4);color:#fff;" onclick="focusNewInput()">✏️ 輸入新字表</button>
+      </div>
+    </section>
+
+    <!-- Unified Interactive Cards List -->
+    <section id="cards-root"></section>
+  </div>
+
+  <!-- Bottom Floating Retest Bar -->
+  <div id="bottom-bar" class="bottom-bar hidden">
+    <div class="bottom-bar-inner">
+      <button type="button" class="btn-retest" id="btn-retest" onclick="startRetestWrong()">
+        🔄 補默錯字 (0 個)
+      </button>
+    </div>
   </div>
 
   <div class="toast" id="toast"></div>
 
   <script>
     /* ============================================================
-       State & LocalStorage
+       1. Persistent Storage & Unified State
        ============================================================ */
-    const PREF_KEY = 'local_speak_pref_v1';
-    const HIST_KEY = 'local_speak_hist_v1';
-    const CACHE_KEY = 'local_speak_cache_v1';
+    const KEY_PREFS = 'unified_speak_vocab_prefs_v1';
+    const KEY_CARDS = 'unified_speak_vocab_cards_v1';
+    const KEY_FAVS  = 'unified_speak_vocab_favs_v1';
+    const KEY_CACHE = 'unified_speak_vocab_cache_v1';
 
-    function loadJSON(key, fallback) {
+    function loadJSON(k, fb) {
       try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (e) {
-        return fallback;
+        const raw = localStorage.getItem(k);
+        return raw ? JSON.parse(raw) : fb;
+      } catch (e) { return fb; }
+    }
+    function saveJSON(k, v) {
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+    }
+
+    // Migrate old favorites / cache from previous speak.html if present
+    function migrateLegacy() {
+      const hasNewCache = localStorage.getItem(KEY_CACHE);
+      if (!hasNewCache) {
+        const oldCache = loadJSON('local_speak_cache_v1', null);
+        if (oldCache) saveJSON(KEY_CACHE, oldCache);
+      }
+      const hasNewFavs = localStorage.getItem(KEY_FAVS);
+      if (!hasNewFavs) {
+        const oldHist = loadJSON('local_speak_hist_v1', []);
+        const favWords = oldHist.filter(x => x && x.fav && x.text).map(x => x.text);
+        if (favWords.length) saveJSON(KEY_FAVS, favWords);
       }
     }
-
-    function saveJSON(key, val) {
-      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
-    }
+    migrateLegacy();
 
     const prefs = Object.assign({
       lang: 'en-GB',
       rate: 0.85,
       repeat: 1,
       voiceByLang: {}
-    }, loadJSON(PREF_KEY, {}));
+    }, loadJSON(KEY_PREFS, {}));
 
-    let historyList = loadJSON(HIST_KEY, []); // [{ text, zh, fav, ts }]
-    let defCache = loadJSON(CACHE_KEY, {});   // { key: { zh, zhExtra, phonetic, meanings, ts } }
+    const savedDeck = loadJSON(KEY_CARDS, { masterWords: [], cards: [], round: 0 });
+    let favWords = loadJSON(KEY_FAVS, []); // string[]
+    let defCache = loadJSON(KEY_CACHE, {}); // { lowerWord: { zh, zhExtra, phonetic, meanings, ts } }
 
-    let currentLookupText = '';
-    let listTab = 'history';
-    let allVoices = [];
-    let isSpeaking = false;
-    let repeatRemaining = 0;
+    const state = {
+      masterWords: Array.isArray(savedDeck.masterWords) ? savedDeck.masterWords : [],
+      cards: Array.isArray(savedDeck.cards) ? savedDeck.cards : [],
+      round: Number(savedDeck.round) || 0,
+      filter: 'all', // 'all' | 'wrong' | 'fav'
+      allMasked: false,
+      speakingId: null,
+      isSpeaking: false,
+      voices: [],
+      expandedDefs: {},   // { cardId: true }
+      expandedChips: {},  // { cardId: true }
+      loadingDefs: {},    // { lowerKey: true }
+      failedDefs: {}      // { lowerKey: true }
+    };
+
+    // Speech timers & iOS GC protection
+    window._activeUtterance = null;
+    let speakDelayTimer = null;
     let repeatTimer = null;
-    let activeFetchController = null;
+    let safetyTimer = null;
+    let repeatLeft = 0;
 
-    // Keep strong reference so iOS Safari doesn't GC active SpeechSynthesisUtterance
-    window.__activeUtterance = null;
+    function persistDeck() {
+      saveJSON(KEY_CARDS, {
+        masterWords: state.masterWords,
+        cards: state.cards,
+        round: state.round
+      });
+    }
 
-    /* ============================================================
-       UI Helpers
-       ============================================================ */
-    function escapeHtml(str) {
-      return String(str || '')
+    function escapeHtml(s) {
+      return String(s || '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -688,212 +1049,274 @@
         .replace(/'/g, '&#39;');
     }
 
-    function showToast(msg) {
+    function showToast(msg, ms = 2200) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove('show'), 2200);
+      el._t = setTimeout(() => el.classList.remove('show'), ms);
     }
 
-    function updateNetworkBadge() {
+    function updateNetBadge() {
       const el = document.getElementById('net-badge');
-      const online = navigator.onLine !== false;
-      el.textContent = online ? '● 網絡正常' : '○ 離線（本地發音可用）';
-      el.classList.toggle('offline', !online);
+      const on = navigator.onLine !== false;
+      el.textContent = on ? '● 網絡正常' : '○ 離線（發音可用）';
+      el.classList.toggle('offline', !on);
     }
-
-    window.addEventListener('online', updateNetworkBadge);
-    window.addEventListener('offline', updateNetworkBadge);
+    window.addEventListener('online', updateNetBadge);
+    window.addEventListener('offline', updateNetBadge);
 
     /* ============================================================
-       iOS-Friendly Local Speech Synthesis
+       2. iOS-Optimized Local Speech Engine (Unified Best Practices)
        ============================================================ */
+    const BLOCKED_VOICES = [
+      'Zarvox', 'Trinoids', 'Albert', 'Bad News', 'Bahh', 'Bells',
+      'Boing', 'Bubbles', 'Cellos', 'Deranged', 'Good News', 'Hysterical',
+      'Pipe Organ', 'Whisper', 'Wobble', 'Jester', 'Superstar', 'Organ', 'Kathy'
+    ];
+
+    function isSafeVoice(v) {
+      return !BLOCKED_VOICES.some(bad => v.name.toLowerCase().includes(bad.toLowerCase()));
+    }
+
     function loadVoices() {
-      if (!('speechSynthesis' in window)) return;
-      allVoices = window.speechSynthesis.getVoices() || [];
+      const badge = document.getElementById('voice-badge');
+      if (!('speechSynthesis' in window)) {
+        badge.textContent = '不支援語音';
+        badge.classList.add('offline');
+        return;
+      }
+      state.voices = window.speechSynthesis.getVoices() || [];
+      const best = pickBestVoice(prefs.lang);
+      badge.textContent = best ? `🔊 ${best.name.split(' ')[0]}` : '🔊 系統語音';
       renderVoiceSelect();
     }
 
     if ('speechSynthesis' in window) {
       loadVoices();
       window.speechSynthesis.onvoiceschanged = loadVoices;
-      // iOS Safari sometimes populates voices slightly after load
-      setTimeout(loadVoices, 300);
+      setTimeout(loadVoices, 350);
       setTimeout(loadVoices, 1000);
     }
 
     function pickBestVoice(langCode) {
-      if (!allVoices.length && 'speechSynthesis' in window) {
-        allVoices = window.speechSynthesis.getVoices() || [];
-      }
+      const voices = state.voices.length ? state.voices : (window.speechSynthesis ? window.speechSynthesis.getVoices() : []);
+      if (!voices || !voices.length) return null;
+
       const savedURI = prefs.voiceByLang[langCode];
       if (savedURI) {
-        const found = allVoices.find(v => v.voiceURI === savedURI);
-        if (found) return found;
+        const match = voices.find(v => v.voiceURI === savedURI);
+        if (match) return match;
       }
 
       const target = langCode.toLowerCase();
       const prefix = target.split('-')[0];
-      const exact = allVoices.filter(v => v.lang.toLowerCase().replace('_', '-') === target);
+      const exact = voices.filter(v => v.lang.toLowerCase().replace('_', '-').startsWith(target) && isSafeVoice(v));
 
-      // Prefer Apple / iOS natural local voices
-      const preferredNames = {
-        'en-gb': /serena|daniel|martha|arthur|kate|stephanie|google uk/i,
-        'en-us': /samantha|ava|allison|nicky|alex|zoe|google us/i,
-        'zh-hk': /sinji|sin-ji|cantonese|hong kong/i,
-        'zh-tw': /meijia|mei-jia|taiwan/i
-      };
-      const nameRx = preferredNames[target];
-      if (nameRx) {
-        const bestLocal = exact.find(v => v.localService && nameRx.test(v.name)) || exact.find(v => nameRx.test(v.name));
-        if (bestLocal) return bestLocal;
+      const preferred = {
+        'en-gb': ['Daniel', 'Serena', 'Kate', 'Martha', 'Arthur', 'Oliver', 'Google UK'],
+        'en-us': ['Samantha', 'Ava', 'Allison', 'Nicky', 'Alex', 'Susan', 'Google US'],
+        'zh-hk': ['Sinji', 'Sin-Ji', 'Cantonese', 'Hong Kong'],
+        'zh-tw': ['Meijia', 'Mei-Jia', 'Taiwan']
+      }[target] || [];
+
+      for (const name of preferred) {
+        const localHit = exact.find(v => v.localService && v.name.toLowerCase().includes(name.toLowerCase()));
+        if (localHit) return localHit;
+        const anyHit = exact.find(v => v.name.toLowerCase().includes(name.toLowerCase()));
+        if (anyHit) return anyHit;
       }
 
       return (
         exact.find(v => v.localService) ||
         exact[0] ||
-        allVoices.find(v => v.lang.toLowerCase().startsWith(prefix) && v.localService) ||
-        allVoices.find(v => v.lang.toLowerCase().startsWith(prefix)) ||
+        voices.find(v => v.lang.toLowerCase().startsWith(prefix) && v.localService && isSafeVoice(v)) ||
+        voices.find(v => v.lang.toLowerCase().startsWith(prefix) && isSafeVoice(v)) ||
         null
       );
     }
 
     function renderVoiceSelect() {
       const sel = document.getElementById('voice-select');
-      const label = document.getElementById('current-voice-label');
+      const lbl = document.getElementById('voice-name-label');
       const prefix = prefs.lang.split('-')[0].toLowerCase();
-      const matching = allVoices.filter(v => v.lang.toLowerCase().startsWith(prefix));
-      const list = matching.length ? matching : allVoices;
-
+      const list = state.voices.filter(v => v.lang.toLowerCase().startsWith(prefix) && isSafeVoice(v));
       const best = pickBestVoice(prefs.lang);
       const savedURI = prefs.voiceByLang[prefs.lang] || '';
 
-      let html = `<option value="">自動選擇最佳本機語音${best ? `（${escapeHtml(best.name)}）` : ''}</option>`;
-      list.forEach(v => {
+      let html = `<option value="">自動最佳本機語音${best ? `（${escapeHtml(best.name)}）` : ''}</option>`;
+      (list.length ? list : state.voices.filter(isSafeVoice)).forEach(v => {
         const tag = v.localService ? '本機' : '雲端';
-        const selected = v.voiceURI === savedURI ? 'selected' : '';
-        html += `<option value="${escapeHtml(v.voiceURI)}" ${selected}>${escapeHtml(v.name)} (${escapeHtml(v.lang)} · ${tag})</option>`;
+        html += `<option value="${escapeHtml(v.voiceURI)}" ${v.voiceURI === savedURI ? 'selected' : ''}>${escapeHtml(v.name)} (${escapeHtml(v.lang)} · ${tag})</option>`;
       });
       sel.innerHTML = html;
-      label.textContent = best ? best.name : '系統預設';
+      lbl.textContent = best ? best.name : '系統預設';
     }
 
-    function onVoiceSelectChange() {
+    function onVoiceChange() {
       const val = document.getElementById('voice-select').value;
       if (val) prefs.voiceByLang[prefs.lang] = val;
       else delete prefs.voiceByLang[prefs.lang];
-      saveJSON(PREF_KEY, prefs);
-      renderVoiceSelect();
-      const sample = prefs.lang.startsWith('zh') ? '你好' : 'Hello';
-      speakLocalNow(sample, 1, prefs.lang);
+      saveJSON(KEY_PREFS, prefs);
+      loadVoices();
+      speakText(prefs.lang.startsWith('zh') ? '你好' : 'Hello', { rate: prefs.rate, repeat: 1, lang: prefs.lang });
     }
 
-    function detectTextLang(text) {
-      const hasChinese = /[\u4e00-\u9fff]/.test(text);
-      const hasLatin = /[A-Za-z]/.test(text);
-      if (hasChinese && !hasLatin) {
-        return prefs.lang.startsWith('zh') ? prefs.lang : 'zh-HK';
-      }
-      if (hasLatin && !hasChinese) {
-        return prefs.lang.startsWith('en') ? prefs.lang : 'en-GB';
-      }
+    function warmUpSpeech() {
+      if (!('speechSynthesis' in window)) return;
+      try {
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+        const u = new SpeechSynthesisUtterance(' ');
+        u.volume = 0;
+        u.lang = prefs.lang;
+        const v = pickBestVoice(prefs.lang);
+        if (v) u.voice = v;
+        window._activeUtterance = u;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function detectLang(text) {
+      const hasZh = /[\u4e00-\u9fff]/.test(text);
+      const hasEn = /[A-Za-z]/.test(text);
+      if (hasZh && !hasEn) return prefs.lang.startsWith('zh') ? prefs.lang : 'zh-HK';
+      if (hasEn && !hasZh) return prefs.lang.startsWith('en') ? prefs.lang : 'en-GB';
       return prefs.lang;
     }
 
-    function stopSpeaking() {
+    function stopSpeech() {
+      clearTimeout(speakDelayTimer);
       clearTimeout(repeatTimer);
-      repeatTimer = null;
-      repeatRemaining = 0;
-      isSpeaking = false;
+      clearTimeout(safetyTimer);
+      speakDelayTimer = repeatTimer = safetyTimer = null;
+      repeatLeft = 0;
+      state.isSpeaking = false;
+      state.speakingId = null;
       if ('speechSynthesis' in window) {
         try { window.speechSynthesis.cancel(); } catch (e) {}
       }
-      window.__activeUtterance = null;
-      updateSpeakButton();
+      window._activeUtterance = null;
+      updateSpeakingVisuals();
+      updateMainButton();
     }
 
-    function updateSpeakButton() {
-      const btn = document.getElementById('btn-speak');
-      if (isSpeaking) {
-        btn.textContent = '⏹ 停止朗讀';
-        btn.classList.add('speaking');
-      } else {
-        btn.textContent = '🔊 發音並查解釋';
-        btn.classList.remove('speaking');
-      }
-    }
-
-    function speakLocalNow(text, repeatCount, forcedLang) {
+    function speakText(text, opts = {}) {
       const clean = String(text || '').trim();
       if (!clean) return;
       if (!('speechSynthesis' in window)) {
-        showToast('此瀏覽器不支援本地語音');
+        showToast('此瀏覽器不支援語音發音');
         return;
       }
 
-      const synth = window.speechSynthesis;
+      clearTimeout(speakDelayTimer);
       clearTimeout(repeatTimer);
-      repeatTimer = null;
-      if (synth.speaking || synth.pending) {
+      clearTimeout(safetyTimer);
+
+      const synth = window.speechSynthesis;
+      if (synth.paused) synth.resume();
+
+      const busy = synth.speaking || synth.pending;
+      const cardId = opts.cardId || null;
+      const rate = opts.rate || prefs.rate;
+      const repeat = opts.repeat !== undefined ? opts.repeat : prefs.repeat;
+      const lang = opts.lang || detectLang(clean);
+
+      state.speakingId = cardId;
+      state.isSpeaking = true;
+      repeatLeft = repeat === 0 ? 999 : Math.max(1, repeat);
+      updateSpeakingVisuals();
+      updateMainButton();
+
+      const fireOnce = () => {
+        try {
+          if (synth.paused) synth.resume();
+          const u = new SpeechSynthesisUtterance(clean);
+          const voice = pickBestVoice(lang);
+          u.lang = voice ? voice.lang : lang;
+          if (voice) u.voice = voice;
+          u.rate = rate;
+          u.pitch = 1.0;
+          u.volume = 1.0;
+
+          window._activeUtterance = u;
+
+          u.onstart = () => {
+            state.isSpeaking = true;
+            state.speakingId = cardId;
+            updateSpeakingVisuals();
+            updateMainButton();
+          };
+
+          u.onend = () => {
+            clearTimeout(safetyTimer);
+            repeatLeft--;
+            if (repeatLeft > 0 && state.isSpeaking) {
+              repeatTimer = setTimeout(() => {
+                if (state.isSpeaking) fireOnce();
+              }, 600);
+            } else {
+              state.isSpeaking = false;
+              state.speakingId = null;
+              window._activeUtterance = null;
+              updateSpeakingVisuals();
+              updateMainButton();
+            }
+          };
+
+          u.onerror = (ev) => {
+            clearTimeout(safetyTimer);
+            if (ev && ev.error !== 'interrupted' && ev.error !== 'canceled') {
+              showToast('發音受阻，請檢查 iPhone 靜音鍵');
+            }
+            state.isSpeaking = false;
+            state.speakingId = null;
+            window._activeUtterance = null;
+            updateSpeakingVisuals();
+            updateMainButton();
+          };
+
+          synth.speak(u);
+
+          // Safety timeout (longer for sentences)
+          const estMs = Math.max(6000, Math.min(25000, clean.length * 220));
+          safetyTimer = setTimeout(() => {
+            if (state.isSpeaking && repeatLeft <= 1) {
+              state.isSpeaking = false;
+              state.speakingId = null;
+              updateSpeakingVisuals();
+              updateMainButton();
+            }
+          }, estMs);
+        } catch (e) {
+          stopSpeech();
+        }
+      };
+
+      if (busy) {
         try { synth.cancel(); } catch (e) {}
+        speakDelayTimer = setTimeout(fireOnce, 50);
+      } else {
+        fireOnce();
       }
+    }
 
-      const lang = forcedLang || detectTextLang(clean);
-      const voice = pickBestVoice(lang);
-      const isLoop = repeatCount === 0;
-      repeatRemaining = isLoop ? 999 : Math.max(1, repeatCount || 1);
-
-      function fireOnce() {
-        const u = new SpeechSynthesisUtterance(clean);
-        u.lang = voice ? voice.lang : lang;
-        if (voice) u.voice = voice;
-        u.rate = prefs.rate;
-        u.pitch = 1.0;
-        u.volume = 1.0;
-
-        u.onstart = () => {
-          isSpeaking = true;
-          updateSpeakButton();
-        };
-
-        u.onend = () => {
-          repeatRemaining--;
-          if (repeatRemaining > 0 && isSpeaking) {
-            repeatTimer = setTimeout(() => {
-              if (isSpeaking) fireOnce();
-            }, 650);
-          } else {
-            isSpeaking = false;
-            window.__activeUtterance = null;
-            updateSpeakButton();
-          }
-        };
-
-        u.onerror = () => {
-          isSpeaking = false;
-          window.__activeUtterance = null;
-          updateSpeakButton();
-        };
-
-        window.__activeUtterance = u;
-        isSpeaking = true;
-        updateSpeakButton();
-        // Direct synchronous speak call inside user gesture for iOS Safari reliability
-        synth.speak(u);
-      }
-
-      fireOnce();
+    function updateSpeakingVisuals() {
+      document.querySelectorAll('.word-card[data-id]').forEach(el => {
+        const active = state.isSpeaking && el.dataset.id === state.speakingId;
+        el.classList.toggle('speaking', active);
+        const w = el.querySelector('.wave');
+        if (w) w.classList.toggle('hidden', !active);
+      });
     }
 
     /* ============================================================
-       Online Dictionary + Translation (Optional, Graceful Offline)
+       3. Optional Online Dictionary + Translation (Silent Offline Fallback)
        ============================================================ */
-    function isSingleEnglishWord(text) {
+    function isSingleEnWord(text) {
       return /^[A-Za-z]+(?:[-'][A-Za-z]+)?$/.test(text.trim());
     }
 
-    async function fetchWithTimeout(url, ms = 4000) {
+    async function fetchJSONTimeout(url, ms = 3800) {
       const ctrl = new AbortController();
       const t = setTimeout(() => ctrl.abort(), ms);
       try {
@@ -901,426 +1324,701 @@
         clearTimeout(t);
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return await res.json();
-      } catch (err) {
+      } catch (e) {
         clearTimeout(t);
-        throw err;
+        throw e;
       }
     }
 
-    async function fetchGoogleTranslate(text) {
+    async function fetchTranslate(text) {
       const isZh = /[\u4e00-\u9fff]/.test(text) && !/[A-Za-z]/.test(text);
       const tl = isZh ? 'en' : 'zh-TW';
-      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${tl}&dt=t&dt=bd&q=${encodeURIComponent(text)}`;
-      const data = await fetchWithTimeout(url, 3800);
-      const mainTrans = Array.isArray(data?.[0])
-        ? data[0].map(seg => seg?.[0] || '').join('').trim()
-        : '';
-      const extraDict = [];
-      if (Array.isArray(data?.[1])) {
-        data[1].forEach(entry => {
-          const pos = entry?.[0] || '';
-          const terms = Array.isArray(entry?.[1]) ? entry[1].slice(0, 5) : [];
-          if (terms.length) extraDict.push({ pos, terms });
-        });
-      }
-      if (!mainTrans && !extraDict.length) throw new Error('Empty translation');
-      return { zh: mainTrans, zhExtra: extraDict };
-    }
+      try {
+        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${tl}&dt=t&dt=bd&q=${encodeURIComponent(text)}`;
+        const data = await fetchJSONTimeout(url, 3600);
+        const main = Array.isArray(data?.[0]) ? data[0].map(s => s?.[0] || '').join('').trim() : '';
+        const extra = [];
+        if (Array.isArray(data?.[1])) {
+          data[1].forEach(e => {
+            if (Array.isArray(e?.[1]) && e[1].length) extra.push({ pos: e[0] || '', terms: e[1].slice(0, 4) });
+          });
+        }
+        if (main || extra.length) return { zh: main, zhExtra: extra };
+      } catch (e) {}
 
-    async function fetchMyMemory(text) {
-      const isZh = /[\u4e00-\u9fff]/.test(text) && !/[A-Za-z]/.test(text);
+      // Fallback: MyMemory
       const pair = isZh ? 'zh-TW|en' : 'en|zh-TW';
-      const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${pair}`;
-      const data = await fetchWithTimeout(url, 3800);
-      const trans = data?.responseData?.translatedText?.trim();
-      if (!trans || trans.toLowerCase() === text.toLowerCase()) throw new Error('No MyMemory match');
+      const url2 = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${pair}`;
+      const d2 = await fetchJSONTimeout(url2, 3600);
+      const trans = d2?.responseData?.translatedText?.trim();
+      if (!trans || trans.toLowerCase() === text.toLowerCase()) throw new Error('no trans');
       return { zh: trans, zhExtra: [] };
     }
 
-    async function fetchEnglishDict(word) {
+    async function fetchEnDict(word) {
       const url = `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word.toLowerCase())}`;
-      const data = await fetchWithTimeout(url, 3800);
-      if (!Array.isArray(data) || !data.length) throw new Error('No dict entry');
+      const data = await fetchJSONTimeout(url, 3600);
+      if (!Array.isArray(data) || !data.length) throw new Error('no dict');
       const entry = data[0];
       let phonetic = entry.phonetic || '';
       if (!phonetic && Array.isArray(entry.phonetics)) {
-        const ph = entry.phonetics.find(p => p.text);
-        if (ph) phonetic = ph.text;
+        const p = entry.phonetics.find(x => x.text);
+        if (p) phonetic = p.text;
       }
       const meanings = [];
-      (entry.meanings || []).slice(0, 4).forEach(m => {
-        const defs = (m.definitions || []).slice(0, 3).map(d => ({
+      (entry.meanings || []).slice(0, 3).forEach(m => {
+        const defs = (m.definitions || []).slice(0, 2).map(d => ({
           definition: d.definition,
           example: d.example || ''
         }));
-        if (defs.length) {
-          meanings.push({ partOfSpeech: m.partOfSpeech, definitions: defs });
-        }
+        if (defs.length) meanings.push({ partOfSpeech: m.partOfSpeech, definitions: defs });
       });
       return { phonetic, meanings };
     }
 
-    async function lookupExplanation(text) {
-      const clean = text.trim();
+    async function fetchDefinitionForWord(word, silent = false) {
+      const clean = word.trim();
       if (!clean) return;
-      currentLookupText = clean;
+      const key = clean.toLowerCase();
 
-      const card = document.getElementById('def-card');
-      const wordEl = document.getElementById('def-word');
-      const phWrap = document.getElementById('def-phonetic-wrap');
-      const bodyEl = document.getElementById('def-body');
-
-      card.classList.remove('hidden');
-      wordEl.textContent = clean;
-      phWrap.innerHTML = '';
-      updateDefFavButton();
-
-      const cacheKey = clean.toLowerCase();
-      const cached = defCache[cacheKey];
-
-      // Show cached explanation immediately if available (great offline!)
-      if (cached) {
-        renderDefinitionBody(cached, !navigator.onLine);
-        if (!navigator.onLine) return;
-      } else if (navigator.onLine === false) {
-        bodyEl.innerHTML = `<div class="status-note">✈️ 目前無網絡連線，本地發音不受影響。連上網時會自動載入解釋。</div>`;
+      if (defCache[key] && (defCache[key].zh || (defCache[key].meanings && defCache[key].meanings.length))) {
+        return; // Already cached locally
+      }
+      if (navigator.onLine === false) {
+        state.failedDefs[key] = true;
+        if (!silent) renderCards();
         return;
+      }
+      if (state.loadingDefs[key]) return;
+
+      state.loadingDefs[key] = true;
+      delete state.failedDefs[key];
+      if (!silent) renderCards();
+
+      const [tr, di] = await Promise.allSettled([
+        fetchTranslate(clean),
+        isSingleEnWord(clean) ? fetchEnDict(clean) : Promise.resolve(null)
+      ]);
+
+      delete state.loadingDefs[key];
+
+      const trans = tr.status === 'fulfilled' ? tr.value : null;
+      const dict = di.status === 'fulfilled' ? di.value : null;
+
+      if (trans || dict) {
+        defCache[key] = {
+          zh: trans?.zh || '',
+          zhExtra: trans?.zhExtra || [],
+          phonetic: dict?.phonetic || '',
+          meanings: dict?.meanings || [],
+          ts: Date.now()
+        };
+        const keys = Object.keys(defCache);
+        if (keys.length > 200) {
+          keys.sort((a, b) => (defCache[a].ts || 0) - (defCache[b].ts || 0));
+          keys.slice(0, keys.length - 200).forEach(k => delete defCache[k]);
+        }
+        saveJSON(KEY_CACHE, defCache);
       } else {
-        bodyEl.innerHTML = `<div class="status-note">🔎 正在聯網查詢解釋…（本地發音已獨立執行）</div>`;
+        state.failedDefs[key] = true;
       }
 
-      if (activeFetchController) {
-        try { activeFetchController.abort(); } catch (e) {}
-      }
-      activeFetchController = new AbortController();
-      const thisLookup = clean;
-
-      const tasks = [
-        fetchGoogleTranslate(clean).catch(() => fetchMyMemory(clean)),
-        isSingleEnglishWord(clean) ? fetchEnglishDict(clean) : Promise.resolve(null)
-      ];
-
-      const [transRes, dictRes] = await Promise.allSettled(tasks);
-
-      // Ignore stale responses if user already typed something else
-      if (currentLookupText !== thisLookup) return;
-
-      const trans = transRes.status === 'fulfilled' ? transRes.value : null;
-      const dict = dictRes.status === 'fulfilled' ? dictRes.value : null;
-
-      if (!trans && !dict) {
-        if (!cached) {
-          bodyEl.innerHTML = `<div class="status-note">☁️ 暫時連唔到網上詞典，已略過解釋（iPhone 本地發音完全正常）。</div>`;
-        }
-        return;
-      }
-
-      const result = {
-        zh: trans?.zh || cached?.zh || '',
-        zhExtra: trans?.zhExtra || cached?.zhExtra || [],
-        phonetic: dict?.phonetic || cached?.phonetic || '',
-        meanings: dict?.meanings || cached?.meanings || [],
-        ts: Date.now()
-      };
-
-      // Persist in cache (cap at 150 entries)
-      defCache[cacheKey] = result;
-      const keys = Object.keys(defCache);
-      if (keys.length > 150) {
-        keys.sort((a, b) => (defCache[a].ts || 0) - (defCache[b].ts || 0));
-        keys.slice(0, keys.length - 150).forEach(k => delete defCache[k]);
-      }
-      saveJSON(CACHE_KEY, defCache);
-
-      // Also attach zh summary to history item
-      if (result.zh) {
-        const h = historyList.find(x => x.text.toLowerCase() === cacheKey);
-        if (h) {
-          h.zh = result.zh;
-          saveJSON(HIST_KEY, historyList);
-          renderList();
-        }
-      }
-
-      renderDefinitionBody(result, false);
+      renderCards();
     }
 
-    function renderDefinitionBody(data, fromOfflineCache) {
-      const phWrap = document.getElementById('def-phonetic-wrap');
-      const bodyEl = document.getElementById('def-body');
-
-      phWrap.innerHTML = data.phonetic ? `<span class="phonetic">${escapeHtml(data.phonetic)}</span>` : '';
-
-      let html = '';
-      if (data.zh) {
-        html += `<div class="zh-box">
-          <div>${escapeHtml(data.zh)}</div>
-          ${data.zhExtra && data.zhExtra.length ? `
-            <div class="zh-sub">
-              ${data.zhExtra.map(e => `<div><strong>${escapeHtml(e.pos)}</strong>：${escapeHtml(e.terms.join('、'))}</div>`).join('')}
-            </div>
-          ` : ''}
-        </div>`;
+    async function lookupAllVisible() {
+      if (navigator.onLine === false) {
+        showToast('目前離線中，只會顯示已快取嘅解釋');
+        return;
       }
-
-      if (data.meanings && data.meanings.length) {
-        data.meanings.forEach(m => {
-          html += `
-            <div class="pos-block">
-              <span class="pos-tag">${escapeHtml(m.partOfSpeech)}</span>
-              <ol class="def-list">
-                ${m.definitions.map(d => `
-                  <li>
-                    <div>${escapeHtml(d.definition)}</div>
-                    ${d.example ? `
-                      <div class="def-example">
-                        <span>“${escapeHtml(d.example)}”</span>
-                        <button class="mini-speak" onclick="speakLocalNow(${JSON.stringify(d.example).replace(/"/g, '&quot;')}, 1)">🔊 讀例句</button>
-                      </div>
-                    ` : ''}
-                  </li>
-                `).join('')}
-              </ol>
-            </div>
-          `;
-        });
+      const list = getVisibleCards();
+      if (!list.length) return;
+      showToast(`🔎 正在聯網查詢 ${list.length} 項解釋…`);
+      // Fetch sequentially in small batches of 3 to avoid rate limits
+      for (let i = 0; i < list.length; i += 3) {
+        const batch = list.slice(i, i + 3);
+        await Promise.allSettled(batch.map(c => fetchDefinitionForWord(c.word, true)));
+        renderCards();
       }
-
-      if (fromOfflineCache) {
-        html += `<div class="status-note" style="margin-top:10px;">💾 離線快取解釋</div>`;
-      }
-
-      bodyEl.innerHTML = html || `<div class="status-note">暫未找到額外釋義。</div>`;
     }
 
     /* ============================================================
-       Word Chips, History & Controls
+       4. Unified Input & Card Workflow
        ============================================================ */
-    function renderWordChips(text) {
-      const box = document.getElementById('word-chips');
-      const words = (text.match(/[A-Za-z]+(?:[-'][A-Za-z]+)*/g) || []);
-      const unique = [];
-      const seen = new Set();
-      words.forEach(w => {
-        const k = w.toLowerCase();
-        if (!seen.has(k)) {
-          seen.add(k);
-          unique.push(w);
-        }
-      });
+    function parseLines(raw) {
+      return String(raw || '')
+        .split(/\r?\n/)
+        .map(s => s.trim())
+        .filter(Boolean);
+    }
 
-      if (unique.length <= 1) {
-        box.classList.add('hidden');
-        box.innerHTML = '';
+    function updateMainButton() {
+      const btn = document.getElementById('btn-main-go');
+      const lines = parseLines(document.getElementById('main-input').value);
+      document.getElementById('input-count').textContent = `${lines.length} 項`;
+
+      if (state.isSpeaking) {
+        btn.textContent = '⏹ 停止朗讀';
+        btn.className = 'btn btn-primary stop';
         return;
       }
-
-      box.classList.remove('hidden');
-      box.innerHTML = `<span class="pill-label" style="width:100%;">點按單字發音及查解釋：</span>` +
-        unique.slice(0, 24).map(w => `
-          <button class="word-chip" onclick="tapWordChip(${JSON.stringify(w).replace(/"/g, '&quot;')})">🔊 ${escapeHtml(w)}</button>
-        `).join('');
-    }
-
-    function tapWordChip(word) {
-      // Synchronous speech FIRST for iOS Safari
-      speakLocalNow(word, 1);
-      addToHistory(word);
-      lookupExplanation(word);
-    }
-
-    function addToHistory(text) {
-      const clean = text.trim();
-      if (!clean) return;
-      const key = clean.toLowerCase();
-      const existingIdx = historyList.findIndex(x => x.text.toLowerCase() === key);
-      let fav = false;
-      let zh = defCache[key]?.zh || '';
-      if (existingIdx !== -1) {
-        fav = !!historyList[existingIdx].fav;
-        zh = historyList[existingIdx].zh || zh;
-        historyList.splice(existingIdx, 1);
+      if (lines.length > 1) {
+        btn.textContent = `🚀 生成 ${lines.length} 張生字卡（可默書＋發音）`;
+        btn.className = 'btn btn-primary multi';
+      } else {
+        btn.textContent = '🔊 發音並加入卡片';
+        btn.className = 'btn btn-primary';
       }
-      historyList.unshift({ text: clean, zh, fav, ts: Date.now() });
-      if (historyList.length > 60) {
-        // Keep favorites, trim oldest non-favorites
-        const favs = historyList.filter(x => x.fav);
-        const others = historyList.filter(x => !x.fav).slice(0, Math.max(20, 60 - favs.length));
-        historyList = [...historyList.filter(x => x.fav || others.includes(x))];
-      }
-      saveJSON(HIST_KEY, historyList);
-      renderList();
     }
 
-    function handleSpeakAndLookup() {
-      if (isSpeaking) {
-        stopSpeaking();
+    function makeCard(word, index) {
+      return {
+        id: 'c-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+        index,
+        word,
+        status: 'unmarked', // 'unmarked' | 'correct' | 'wrong'
+        hidden: state.allMasked
+      };
+    }
+
+    function reindexCards() {
+      state.cards.forEach((c, i) => { c.index = i + 1; });
+    }
+
+    function handleMainAction() {
+      if (state.isSpeaking) {
+        stopSpeech();
         return;
       }
-      const input = document.getElementById('text-input');
-      const text = input.value.trim();
-      if (!text) {
-        showToast('請先輸入或貼上英文生字或句子');
+      const input = document.getElementById('main-input');
+      const lines = parseLines(input.value);
+      if (!lines.length) {
+        showToast('請先輸入生字、句子或貼上字表');
         input.focus();
         return;
       }
-      // 1. Trigger local iPhone speech IMMEDIATELY inside user tap gesture
-      speakLocalNow(text, prefs.repeat);
-      // 2. Render tappable words if sentence
-      renderWordChips(text);
-      // 3. Save to history
-      addToHistory(text);
-      // 4. Fetch online explanation in background (gracefully skipped if offline)
-      lookupExplanation(text);
-    }
 
-    function speakCurrentDefWord() {
-      if (currentLookupText) speakLocalNow(currentLookupText, 1);
-    }
-
-    function toggleCurrentFav() {
-      if (!currentLookupText) return;
-      toggleFav(currentLookupText);
-      updateDefFavButton();
-    }
-
-    function updateDefFavButton() {
-      const btn = document.getElementById('btn-def-fav');
-      const item = historyList.find(x => x.text.toLowerCase() === currentLookupText.toLowerCase());
-      const isFav = !!(item && item.fav);
-      btn.textContent = isFav ? '⭐' : '☆';
-      btn.classList.toggle('fav', isFav);
-    }
-
-    function toggleFav(text) {
-      const key = text.toLowerCase();
-      let item = historyList.find(x => x.text.toLowerCase() === key);
-      if (!item) {
-        item = { text, zh: defCache[key]?.zh || '', fav: true, ts: Date.now() };
-        historyList.unshift(item);
-      } else {
-        item.fav = !item.fav;
-      }
-      saveJSON(HIST_KEY, historyList);
-      renderList();
-      if (currentLookupText.toLowerCase() === key) updateDefFavButton();
-      showToast(item.fav ? '⭐ 已加入收藏' : '已取消收藏');
-    }
-
-    async function pasteFromClipboard() {
-      try {
-        const clip = await navigator.clipboard.readText();
-        if (clip && clip.trim()) {
-          document.getElementById('text-input').value = clip.trim();
-          renderWordChips(clip.trim());
-          showToast('📋 已貼上，按「發音並查解釋」即可朗讀');
+      if (lines.length === 1) {
+        // Single word or sentence: speak IMMEDIATELY inside user gesture + prepend/focus card + fetch def in background!
+        const word = lines[0];
+        let existing = state.cards.find(c => c.word.toLowerCase() === word.toLowerCase());
+        if (!existing) {
+          existing = makeCard(word, 1);
+          state.cards.unshift(existing);
+          reindexCards();
+          if (!state.masterWords.some(w => w.toLowerCase() === word.toLowerCase())) {
+            state.masterWords.unshift(word);
+          }
+          persistDeck();
         } else {
-          showToast('剪貼簿目前係空嘅');
+          existing.hidden = false;
         }
-      } catch (e) {
-        showToast('請直接長按輸入框貼上');
-        document.getElementById('text-input').focus();
+        state.filter = 'all';
+        renderAll();
+        // Synchronous iOS speak right inside click handler!
+        speakText(existing.word, { cardId: existing.id });
+        // Background definition lookup (never blocks speech)
+        fetchDefinitionForWord(existing.word);
+      } else {
+        // Multi-line word list: warm up iOS speech + create full dictation set!
+        warmUpSpeech();
+        state.masterWords = [...lines];
+        state.round = 0;
+        state.filter = 'all';
+        state.allMasked = false;
+        state.cards = lines.map((w, i) => makeCard(w, i + 1));
+        persistDeck();
+        renderAll();
+        showToast(`✅ 已建立 ${lines.length} 張生字卡！點「🔊 發音」即可開始`);
+        // Auto-fetch definitions gently in background if online (up to first 12 immediately)
+        if (navigator.onLine !== false) {
+          lookupFirstBatch(lines.slice(0, 12));
+        }
       }
+    }
+
+    async function lookupFirstBatch(words) {
+      for (let i = 0; i < words.length; i += 3) {
+        await Promise.allSettled(words.slice(i, i + 3).map(w => fetchDefinitionForWord(w, true)));
+        renderCards();
+      }
+    }
+
+    function fillSample() {
+      document.getElementById('main-input').value = [
+        'island',
+        'desert',
+        'waterfall',
+        'compete',
+        'loaves',
+        'potatoes',
+        'strawberry',
+        'beautiful'
+      ].join('\n');
+      updateMainButton();
+      showToast('已填入 8 個示範生字，按下方按鈕即可生成卡片');
+    }
+
+    async function pasteText() {
+      const input = document.getElementById('main-input');
+      if (navigator.clipboard && navigator.clipboard.readText) {
+        try {
+          const t = await navigator.clipboard.readText();
+          if (t && t.trim()) {
+            const cur = input.value.trim();
+            input.value = cur ? `${cur}\n${t.trim()}` : t.trim();
+            updateMainButton();
+            showToast('📋 已貼上內容');
+            return;
+          }
+        } catch (e) {}
+      }
+      input.focus();
+      showToast('請長按輸入框揀「貼上」');
     }
 
     function clearInput() {
-      stopSpeaking();
-      const input = document.getElementById('text-input');
-      input.value = '';
-      document.getElementById('word-chips').classList.add('hidden');
-      input.focus();
+      document.getElementById('main-input').value = '';
+      updateMainButton();
+      document.getElementById('main-input').focus();
     }
 
-    function setLang(lang) {
-      prefs.lang = lang;
-      saveJSON(PREF_KEY, prefs);
-      syncControlPills();
-      renderVoiceSelect();
+    function focusNewInput() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('main-input').focus();
     }
 
-    function setRate(rate) {
-      prefs.rate = rate;
-      saveJSON(PREF_KEY, prefs);
-      syncControlPills();
+    /* ============================================================
+       5. Dictation, Masking, Retest & Favorites Actions
+       ============================================================ */
+    function isFav(word) {
+      const k = word.toLowerCase();
+      return favWords.some(w => w.toLowerCase() === k);
     }
 
-    function setRepeat(rep) {
-      prefs.repeat = rep;
-      saveJSON(PREF_KEY, prefs);
-      syncControlPills();
+    function toggleFav(word) {
+      const k = word.toLowerCase();
+      const idx = favWords.findIndex(w => w.toLowerCase() === k);
+      if (idx === -1) {
+        favWords.unshift(word);
+        showToast('⭐ 已加入收藏');
+      } else {
+        favWords.splice(idx, 1);
+        showToast('已取消收藏');
+      }
+      saveJSON(KEY_FAVS, favWords);
+      renderAll();
     }
 
-    function syncControlPills() {
-      document.querySelectorAll('#lang-pills .pill').forEach(b => {
-        b.classList.toggle('active', b.dataset.lang === prefs.lang);
+    function setFilter(f) {
+      state.filter = f;
+      renderAll();
+    }
+
+    function toggleMaskAll() {
+      state.allMasked = !state.allMasked;
+      state.cards.forEach(c => { c.hidden = state.allMasked; });
+      persistDeck();
+      renderAll();
+    }
+
+    function startRetestWrong() {
+      const wrongs = state.cards.filter(c => c.status === 'wrong').map(c => c.word);
+      if (!wrongs.length) return;
+      warmUpSpeech();
+      state.round += 1;
+      state.filter = 'all';
+      state.allMasked = false;
+      state.cards = wrongs.map((w, i) => makeCard(w, i + 1));
+      persistDeck();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`🔄 開始第 ${state.round} 輪補默（共 ${wrongs.length} 個錯字）`);
+    }
+
+    function restoreMasterList() {
+      if (!state.masterWords.length) return;
+      state.round = 0;
+      state.filter = 'all';
+      state.allMasked = false;
+      state.cards = state.masterWords.map((w, i) => makeCard(w, i + 1));
+      persistDeck();
+      renderAll();
+      showToast(`↩️ 已還原全部 ${state.masterWords.length} 個生字`);
+    }
+
+    function restartMasterRound() {
+      warmUpSpeech();
+      restoreMasterList();
+    }
+
+    function clearCards() {
+      if (!state.cards.length) return;
+      if (!confirm('清空目前生字卡片清單？（⭐ 收藏字詞會保留）')) return;
+      stopSpeech();
+      state.cards = [];
+      state.masterWords = [];
+      state.round = 0;
+      state.filter = 'all';
+      persistDeck();
+      renderAll();
+    }
+
+    function copyWrongWords() {
+      const wrongs = state.cards.filter(c => c.status === 'wrong').map(c => c.word);
+      if (!wrongs.length) {
+        showToast('目前未有標記串錯嘅生字');
+        return;
+      }
+      const txt = wrongs.join('\n');
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.cssText = 'position:fixed;top:0;left:-9999px;font-size:16px;';
+        ta.setAttribute('readonly', '');
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, txt.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) { showToast(`📋 已複製 ${wrongs.length} 個錯字！`); return; }
+      } catch (e) {}
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast(`📋 已複製 ${wrongs.length} 個錯字！`));
+      }
+    }
+
+    function loadFavsToDeck() {
+      if (!favWords.length) return;
+      warmUpSpeech();
+      state.masterWords = [...favWords];
+      state.round = 0;
+      state.filter = 'all';
+      state.allMasked = false;
+      state.cards = favWords.map((w, i) => makeCard(w, i + 1));
+      persistDeck();
+      renderAll();
+      showToast(`⭐ 已將 ${favWords.length} 個收藏字載入默書清單！`);
+    }
+
+    /* ============================================================
+       6. Render Unified Cards & Controls
+       ============================================================ */
+    function getVisibleCards() {
+      if (state.filter === 'wrong') return state.cards.filter(c => c.status === 'wrong');
+      if (state.filter === 'fav') {
+        return favWords.map((w, i) => {
+          const existing = state.cards.find(c => c.word.toLowerCase() === w.toLowerCase());
+          return existing || { id: 'fav-' + i, index: i + 1, word: w, status: 'unmarked', hidden: false, isFavVirtual: true };
+        });
+      }
+      return state.cards;
+    }
+
+    function extractEnglishWords(text) {
+      const raw = text.match(/[A-Za-z]+(?:[-'][A-Za-z]+)*/g) || [];
+      const seen = new Set();
+      return raw.filter(w => {
+        const k = w.toLowerCase();
+        if (seen.has(k)) return false;
+        seen.add(k);
+        return true;
       });
-      document.querySelectorAll('#rate-pills .pill').forEach(b => {
-        b.classList.toggle('active', Number(b.dataset.rate) === Number(prefs.rate));
-      });
-      document.querySelectorAll('#repeat-pills .pill').forEach(b => {
-        b.classList.toggle('active', Number(b.dataset.repeat) === Number(prefs.repeat));
-      });
     }
 
-    function setListTab(tab) {
-      listTab = tab;
-      document.getElementById('tab-hist').classList.toggle('active', tab === 'history');
-      document.getElementById('tab-fav').classList.toggle('active', tab === 'favs');
-      document.getElementById('btn-clear-list').classList.toggle('hidden', tab === 'favs');
-      renderList();
+    function renderAll() {
+      updateMainButton();
+      syncVoicePills();
+
+      const total = state.cards.length;
+      const correct = state.cards.filter(c => c.status === 'correct').length;
+      const wrong = state.cards.filter(c => c.status === 'wrong').length;
+      const favCount = favWords.length;
+
+      const bar = document.getElementById('workspace-bar');
+      bar.classList.toggle('hidden', total === 0 && favCount === 0);
+
+      const roundBadge = document.getElementById('round-badge');
+      if (state.round > 0) {
+        roundBadge.textContent = `🔄 第 ${state.round} 輪補默`;
+        roundBadge.className = 'round-badge retest';
+      } else {
+        roundBadge.textContent = '📖 溫習／默書清單';
+        roundBadge.className = 'round-badge';
+      }
+      document.getElementById('btn-restore-master').classList.toggle('hidden', state.round === 0 || !state.masterWords.length);
+      document.getElementById('btn-mask-all').textContent = state.allMasked ? '🙈 全部顯示' : '👁️ 全部遮蓋';
+
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-correct').textContent = correct;
+      document.getElementById('stat-wrong').textContent = wrong;
+
+      const fltAll = document.getElementById('flt-all');
+      const fltWrong = document.getElementById('flt-wrong');
+      const fltFav = document.getElementById('flt-fav');
+      fltAll.textContent = `全部 (${total})`;
+      fltWrong.textContent = `只看錯字 (${wrong})`;
+      fltFav.textContent = `⭐ 收藏 (${favCount})`;
+      fltAll.classList.toggle('active', state.filter === 'all');
+      fltWrong.classList.toggle('active', state.filter === 'wrong');
+      fltFav.classList.toggle('active', state.filter === 'fav');
+
+      // All passed celebration
+      const allPassed = total > 0 && correct === total && wrong === 0 && state.filter === 'all';
+      const cel = document.getElementById('celebration');
+      cel.classList.toggle('hidden', !allPassed);
+      if (allPassed) {
+        document.getElementById('celebration-sub').textContent = state.round === 0
+          ? `一次過全對！共完成 ${total} 個生字！`
+          : `經過 ${state.round} 輪補默，全部生字過關！`;
+      }
+
+      // Bottom floating retest bar
+      const bBar = document.getElementById('bottom-bar');
+      bBar.classList.toggle('hidden', wrong === 0 || state.filter === 'fav');
+      document.getElementById('btn-retest').textContent = `🔄 補默錯字 (${wrong} 個)`;
+
+      renderCards();
     }
 
-    function clearHistory() {
-      if (!confirm('清空未收藏嘅紀錄？（已收藏字詞會保留）')) return;
-      historyList = historyList.filter(x => x.fav);
-      saveJSON(HIST_KEY, historyList);
-      renderList();
-    }
+    function renderCards() {
+      const root = document.getElementById('cards-root');
+      const visible = getVisibleCards();
 
-    function replayHistoryItem(text) {
-      document.getElementById('text-input').value = text;
-      renderWordChips(text);
-      speakLocalNow(text, 1);
-      lookupExplanation(text);
-    }
-
-    function renderList() {
-      const box = document.getElementById('list-container');
-      const items = listTab === 'favs' ? historyList.filter(x => x.fav) : historyList;
-
-      if (!items.length) {
-        box.innerHTML = `<div class="empty-state">${listTab === 'favs' ? '未有收藏字詞，按 ☆ 即可收藏。' : '未有發音紀錄，喺上面輸入英文生字試吓啦！'}</div>`;
+      if (!visible.length) {
+        if (state.filter === 'wrong') {
+          root.innerHTML = `<div class="empty-box"><div style="font-size:28px;">✨</div><div style="font-weight:700;color:#334155;margin-top:4px;">目前沒有串錯嘅生字！</div><div style="font-size:13px;margin-top:4px;">可以切換返「全部」繼續溫習。</div></div>`;
+        } else if (state.filter === 'fav') {
+          root.innerHTML = `<div class="empty-box"><div style="font-size:28px;">⭐</div><div style="font-weight:700;color:#334155;margin-top:4px;">未有收藏字詞</div><div style="font-size:13px;margin-top:4px;">點任何卡片右上角嘅 ☆ 就可以收藏。</div></div>`;
+        } else {
+          root.innerHTML = `<div class="empty-box"><div style="font-size:32px;">🔊</div><div style="font-weight:700;color:#334155;margin-top:6px;">喺上面打 1 個字即讀即查，或貼上多行生字開始默書！</div><div style="font-size:13px;margin-top:4px;">所有發音完全用 iPhone 本機引擎，離線一樣流暢；連到網會自動補上中文解釋同音標。</div></div>`;
+        }
         return;
       }
 
-      box.innerHTML = items.map(item => {
-        const qText = JSON.stringify(item.text).replace(/"/g, '&quot;');
-        return `
-          <div class="hist-item">
-            <div class="hist-main" onclick="replayHistoryItem(${qText})">
-              <div class="hist-text">${escapeHtml(item.text)}</div>
-              ${item.zh ? `<div class="hist-zh">${escapeHtml(item.zh)}</div>` : ''}
-            </div>
-            <button class="icon-btn" onclick="speakLocalNow(${qText}, 1)" title="發音">🔊</button>
-            <button class="icon-btn ${item.fav ? 'fav' : ''}" onclick="toggleFav(${qText})" title="收藏">${item.fav ? '⭐' : '☆'}</button>
-          </div>
-        `;
-      }).join('');
+      let topExtra = '';
+      if (state.filter === 'fav' && favWords.length > 0) {
+        topExtra = `<div style="margin-bottom:10px;text-align:right;"><button type="button" class="btn btn-xs btn-soft-indigo" onclick="loadFavsToDeck()">📝 將全部收藏字載入默書清單</button></div>`;
+      }
+
+      root.innerHTML = topExtra + visible.map(card => buildCardHTML(card)).join('');
     }
 
-    // Enter key submits on mobile/desktop (Shift+Enter inserts newline)
-    document.getElementById('text-input').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault();
-        handleSpeakAndLookup();
+    function buildCardHTML(card) {
+      const key = card.word.toLowerCase();
+      const def = defCache[key];
+      const loading = !!state.loadingDefs[key];
+      const failed = !!state.failedDefs[key];
+      const fav = isFav(card.word);
+      const isSpk = state.isSpeaking && state.speakingId === card.id;
+      const expanded = !!state.expandedDefs[card.id];
+      const chipsOpen = !!state.expandedChips[card.id];
+      const sentenceWords = extractEnglishWords(card.word);
+      const hasMultiWords = sentenceWords.length > 1;
+
+      const statusClass = card.status === 'correct' ? 'status-correct' : card.status === 'wrong' ? 'status-wrong' : '';
+      const statusBadge = card.status === 'correct'
+        ? '<span class="status-pill ok">✅ 答啱</span>'
+        : card.status === 'wrong'
+          ? '<span class="status-pill err">❌ 串錯</span>'
+          : '';
+
+      const dots = '•'.repeat(Math.min(Math.max(card.word.length, 4), 12));
+      const wordHtml = card.hidden
+        ? `<div class="wc-masked"><span class="wc-dots">${dots}</span><span style="font-size:12px;color:#94A3B8;font-weight:700;">已遮蓋</span></div>`
+        : `<div class="wc-word">${escapeHtml(card.word)}</div>`;
+
+      // Definition strip (silent/graceful when offline)
+      let defHtml = '';
+      if (def && (def.zh || (def.meanings && def.meanings.length))) {
+        const hasMore = (def.meanings && def.meanings.length) || (def.zhExtra && def.zhExtra.length);
+        defHtml = `
+          <div class="def-strip loaded">
+            <div class="def-main-row">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                ${def.zh ? `<span class="def-zh">${escapeHtml(def.zh)}</span>` : ''}
+                ${def.phonetic ? `<span class="phonetic">${escapeHtml(def.phonetic)}</span>` : ''}
+              </div>
+              ${hasMore ? `<button type="button" class="btn btn-xs" style="min-height:28px;padding:2px 8px;" data-act="toggle-def" data-id="${card.id}">${expanded ? '收起詳細 ▴' : '詳細釋義 ▾'}</button>` : ''}
+            </div>
+            ${expanded ? buildExpandedDefHTML(def) : ''}
+          </div>
+        `;
+      } else if (loading) {
+        defHtml = `<div class="def-strip"><span style="color:#64748B;font-size:13px;">🔎 聯網查詢解釋中…</span></div>`;
+      } else if (navigator.onLine !== false && !failed) {
+        defHtml = `
+          <div class="def-strip" style="display:flex;align-items:center;justify-content:space-between;padding:7px 12px;">
+            <span style="color:#64748B;font-size:13px;">尚未載入解釋</span>
+            <button type="button" class="btn btn-xs" style="min-height:30px;" data-act="fetch-def" data-id="${card.id}">📖 查解釋</button>
+          </div>
+        `;
+      }
+      // Note: if offline or failed, we intentionally render NO error clutter — just keep card super clean!
+
+      // Sentence word-by-word chips (only if phrase/sentence and not masked)
+      let chipsHtml = '';
+      if (hasMultiWords && !card.hidden) {
+        chipsHtml = chipsOpen
+          ? `<div class="chips-wrap">
+               <button type="button" class="btn btn-xs" data-act="toggle-chips" data-id="${card.id}">收起逐字點讀 ▴</button>
+               ${sentenceWords.slice(0, 20).map(w => `<button type="button" class="word-chip" data-act="say-chip" data-word="${escapeHtml(w)}">🔊 ${escapeHtml(w)}</button>`).join('')}
+             </div>`
+          : `<div style="margin:6px 0 10px;"><button type="button" class="btn btn-xs btn-soft-indigo" data-act="toggle-chips" data-id="${card.id}">🔤 逐字點讀（${sentenceWords.length} 字）</button></div>`;
+      }
+
+      return `
+        <article class="word-card ${statusClass} ${isSpk ? 'speaking' : ''}" data-id="${card.id}">
+          <div class="wc-head">
+            <div style="flex:1;min-width:0;">
+              <div class="wc-meta">
+                <span class="idx-pill">#${card.index}</span>
+                ${statusBadge}
+                <span class="wave ${isSpk ? '' : 'hidden'}" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              </div>
+              ${wordHtml}
+            </div>
+            <div class="wc-top-actions">
+              ${!card.isFavVirtual ? `<button type="button" class="icon-btn" data-act="mask" data-id="${card.id}" title="遮蓋/顯示">${card.hidden ? '🙈' : '👁️'}</button>` : ''}
+              <button type="button" class="icon-btn ${fav ? 'fav-on' : ''}" data-act="fav" data-word="${escapeHtml(card.word)}" title="收藏">${fav ? '⭐' : '☆'}</button>
+              ${!card.isFavVirtual ? `<button type="button" class="icon-btn" data-act="del" data-id="${card.id}" title="移除">✕</button>` : ''}
+            </div>
+          </div>
+
+          ${defHtml}
+          ${chipsHtml}
+
+          <div class="speak-row">
+            <button type="button" class="btn-card-speak" data-act="speak" data-id="${card.id}" data-word="${escapeHtml(card.word)}">
+              <span>🔊</span><span>發音</span>
+            </button>
+            <button type="button" class="btn-card-slow" data-act="slow" data-id="${card.id}" data-word="${escapeHtml(card.word)}">
+              <span>🐢</span><span>慢讀</span>
+            </button>
+          </div>
+
+          ${!card.isFavVirtual ? `
+            <div class="mark-row">
+              <button type="button" class="btn-mark ok ${card.status === 'correct' ? 'active' : ''}" data-act="ok" data-id="${card.id}">✅ 啱</button>
+              <button type="button" class="btn-mark err ${card.status === 'wrong' ? 'active' : ''}" data-act="err" data-id="${card.id}">❌ 錯</button>
+            </div>
+          ` : ''}
+        </article>
+      `;
+    }
+
+    function buildExpandedDefHTML(def) {
+      let html = '<div class="def-extra">';
+      if (def.zhExtra && def.zhExtra.length) {
+        html += def.zhExtra.map(e => `<div><span class="pos-tag">${escapeHtml(e.pos)}</span>${escapeHtml(e.terms.join('、'))}</div>`).join('');
+      }
+      if (def.meanings && def.meanings.length) {
+        def.meanings.forEach(m => {
+          html += `<div style="margin-top:6px;"><span class="pos-tag">${escapeHtml(m.partOfSpeech)}</span><ol class="def-ol">`;
+          m.definitions.forEach(d => {
+            html += `<li>
+              <div>${escapeHtml(d.definition)}</div>
+              ${d.example ? `<div class="ex-line"><span>“${escapeHtml(d.example)}”</span><button type="button" class="mini-say" data-act="say-example" data-word="${escapeHtml(d.example)}">🔊 讀例句</button></div>` : ''}
+            </li>`;
+          });
+          html += `</ol></div>`;
+        });
+      }
+      html += '</div>';
+      return html;
+    }
+
+    /* ============================================================
+       7. Card Event Delegation & Control Bindings
+       ============================================================ */
+    document.getElementById('cards-root').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-act]');
+      if (!btn) return;
+      const act = btn.dataset.act;
+      const id = btn.dataset.id;
+      const wordAttr = btn.dataset.word;
+      const card = state.cards.find(c => c.id === id);
+
+      if (act === 'speak') {
+        const w = card ? card.word : wordAttr;
+        speakText(w, { cardId: id, rate: prefs.rate, repeat: prefs.repeat });
+      } else if (act === 'slow') {
+        const w = card ? card.word : wordAttr;
+        speakText(w, { cardId: id, rate: 0.55, repeat: 1 });
+      } else if (act === 'say-chip') {
+        speakText(wordAttr, { rate: prefs.rate, repeat: 1 });
+        fetchDefinitionForWord(wordAttr);
+        // Show quick toast with cached meaning if available
+        const c = defCache[wordAttr.toLowerCase()];
+        if (c && c.zh) showToast(`${wordAttr}：${c.zh}`);
+      } else if (act === 'say-example') {
+        speakText(wordAttr, { rate: prefs.rate, repeat: 1 });
+      } else if (act === 'mask' && card) {
+        card.hidden = !card.hidden;
+        state.allMasked = state.cards.length > 0 && state.cards.every(c => c.hidden);
+        persistDeck();
+        renderAll();
+      } else if (act === 'ok' && card) {
+        card.status = card.status === 'correct' ? 'unmarked' : 'correct';
+        persistDeck();
+        renderAll();
+      } else if (act === 'err' && card) {
+        card.status = card.status === 'wrong' ? 'unmarked' : 'wrong';
+        persistDeck();
+        renderAll();
+      } else if (act === 'del' && card) {
+        state.cards = state.cards.filter(c => c.id !== id);
+        reindexCards();
+        persistDeck();
+        renderAll();
+      } else if (act === 'fav') {
+        toggleFav(wordAttr);
+      } else if (act === 'toggle-def') {
+        state.expandedDefs[id] = !state.expandedDefs[id];
+        renderCards();
+      } else if (act === 'toggle-chips') {
+        state.expandedChips[id] = !state.expandedChips[id];
+        renderCards();
+      } else if (act === 'fetch-def' && card) {
+        fetchDefinitionForWord(card.word);
       }
     });
 
-    // Init
-    updateNetworkBadge();
-    syncControlPills();
-    renderVoiceSelect();
-    renderList();
+    function setLang(l) {
+      prefs.lang = l;
+      saveJSON(KEY_PREFS, prefs);
+      loadVoices();
+      syncVoicePills();
+    }
+    function setRate(r) {
+      prefs.rate = r;
+      saveJSON(KEY_PREFS, prefs);
+      syncVoicePills();
+    }
+    function setRepeat(rep) {
+      prefs.repeat = rep;
+      saveJSON(KEY_PREFS, prefs);
+      syncVoicePills();
+    }
+
+    function syncVoicePills() {
+      document.querySelectorAll('#lang-pills .pill').forEach(b => b.classList.toggle('active', b.dataset.lang === prefs.lang));
+      document.querySelectorAll('#rate-pills .pill').forEach(b => b.classList.toggle('active', Number(b.dataset.rate) === Number(prefs.rate)));
+      document.querySelectorAll('#repeat-pills .pill').forEach(b => b.classList.toggle('active', Number(b.dataset.repeat) === Number(prefs.repeat)));
+    }
+
+    const mainInput = document.getElementById('main-input');
+    mainInput.addEventListener('input', updateMainButton);
+    mainInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        handleMainAction();
+      }
+    });
+
+    // Boot
+    updateNetBadge();
+    renderAll();
   </script>
 </body>
 </html>

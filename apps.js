@@ -47,15 +47,9 @@ const apps = [
       },
       {
         pos: [2, 4],
-        title: "隨身發音",
+        title: "發音默書",
         url: "https://lamfungjerry.github.io/gas/other/speak.html",
         icon: "icons/speak.png"
-      },
-      {
-        pos: [3, 1],
-        title: "默生字助手",
-        url: "https://lamfungjerry.github.io/gas/other/vocab.html",
-        icon: "icons/vocab.png"
       },
       
       {
