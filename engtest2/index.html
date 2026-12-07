@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>P2 GE Test 2 英文分類溫習小幫手</title>
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="GE Test 2" />
+  <meta name="theme-color" content="#FAF9F6" />
   <link rel="apple-touch-icon" href="../icons/engtest2.png" />
   <link rel="icon" type="image/png" href="../icons/engtest2.png" />
   <style>
@@ -35,6 +37,7 @@
       --radius: 18px;
       --radius-sm: 12px;
       --shadow: 0 4px 16px rgba(31, 41, 55, 0.06);
+      --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
@@ -78,7 +81,7 @@
     .topbar-inner {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 12px 16px 8px;
+      padding: calc(12px + var(--safe-top)) 16px 8px;
     }
 
     .brand-row {

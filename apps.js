@@ -23,33 +23,33 @@ const apps = [
       },
       {
         pos: [1, 4],
+        title: "發音默書",
+        url: "https://lamfungjerry.github.io/gas/other/speak.html",
+        icon: "icons/speak.png"
+      },
+      {
+        pos: [2, 1],
         title: "排更統計",
         url: "https://lamfungjerry.github.io/roster/",
         icon: "icons/roster.png"
       },
       {
-        pos: [2, 1],
+        pos: [2, 2],
         title: "澳門天氣",
         url: "https://lamfungjerry.github.io/macau-weather/",
         icon: "icons/macau-weather.png"
       },
       {
-        pos: [2, 2],
-        title: "院內感染",
-        url: "https://lamfungjerry.github.io/gas/macau-cmm/",
-        icon: "icons/macau-cmm.png"
-      },
-      {
         pos: [2, 3],
-        title: "GE Test 2",
-        url: "https://lamfungjerry.github.io/gas/engtest2/",
-        icon: "icons/engtest2.png"
+        title: "每日晚餐",
+        url: "https://lamfungjerry.github.io/gas/other/dinner_schedule.html",
+        icon: "icons/dinner_schedule.png"
       },
       {
         pos: [2, 4],
-        title: "發音默書",
-        url: "https://lamfungjerry.github.io/gas/other/speak.html",
-        icon: "icons/speak.png"
+        title: "GE Test 2",
+        url: "https://lamfungjerry.github.io/gas/engtest2/",
+        icon: "icons/engtest2.png"
       },
       
       {
