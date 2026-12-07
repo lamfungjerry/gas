@@ -862,7 +862,7 @@
         <div class="brand" onclick="switchTab('home')">
           <div class="brand-logo">📘</div>
           <div>
-            <div class="brand-title">P2 GE Test 2 英文分類溫習</div>
+            <div class="brand-title" onclick="event.stopPropagation(); safeBack()" style="cursor:pointer;" title="返回主頁">P2 GE Test 2 英文分類溫習</div>
             <div class="brand-sub">GSLang 2A + New Round-Up 2 ｜ 測驗日期：11/12/2026</div>
           </div>
         </div>
@@ -3232,6 +3232,14 @@
       else if (ui.tab === 'mock') root.innerHTML = renderMock();
       else if (ui.tab === 'mistakes') root.innerHTML = renderMistakes();
     }
+
+    window.safeBack = function() {
+      if (document.referrer && document.referrer.startsWith(window.location.origin) && window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = '../';
+      }
+    };
 
     // Boot
     initGameLevel();

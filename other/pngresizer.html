@@ -2,7 +2,9 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="apple-touch-icon" href="../icons/pngresizer.png" />
   <title>本機 PNG 縮小與增晰工具</title>
   <!-- 第三方 JS：Pica (高品質縮放與銳化)、Pako (UPNG 壓縮依賴) & UPNG (本機 PNG 智能壓縮) -->
   <script src="https://cdn.jsdelivr.net/npm/pica@9.0.1/dist/pica.min.js"></script>
@@ -278,7 +280,11 @@
   <script>
     // 防跳出外部網站的安全返回機制
     window.safeBack = function() {
-      if (document.referrer && document.referrer.startsWith(window.location.origin)) { history.back(); }
+      if (document.referrer && document.referrer.startsWith(window.location.origin) && window.history.length > 1) {
+        history.back();
+      } else {
+        window.location.href = '../';
+      }
     };
 
     const fileInput = document.getElementById('fileInput');
@@ -303,10 +309,14 @@
     const downloadBtn = document.getElementById('downloadBtn');
 
     let originalImg = null;
+    let cachedSrcCanvas = null;
     let originalFile = null;
     let currentBlob = null;
     let currentPreviewUrl = null;
     let debounceTimer = null;
+    let renderId = 0;
+    let lastOutW = 0;
+    let lastOutH = 0;
 
     const picaInstance = window.pica ? window.pica() : null;
 
@@ -342,6 +352,15 @@
         const img = new Image();
         img.onload = () => {
           originalImg = img;
+          if (cachedSrcCanvas) {
+            cachedSrcCanvas.width = 0;
+            cachedSrcCanvas.height = 0;
+          }
+          cachedSrcCanvas = document.createElement('canvas');
+          cachedSrcCanvas.width = img.width;
+          cachedSrcCanvas.height = img.height;
+          cachedSrcCanvas.getContext('2d').drawImage(img, 0, 0);
+
           origInfo.textContent = `${img.width}×${img.height} (${formatBytes(file.size)})`;
           editorSection.classList.remove('hidden');
           resultSection.classList.remove('hidden');
@@ -350,6 +369,7 @@
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
+      fileInput.value = '';
     }
 
     // 預設按鈕點擊
@@ -423,18 +443,14 @@
     }
 
     async function processImage() {
+      if (!cachedSrcCanvas || !originalImg) return;
+      const myRenderId = ++renderId;
+      const destCanvas = document.createElement('canvas');
       try {
         const { width, height } = calcTargetDimensions(originalImg.width, originalImg.height);
         dimBadge.textContent = `${width} × ${height} px`;
 
-        // 建立來源 Canvas
-        const srcCanvas = document.createElement('canvas');
-        srcCanvas.width = originalImg.width;
-        srcCanvas.height = originalImg.height;
-        srcCanvas.getContext('2d').drawImage(originalImg, 0, 0);
-
         // 建立目標 Canvas（啟用 willReadFrequently 加速頻繁讀取並消除瀏覽器警告）
-        const destCanvas = document.createElement('canvas');
         destCanvas.width = width;
         destCanvas.height = height;
         const ctx = destCanvas.getContext('2d', { willReadFrequently: true });
@@ -443,7 +459,7 @@
 
         // 1. 縮放與銳化
         if (picaInstance) {
-          await picaInstance.resize(srcCanvas, destCanvas, {
+          await picaInstance.resize(cachedSrcCanvas, destCanvas, {
             unsharpAmount: sharpAmount,
             unsharpRadius: 0.6,
             unsharpThreshold: 2
@@ -451,8 +467,9 @@
         } else {
           ctx.imageSmoothingEnabled = true;
           ctx.imageSmoothingQuality = 'high';
-          ctx.drawImage(srcCanvas, 0, 0, width, height);
+          ctx.drawImage(cachedSrcCanvas, 0, 0, width, height);
         }
+        if (myRenderId !== renderId) return;
 
         // 2. 像素濾鏡處理 (淨白增晰 & 色彩模式)
         const imgData = ctx.getImageData(0, 0, width, height);
@@ -508,7 +525,10 @@
         if (!blob) {
           blob = await new Promise(resolve => destCanvas.toBlob(resolve, 'image/png'));
         }
+        if (myRenderId !== renderId || !blob) return;
 
+        lastOutW = width;
+        lastOutH = height;
         currentBlob = blob;
         if (currentPreviewUrl) URL.revokeObjectURL(currentPreviewUrl);
         currentPreviewUrl = URL.createObjectURL(blob);
@@ -519,18 +539,35 @@
         outInfo.textContent = `${formatBytes(blob.size)} (${diffText})`;
         downloadBtn.disabled = false;
       } catch (err) {
+        if (myRenderId !== renderId) return;
         outInfo.textContent = '處理失敗';
         alert(`圖片處理發生錯誤：${err.message}`);
+      } finally {
+        destCanvas.width = 0;
+        destCanvas.height = 0;
       }
     }
 
-    // 下載檔案
-    downloadBtn.addEventListener('click', () => {
+    // 分享或下載檔案
+    downloadBtn.addEventListener('click', async () => {
       if (!currentBlob || !originalFile) return;
       const baseName = originalFile.name.replace(/\.[^/.]+$/, '');
+      const dimsLabel = (lastOutW && lastOutH) ? `${lastOutW}x${lastOutH}` : `${targetPxInput.value}px`;
+      const filename = `${baseName}_${dimsLabel}.png`;
+
+      const file = new File([currentBlob], filename, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: filename });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
       const a = document.createElement('a');
       a.href = currentPreviewUrl;
-      a.download = `${baseName}_${targetPxInput.value}px.png`;
+      a.download = filename;
       a.click();
     });
   </script>

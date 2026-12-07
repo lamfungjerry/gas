@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="PDF 轉 PNG">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="../icons/pdftopng.png">
 
   <!-- 引入 Mozilla PDF.js 插件 (已移除 JSZip) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
@@ -282,7 +282,7 @@
       </div>
 
       <div class="preview-box">
-        <img id="pagePreviewImg" src="" alt="PDF 頁面預覽" />
+        <img id="pagePreviewImg" alt="PDF 頁面預覽" />
       </div>
 
       <div class="action-bar">
@@ -296,8 +296,10 @@
   <script>
     // 同源安全返回
     function safeBack() {
-      if (document.referrer && document.referrer.startsWith(window.location.origin)) {
+      if (document.referrer && document.referrer.startsWith(window.location.origin) && window.history.length > 1) {
         history.back();
+      } else {
+        window.location.href = '../';
       }
     }
 
@@ -322,7 +324,32 @@
     let currentPageNum = 1;
     let currentFileName = 'document';
     let currentBlob = null;
-    let pageBlobCache = {}; // 記憶體暫存已繪製的 Blob，切換頁面秒開
+    let pageBlobCache = new Map(); // 最多暫存 5 頁以控制記憶體用量
+    let previewObjectUrl = '';
+    let renderToken = 0;
+
+    function setPreviewBlob(blob) {
+      if (previewObjectUrl) {
+        URL.revokeObjectURL(previewObjectUrl);
+        previewObjectUrl = '';
+      }
+      currentBlob = blob;
+      if (blob) {
+        previewObjectUrl = URL.createObjectURL(blob);
+        pagePreviewImg.src = previewObjectUrl;
+      } else {
+        pagePreviewImg.removeAttribute('src');
+      }
+    }
+
+    function cachePageBlob(num, blob) {
+      if (pageBlobCache.has(num)) pageBlobCache.delete(num);
+      pageBlobCache.set(num, blob);
+      while (pageBlobCache.size > 5) {
+        const oldestKey = pageBlobCache.keys().next().value;
+        pageBlobCache.delete(oldestKey);
+      }
+    }
 
     // iPhone 原生分享/儲存邏輯 (直接呼叫系統選單存入相簿)
     async function saveCurrentPageToDevice() {
@@ -361,6 +388,7 @@
     // 渲染指定頁面
     async function renderPage(num) {
       if (!pdfDoc || num < 1 || num > totalPages) return;
+      const token = ++renderToken;
 
       currentPageNum = num;
       pageSelect.value = num;
@@ -369,22 +397,23 @@
       savePageBtn.disabled = true;
 
       // 若暫存已有，直接呈現
-      if (pageBlobCache[num]) {
-        currentBlob = pageBlobCache[num];
-        pagePreviewImg.src = URL.createObjectURL(currentBlob);
+      if (pageBlobCache.has(num)) {
+        setPreviewBlob(pageBlobCache.get(num));
         statusText.textContent = `第 ${num} / ${totalPages} 頁`;
         savePageBtn.disabled = false;
         return;
       }
 
       statusText.textContent = `正在載入第 ${num} 頁...`;
+      let page = null;
+      const canvas = document.createElement('canvas');
 
       try {
-        const page = await pdfDoc.getPage(num);
+        page = await pdfDoc.getPage(num);
+        if (token !== renderToken) return;
         const scale = parseFloat(scaleSelect.value);
         const viewport = page.getViewport({ scale: scale });
 
-        const canvas = document.createElement('canvas');
         const context = canvas.getContext('2d');
         canvas.height = viewport.height;
         canvas.width = viewport.width;
@@ -393,17 +422,24 @@
           canvasContext: context,
           viewport: viewport
         }).promise;
+        if (token !== renderToken) return;
 
         const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-        pageBlobCache[num] = blob;
-        currentBlob = blob;
+        if (!blob) throw new Error('PNG 編碼失敗');
+        if (token !== renderToken) return;
 
-        pagePreviewImg.src = URL.createObjectURL(blob);
+        cachePageBlob(num, blob);
+        setPreviewBlob(blob);
         statusText.textContent = `第 ${num} / ${totalPages} 頁`;
         savePageBtn.disabled = false;
       } catch (err) {
+        if (token !== renderToken) return;
         console.error(err);
         statusText.textContent = `第 ${num} 頁載入失敗`;
+      } finally {
+        canvas.width = 0;
+        canvas.height = 0;
+        if (page && typeof page.cleanup === 'function') page.cleanup();
       }
     }
 
@@ -412,9 +448,15 @@
       const file = e.target.files[0];
       if (!file) return;
 
+      renderToken++;
+      if (pdfDoc) {
+        try { await pdfDoc.destroy(); } catch (_) {}
+        pdfDoc = null;
+      }
       currentFileName = file.name.replace(/\.[^/.]+$/, "");
       fileNameDisplay.textContent = `已選擇：${file.name}`;
-      pageBlobCache = {};
+      pageBlobCache.clear();
+      setPreviewBlob(null);
       viewerCard.style.display = 'none';
       statusText.textContent = '讀取 PDF 檔案中...';
 
@@ -440,13 +482,15 @@
       } catch (err) {
         console.error(err);
         statusText.textContent = '讀取失敗：' + (err.message || '檔案格式錯誤');
+      } finally {
+        e.target.value = '';
       }
     });
 
     // 解析度變更時清除快取並重繪當前頁
     scaleSelect.addEventListener('change', () => {
       if (pdfDoc) {
-        pageBlobCache = {};
+        pageBlobCache.clear();
         renderPage(currentPageNum);
       }
     });

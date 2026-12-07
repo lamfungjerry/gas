@@ -101,6 +101,8 @@
       width: 100%;
       max-width: 84px;
       cursor: pointer;
+      text-decoration: none;
+      color: inherit;
     }
 
     .app-icon {
@@ -174,12 +176,161 @@
       background: #ffffff;
       transform: scale(1.2);
     }
+
+    /* 家庭 PIN 浮動膠囊與設定視窗 */
+    .pin-fab {
+      position: fixed;
+      right: calc(env(safe-area-inset-right) + 14px);
+      bottom: calc(env(safe-area-inset-bottom) + 12px);
+      z-index: 30;
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .pin-fab.unlocked {
+      border-color: rgba(52, 211, 153, 0.5);
+      background: rgba(6, 78, 59, 0.58);
+      color: #d1fae5;
+    }
+
+    .pin-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .pin-modal-backdrop.open {
+      display: flex;
+    }
+
+    .pin-modal-card {
+      width: 100%;
+      max-width: 340px;
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px;
+      padding: 20px;
+      color: #f8fafc;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .pin-modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .pin-modal-desc {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .pin-input {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: #ffffff;
+      font-size: 16px;
+      letter-spacing: 2px;
+      text-align: center;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .pin-status {
+      min-height: 18px;
+      font-size: 12px;
+      color: #fda4af;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .pin-status.ok {
+      color: #6ee7b7;
+    }
+
+    .pin-status.warn {
+      color: #fcd34d;
+    }
+
+    .pin-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pin-btn {
+      flex: 1;
+      min-width: 80px;
+      appearance: none;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .pin-btn-primary {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+
+    .pin-btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f1f5f9;
+    }
+
+    .pin-btn-danger {
+      flex: 1 0 100%;
+      background: rgba(244, 63, 94, 0.18);
+      color: #fecdd3;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+    }
   </style>
 </head>
 <body>
 
   <main id="pagesViewport" class="pages-viewport"></main>
   <div id="pageDots" class="page-dots"></div>
+  <button type="button" id="pinFab" class="pin-fab" onclick="openPinModal()">🔑 家庭 PIN</button>
+
+  <div id="pinModalBackdrop" class="pin-modal-backdrop" onclick="if(event.target===this) closePinModal()">
+    <div class="pin-modal-card" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+      <div class="pin-modal-title" id="pinModalTitle">🔑 家庭 GAS 共用 PIN</div>
+      <div class="pin-modal-desc">輸入一次即儲存在本機瀏覽器，自動共用解鎖單字、英語讀默與長篇默書後端（不會放在網址列）。</div>
+      <input type="password" id="pinInput" class="pin-input" inputmode="numeric" autocomplete="current-password" placeholder="輸入家庭 PIN" onkeydown="if(event.key==='Enter') verifyAndSavePin()">
+      <div id="pinStatus" class="pin-status"></div>
+      <div class="pin-actions">
+        <button type="button" class="pin-btn pin-btn-secondary" onclick="closePinModal()">取消</button>
+        <button type="button" id="pinVerifyBtn" class="pin-btn pin-btn-primary" onclick="verifyAndSavePin()">驗證並儲存</button>
+        <button type="button" id="pinClearBtn" class="pin-btn pin-btn-danger" style="display:none;" onclick="clearStoredPin()">清除本機 PIN / 鎖定</button>
+      </div>
+    </div>
+  </div>
 
   <script src="apps.js"></script>
 
@@ -202,14 +353,11 @@
     }
 
     function createAppElement(app, localRow, col) {
-      const item = document.createElement('div');
+      const item = document.createElement('a');
       item.className = 'app-item';
+      item.href = app.url;
       item.style.gridRow = localRow;
       item.style.gridColumn = col;
-
-      item.addEventListener('click', () => {
-        window.location.href = app.url;
-      });
 
       const iconBox = document.createElement('div');
       iconBox.className = 'app-icon';
@@ -317,7 +465,107 @@
       }
     }
 
+    const FAMILY_PIN_STORAGE_KEY = 'family_gas_pin_v1';
+    const PIN_VERIFY_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwQ0JpHtO3WAVU-RIQjPST8lu87dqCVllXLGC5AU4ILfgJB23M5K8yyLh2AqwIz3GW5/exec';
+
+    function updatePinFab() {
+      const fab = document.getElementById('pinFab');
+      const clearBtn = document.getElementById('pinClearBtn');
+      const hasPin = Boolean(localStorage.getItem(FAMILY_PIN_STORAGE_KEY));
+      if (hasPin) {
+        fab.textContent = '🔓 已解鎖';
+        fab.classList.add('unlocked');
+        clearBtn.style.display = 'block';
+      } else {
+        fab.textContent = '🔑 家庭 PIN';
+        fab.classList.remove('unlocked');
+        clearBtn.style.display = 'none';
+      }
+    }
+
+    function openPinModal() {
+      updatePinFab();
+      const input = document.getElementById('pinInput');
+      const status = document.getElementById('pinStatus');
+      input.value = '';
+      status.className = 'pin-status';
+      status.textContent = localStorage.getItem(FAMILY_PIN_STORAGE_KEY)
+        ? '目前本機已儲存家庭 PIN，可輸入新 PIN 更新或清除。'
+        : '';
+      document.getElementById('pinModalBackdrop').classList.add('open');
+      setTimeout(() => input.focus(), 60);
+    }
+
+    function closePinModal() {
+      document.getElementById('pinModalBackdrop').classList.remove('open');
+    }
+
+    function clearStoredPin() {
+      localStorage.removeItem(FAMILY_PIN_STORAGE_KEY);
+      updatePinFab();
+      const status = document.getElementById('pinStatus');
+      status.className = 'pin-status ok';
+      status.textContent = '已清除本機儲存的 PIN。';
+      setTimeout(closePinModal, 500);
+    }
+
+    async function verifyAndSavePin() {
+      const input = document.getElementById('pinInput');
+      const status = document.getElementById('pinStatus');
+      const btn = document.getElementById('pinVerifyBtn');
+      const pin = input.value.trim();
+      if (!pin) {
+        status.className = 'pin-status';
+        status.textContent = '請先輸入 PIN。';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = '驗證中...';
+      status.className = 'pin-status';
+      status.textContent = '';
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 20000);
+      try {
+        const res = await fetch(PIN_VERIFY_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'verifyAppPin', pin }),
+          signal: controller.signal
+        });
+        const data = await res.json();
+        if (data && data.valid === true) {
+          if (data.configured === false) {
+            status.className = 'pin-status warn';
+            status.textContent = '後端尚未設定 APP_PIN（目前為開放模式），請先在 GAS 指令碼屬性加入 APP_PIN。';
+          } else {
+            localStorage.setItem(FAMILY_PIN_STORAGE_KEY, pin);
+            updatePinFab();
+            status.className = 'pin-status ok';
+            status.textContent = '驗證成功，已儲存共用 PIN！';
+            setTimeout(closePinModal, 500);
+          }
+        } else if (data && data.lockedOut) {
+          status.className = 'pin-status';
+          status.textContent = `錯誤次數過多，請於 ${data.remainSec || 60} 秒後再試。`;
+        } else {
+          const left = typeof data.remainingAttempts === 'number' ? `（尚餘 ${data.remainingAttempts} 次）` : '';
+          status.className = 'pin-status';
+          status.textContent = `PIN 不正確${left}。`;
+        }
+      } catch (err) {
+        status.className = 'pin-status';
+        status.textContent = err.name === 'AbortError' ? '連線逾時，請稍後再試。' : `驗證失敗：${err.message}`;
+      } finally {
+        clearTimeout(timer);
+        btn.disabled = false;
+        btn.textContent = '驗證並儲存';
+      }
+    }
+
     renderApps();
+    updatePinFab();
   </script>
 </body>
 </html>

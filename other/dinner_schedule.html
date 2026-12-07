@@ -2,7 +2,9 @@
 <html lang="zh-HK">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="apple-touch-icon" href="../icons/dinner_schedule.png">
   <title>減脂一煲熟晚餐時間表 & 智能助手</title>
   <style>
     :root {
@@ -49,6 +51,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      cursor: pointer;
     }
 
     header p {
@@ -569,8 +572,42 @@
   <script>
     let mode = 'fast';
     let timerInterval = null;
-    let seconds = 0;
+    let elapsedMs = 0;
+    let startTime = 0;
     let isRunning = false;
+    let wakeLockSentinel = null;
+
+    async function acquireWakeLock() {
+      if (!('wakeLock' in navigator)) return;
+      try {
+        wakeLockSentinel = await navigator.wakeLock.request('screen');
+      } catch (_) {}
+    }
+
+    function releaseWakeLock() {
+      if (wakeLockSentinel) {
+        wakeLockSentinel.release().catch(() => {});
+        wakeLockSentinel = null;
+      }
+    }
+
+    function getTotalElapsedMs() {
+      return isRunning ? elapsedMs + (Date.now() - startTime) : elapsedMs;
+    }
+
+    function renderTimer() {
+      const totalSeconds = Math.floor(getTotalElapsedMs() / 1000);
+      const mins = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+      const secs = String(totalSeconds % 60).padStart(2, '0');
+      document.getElementById('timer').textContent = `${mins}:${secs}`;
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        renderTimer();
+        if (isRunning) acquireWakeLock();
+      }
+    });
 
     function switchMode(newMode) {
       mode = newMode;
@@ -584,31 +621,39 @@
     function toggleTimer() {
       const btn = document.getElementById('start-btn');
       if (isRunning) {
+        elapsedMs += Date.now() - startTime;
         clearInterval(timerInterval);
+        timerInterval = null;
+        isRunning = false;
+        renderTimer();
+        releaseWakeLock();
         btn.textContent = '繼續計時';
         btn.style.background = '#f59e0b';
-        isRunning = false;
+        btn.style.color = '#0f172a';
       } else {
-        timerInterval = setInterval(() => {
-          seconds++;
-          const mins = String(Math.floor(seconds / 60)).padStart(2, '0');
-          const secs = String(seconds % 60).padStart(2, '0');
-          document.getElementById('timer').textContent = `${mins}:${secs}`;
-        }, 1000);
+        startTime = Date.now();
+        isRunning = true;
+        renderTimer();
+        timerInterval = setInterval(renderTimer, 250);
+        acquireWakeLock();
         btn.textContent = '暫停';
         btn.style.background = '#ef4444';
-        isRunning = true;
+        btn.style.color = '#ffffff';
       }
     }
 
     function resetTimer() {
       clearInterval(timerInterval);
-      seconds = 0;
+      timerInterval = null;
+      elapsedMs = 0;
+      startTime = 0;
       isRunning = false;
+      releaseWakeLock();
       document.getElementById('timer').textContent = '00:00';
       const btn = document.getElementById('start-btn');
       btn.textContent = '開始煮食';
       btn.style.background = 'var(--primary)';
+      btn.style.color = '#0f172a';
     }
 
     function toggleStep(card) {
@@ -617,8 +662,10 @@
 
     function safeBack() {
       // 檢查上一頁是否屬於同一個網站
-      if (document.referrer && document.referrer.startsWith(window.location.origin)) {
+      if (document.referrer && document.referrer.startsWith(window.location.origin) && window.history.length > 1) {
         history.back();
+      } else {
+        window.location.href = '../';
       }
     }
   </script>

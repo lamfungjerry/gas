@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="apple-touch-icon" href="../icons/macau-cmm.png" />
   <title>協和澳門醫學中心｜院感筆試練習</title>
   <style>
     :root {
@@ -646,7 +648,7 @@
   <header>
     <div class="wrap htop">
       <div>
-        <h1 id="app-title">載入中...</h1>
+        <h1 id="app-title" onclick="window.safeBack()" style="cursor:pointer;" title="返回主頁">載入中...</h1>
         <p id="app-subtitle"></p>
       </div>
       <button id="btn-home-top" class="btn btn-sm hidden" type="button">返回首頁</button>
@@ -816,17 +818,33 @@
   </main>
 
   <script>
+    window.safeBack = function () {
+      if (document.referrer && document.referrer.startsWith(window.location.origin) && window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = "../";
+      }
+    };
     window.showFatalConfigError = function (s, k, h) {
       if (document.getElementById("fatal-alert")) return;
+      var escFatal = function (v) {
+        return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c];
+        });
+      };
       var d = document.createElement("div");
       d.id = "fatal-alert";
       d.style.cssText =
         "position:fixed;inset:0;z-index:999999;background:#b91c1c;color:#fff;" +
         "padding:24px;font-family:system-ui,sans-serif;overflow:auto";
       d.innerHTML =
-        "<h2 style='margin:0 0 12px'>設定讀取失敗 (" + s + ")</h2>" +
-        "<p><strong>缺失參數：</strong><code>" + k + "</code></p>" +
-        "<p><strong>修正位置：</strong>" + h + "</p>";
+        "<h2 style='margin:0 0 12px'>設定讀取失敗 (" + escFatal(s) + ")</h2>" +
+        "<p><strong>缺失參數：</strong><code>" + escFatal(k) + "</code></p>" +
+        "<p><strong>修正位置：</strong>" + escFatal(h) + "</p>" +
+        "<div style='margin-top:16px;display:flex;gap:10px'>" +
+        "<button type='button' onclick='location.reload()' style='padding:8px 14px;border:none;border-radius:8px;background:#fff;color:#b91c1c;font-weight:700;cursor:pointer'>重新載入</button>" +
+        "<button type='button' onclick='document.getElementById(\"fatal-alert\")?.remove()' style='padding:8px 14px;border:1px solid rgba(255,255,255,0.6);border-radius:8px;background:transparent;color:#fff;cursor:pointer'>關閉提示</button>" +
+        "</div>";
       document.body.prepend(d);
     };
     window.addEventListener("error", function (e) {
@@ -909,6 +927,18 @@
         }
       });
 
+      const showErr = (t, d, h) => {
+        const errBox = $("err-box");
+        if (!errBox) return;
+        errBox.innerHTML = `<div class="err-box"><h3>⚠️ ${esc(t)}</h3><p><strong>原因：</strong><code>${esc(d)}</code></p><p><strong>處理：</strong>${esc(h)}</p></div>`;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      const clrErr = () => {
+        const errBox = $("err-box");
+        if (errBox) errBox.innerHTML = "";
+      };
+
       function persistAllState() {
         try {
           localStorage.setItem(STORE_KEY, JSON.stringify(recMap));
@@ -928,15 +958,6 @@
       let idx = 0;
       let sel = [];
 
-      const showErr = (t, d, h) => {
-        $("err-box").innerHTML = `<div class="err-box"><h3>⚠️ ${esc(t)}</h3><p><strong>原因：</strong><code>${esc(d)}</code></p><p><strong>處理：</strong>${esc(h)}</p></div>`;
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      };
-
-      const clrErr = () => {
-        $("err-box").innerHTML = "";
-      };
-
       const view = (v) => {
         $("v-dash").classList.toggle("hidden", v !== "dash");
         $("v-load").classList.toggle("hidden", v !== "load");
@@ -950,28 +971,37 @@
         return new URL(cleanRel, window.location.href).toString();
       }
 
+      const inflightLoads = {};
       async function loadCat(c) {
         if (Array.isArray(cache[c.id])) return cache[c.id];
-        const targetUrl = resolveDataUrl(c.jsonPath);
-        const res = await fetch(targetUrl, { cache: CACHE_MODE });
-        if (!res.ok) throw new Error(`HTTP ${res.status} (${targetUrl})`);
-        const rawText = await res.text();
-        let j;
-        try {
-          j = JSON.parse(rawText);
-        } catch (parseErr) {
-          throw new Error(`JSON 格式解析錯誤 (${c.jsonPath})：${parseErr.message}`);
-        }
-        const arr = Array.isArray(j) ? j : j && j.questions;
-        if (!Array.isArray(arr) || !arr.length) throw new Error(`題庫陣列為空 (${c.jsonPath})`);
-        arr.forEach((q, qIdx) => {
-          if (!q || !q.id || !q.type || !q.question) {
-            throw new Error(`${c.jsonPath} 第 ${qIdx + 1} 題缺少必要欄位 (id/type/question)`);
+        if (inflightLoads[c.id]) return inflightLoads[c.id];
+        inflightLoads[c.id] = (async () => {
+          const targetUrl = resolveDataUrl(c.jsonPath);
+          const res = await fetch(targetUrl, { cache: CACHE_MODE });
+          if (!res.ok) throw new Error(`HTTP ${res.status} (${targetUrl})`);
+          const rawText = await res.text();
+          let j;
+          try {
+            j = JSON.parse(rawText);
+          } catch (parseErr) {
+            throw new Error(`JSON 格式解析錯誤 (${c.jsonPath})：${parseErr.message}`);
           }
-          q._cid = c.id;
-        });
-        cache[c.id] = arr;
-        return arr;
+          const arr = Array.isArray(j) ? j : j && j.questions;
+          if (!Array.isArray(arr) || !arr.length) throw new Error(`題庫陣列為空 (${c.jsonPath})`);
+          arr.forEach((q, qIdx) => {
+            if (!q || !q.id || !q.type || !q.question) {
+              throw new Error(`${c.jsonPath} 第 ${qIdx + 1} 題缺少必要欄位 (id/type/question)`);
+            }
+            q._cid = c.id;
+          });
+          cache[c.id] = arr;
+          return arr;
+        })();
+        try {
+          return await inflightLoads[c.id];
+        } finally {
+          delete inflightLoads[c.id];
+        }
       }
 
       function catStat(c) {
@@ -1456,16 +1486,18 @@
           lk.classList.add("hidden");
         }
 
-        const curV = q.type === "fill" ? $("f-in").value.trim() : q.type === "short" || q.type === "long" ? $("t-in").value.trim() : ua;
+        const readCurVal = () => (q.type === "fill" ? $("f-in").value.trim() : q.type === "short" || q.type === "long" ? $("t-in").value.trim() : ua);
         $("s-bar").innerHTML = `
           <button class="btn btn-ok btn-sm" id="b-mok" type="button">✅ 答對（計入答對）</button>
           <button class="btn btn-err btn-sm" id="b-merr" type="button">❌ 答錯（計入錯題與永久紀錄）</button>
         `;
         $("b-mok").addEventListener("click", () => {
+          const curV = readCurVal();
           setRec(q, "correct", curV);
           showAns(q, "correct", curV);
         });
         $("b-merr").addEventListener("click", () => {
+          const curV = readCurVal();
           setRec(q, "wrong", curV);
           showAns(q, "wrong", curV);
         });
@@ -1497,7 +1529,7 @@
         a.href = u;
         a.download = `ipc_progress_${new Date().toISOString().slice(0, 10)}.json`;
         a.click();
-        URL.revokeObjectURL(u);
+        setTimeout(() => URL.revokeObjectURL(u), 1000);
       });
 
       $("btn-imp").addEventListener("click", () => $("file-imp").click());
@@ -1508,6 +1540,13 @@
         rd.onload = (ev) => {
           try {
             const p = JSON.parse(ev.target.result);
+            const isPlainObj = (v) => Boolean(v && typeof v === "object" && !Array.isArray(v));
+            if (!isPlainObj(p) || (!("records" in p) && !("everWrong" in p) && !("lastPos" in p))) {
+              throw new Error("備份檔缺少必要欄位 (records / everWrong / lastPos)");
+            }
+            if (p.records !== undefined && !isPlainObj(p.records)) throw new Error("records 格式無效");
+            if (p.everWrong !== undefined && !isPlainObj(p.everWrong)) throw new Error("everWrong 格式無效");
+            if (p.lastPos !== undefined && !isPlainObj(p.lastPos)) throw new Error("lastPos 格式無效");
             recMap = Object.assign({}, recMap, p.records || {});
             everWrongMap = Object.assign({}, everWrongMap, p.everWrong || {});
             lastPosMap = Object.assign({}, lastPosMap, p.lastPos || {});

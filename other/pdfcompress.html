@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="PDF 壓縮">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="../icons/pdfcompress.png">
 
   <!-- 第三方插件 -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
@@ -534,22 +534,12 @@
 
   <script>
     function safeBack() {
-      if (document.referrer && document.referrer.startsWith(window.location.origin)) {
+      if (document.referrer && document.referrer.startsWith(window.location.origin) && window.history.length > 1) {
         history.back();
+      } else {
+        window.location.href = '../';
       }
     }
-
-    let lastTouchTime = 0;
-    document.addEventListener('touchend', (e) => {
-      const now = Date.now();
-      if (e.target.closest('button, .chip, .step-btn, .opt-chip, h1')) {
-        if (now - lastTouchTime <= 300) {
-          e.preventDefault();
-          e.target.click();
-        }
-      }
-      lastTouchTime = now;
-    }, { passive: false });
 
     pdfjsLib.GlobalWorkerOptions.workerSrc = 
       'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
@@ -615,7 +605,11 @@
       autoTuneScale();
     });
 
-    [a4Toggle, grayToggle, contrastToggle].forEach(toggle => {
+    a4Toggle.addEventListener('change', () => {
+      if (loadedPdfDoc) autoTuneScale();
+    });
+
+    [grayToggle, contrastToggle].forEach(toggle => {
       toggle.addEventListener('change', () => {
         if (loadedPdfDoc) {
           calibrateSamplePage(loadedPdfDoc).then(() => autoTuneScale());
@@ -627,6 +621,10 @@
       const file = e.target.files[0];
       if (!file) return;
 
+      if (loadedPdfDoc) {
+        try { await loadedPdfDoc.destroy(); } catch (_) {}
+        loadedPdfDoc = null;
+      }
       currentFile = file;
       originalFileSizeMB = (file.size / (1024 * 1024)).toFixed(2);
       outputFilename = file.name.replace(/\.[^/.]+$/, "") + '_ultra.pdf';
@@ -677,28 +675,31 @@
 
     async function calibrateSamplePage(pdfDoc) {
       const page = await pdfDoc.getPage(1);
-      const vp1 = page.getViewport({ scale: 1.0 });
-      nativePtW = Math.round(vp1.width);
-      nativePtH = Math.round(vp1.height);
-
-      const nativeArea = Math.max(nativePtW * nativePtH, 100000);
-      sampleBaseScale = Math.min(Math.max(Math.sqrt(TARGET_PAGE_PIXELS / nativeArea), 0.8), 2.5);
-      sampleBaseScale = Math.round(sampleBaseScale * 10) / 10;
-
-      const vp = page.getViewport({ scale: sampleBaseScale });
       const canvas = document.createElement('canvas');
-      canvas.width = vp.width;
-      canvas.height = vp.height;
-      const ctx = canvas.getContext('2d');
+      try {
+        const vp1 = page.getViewport({ scale: 1.0 });
+        nativePtW = Math.round(vp1.width);
+        nativePtH = Math.round(vp1.height);
 
-      applyCanvasFilters(ctx);
+        const nativeArea = Math.max(nativePtW * nativePtH, 100000);
+        sampleBaseScale = Math.min(Math.max(Math.sqrt(TARGET_PAGE_PIXELS / nativeArea), 0.8), 2.5);
+        sampleBaseScale = Math.round(sampleBaseScale * 10) / 10;
 
-      await page.render({ canvasContext: ctx, viewport: vp, intent: 'print' }).promise;
-      const sampleUrl = canvas.toDataURL('image/jpeg', 0.95);
-      sampleBaseBytes = Math.round((sampleUrl.length - 23) * 0.75);
+        const vp = page.getViewport({ scale: sampleBaseScale });
+        canvas.width = vp.width;
+        canvas.height = vp.height;
+        const ctx = canvas.getContext('2d');
 
-      canvas.width = 0;
-      canvas.height = 0;
+        applyCanvasFilters(ctx);
+
+        await page.render({ canvasContext: ctx, viewport: vp, intent: 'print' }).promise;
+        const sampleUrl = canvas.toDataURL('image/jpeg', 0.95);
+        sampleBaseBytes = Math.round((sampleUrl.length - 23) * 0.75);
+      } finally {
+        canvas.width = 0;
+        canvas.height = 0;
+        if (typeof page.cleanup === 'function') page.cleanup();
+      }
     }
 
     function applyCanvasFilters(ctx) {
@@ -711,10 +712,10 @@
     function autoTuneScale() {
       if (!loadedPdfDoc || sampleBaseBytes === 0) return;
 
-      const targetMB = parseFloat(targetSizeInput.value) || 2;
+      const targetMB = Math.max(0.2, parseFloat(targetSizeInput.value) || 2);
       const targetBytes = targetMB * 1024 * 1024;
       const pdfOverhead = 35 * 1024;
-      const availableBytes = targetBytes - pdfOverhead;
+      const availableBytes = Math.max(targetBytes - pdfOverhead, 40 * 1024);
       const perPageBudget = (availableBytes / totalPagesCount) * 0.93;
 
       const userQuality = parseInt(qualitySlider.value, 10);
@@ -783,7 +784,7 @@
     function updateEstimate() {
       const scale = parseFloat(scaleSlider.value);
       const quality = parseInt(qualitySlider.value, 10);
-      const targetMB = parseFloat(targetSizeInput.value) || 2;
+      const targetMB = Math.max(0.2, parseFloat(targetSizeInput.value) || 2);
 
       const qFactor = quality === 100 ? 1.4 : Math.pow(quality / 95, 1.5);
       const estPageBytes = sampleBaseBytes * Math.pow(scale / sampleBaseScale, 2) * qFactor;
@@ -959,7 +960,7 @@
 
       const userScale = parseFloat(scaleSlider.value);
       const userQuality = parseInt(qualitySlider.value, 10) / 100;
-      const targetMB = parseFloat(targetSizeInput.value) || 2;
+      const targetMB = Math.max(0.2, parseFloat(targetSizeInput.value) || 2);
       const targetTotalBytes = targetMB * 1024 * 1024;
       const pdfOverheadBytes = 35 * 1024;
       const netBudget = Math.max((targetTotalBytes - pdfOverheadBytes) * 0.96, 60 * 1024);
@@ -977,13 +978,18 @@
 
         for (let pageNum = 1; pageNum <= totalPagesCount; pageNum++) {
           const remainingPages = totalPagesCount - pageNum + 1;
-          const pageBudget = (netBudget - usedBytes) / remainingPages;
+          const pageBudget = Math.max((netBudget - usedBytes) / remainingPages, 15 * 1024);
 
           statusText.textContent = `處理第 ${pageNum} / ${totalPagesCount} 頁...`;
           progressBarFill.style.width = `${Math.round(((pageNum - 1) / totalPagesCount) * 100)}%`;
 
           const page = await loadedPdfDoc.getPage(pageNum);
-          const encoded = await encodePageAdaptive(page, pageBudget, userScale, userQuality);
+          let encoded;
+          try {
+            encoded = await encodePageAdaptive(page, pageBudget, userScale, userQuality);
+          } finally {
+            if (typeof page.cleanup === 'function') page.cleanup();
+          }
 
           pageDetails.push({
             page: pageNum,
@@ -1005,7 +1011,7 @@
             doc.addPage([encoded.targetPtW, encoded.targetPtH], orientation);
           }
 
-          doc.addImage(encoded.dataUrl, 'JPEG', 0, 0, encoded.targetPtW, encoded.targetPtH, undefined, 'SLOW');
+          doc.addImage(encoded.dataUrl, 'JPEG', 0, 0, encoded.targetPtW, encoded.targetPtH, undefined, 'FAST');
 
           await new Promise(r => setTimeout(r, 40));
         }

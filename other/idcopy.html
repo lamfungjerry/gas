@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="apple-touch-icon" href="../icons/idcopy.png">
   <title>證件影印工具</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
@@ -21,6 +23,7 @@
     * { 
       box-sizing: border-box; 
       -webkit-tap-highlight-color: transparent; 
+      touch-action: manipulation;
       margin: 0; 
       padding: 0;
       touch-action: manipulation;
@@ -324,19 +327,11 @@
   </div>
 
   <script>
-    // 徹底禁用 iOS 雙擊縮放
-    let lastTouchEnd = 0;
-    document.addEventListener('touchend', function (e) {
-      const now = Date.now();
-      if (now - lastTouchEnd <= 300) {
-        e.preventDefault();
-      }
-      lastTouchEnd = now;
-    }, { passive: false });
-
     function safeBack() {
-      if (document.referrer && document.referrer.startsWith(window.location.origin)) {
+      if (document.referrer && document.referrer.startsWith(window.location.origin) && window.history.length > 1) {
         history.back();
+      } else {
+        window.location.href = '../';
       }
     }
 
@@ -418,8 +413,11 @@
         return;
       }
       if (data.front.img && data.back.img) {
-        const est = estMB;
-        btn.innerText = `產生 A4 PDF (預計 ~${est})`;
+        if (estMB !== undefined) {
+          btn.innerText = `產生 A4 PDF (預計 ~${estMB} MB)`;
+        } else {
+          calculateEstimate();
+        }
       } else {
         btn.innerText = "產生 A4 PDF";
       }
@@ -464,10 +462,13 @@
             calculateEstimate();
           };
           safeImg.src = offCanvas.toDataURL('image/jpeg', 0.95);
+          offCanvas.width = 0;
+          offCanvas.height = 0;
         };
         rawImg.src = e.target.result;
       };
       reader.readAsDataURL(input.files[0]);
+      input.value = '';
     }
 
     // 獨立旋轉處理，不再誤開相簿
@@ -526,9 +527,10 @@
     }
 
     async function getOptimizedJPEG(canvas, maxBytesPerCard, startQuality) {
-      let q = startQuality / 100;
+      const targetQ = Math.min(1.0, Math.max(0.05, startQuality / 100));
+      let bestBlob = null;
+      let bestQ = Math.round(targetQ * 100);
       let scale = 1.0;
-      let blob = null;
 
       while (scale >= 0.4) {
         let workCanvas = canvas;
@@ -540,18 +542,48 @@
           ctx.drawImage(canvas, 0, 0, workCanvas.width, workCanvas.height);
         }
 
-        while (q >= 0.05) {
-          blob = await new Promise(res => workCanvas.toBlob(res, 'image/jpeg', q));
-          if (blob.size <= maxBytesPerCard) {
-            return { blob, finalQ: Math.round(q * 100) };
-          }
-          q = parseFloat((q - 0.01).toFixed(2));
+        const topBlob = await new Promise(res => workCanvas.toBlob(res, 'image/jpeg', targetQ));
+        if (topBlob && topBlob.size <= maxBytesPerCard) {
+          if (workCanvas !== canvas) { workCanvas.width = 0; workCanvas.height = 0; }
+          return { blob: topBlob, finalQ: Math.round(targetQ * 100) };
         }
 
+        // 二分搜尋最接近且不超標的最高畫質 (0.05 ~ targetQ)
+        let lo = 0.05;
+        let hi = targetQ;
+        let localMatch = null;
+        let localMatchQ = 5;
+
+        for (let iter = 0; iter < 7; iter++) {
+          const mid = (lo + hi) / 2;
+          const b = await new Promise(res => workCanvas.toBlob(res, 'image/jpeg', mid));
+          if (!b) break;
+          if (b.size <= maxBytesPerCard) {
+            localMatch = b;
+            localMatchQ = Math.round(mid * 100);
+            lo = mid;
+          } else {
+            hi = mid;
+          }
+        }
+
+        if (localMatch) {
+          if (workCanvas !== canvas) { workCanvas.width = 0; workCanvas.height = 0; }
+          return { blob: localMatch, finalQ: localMatchQ };
+        }
+
+        const minBlob = await new Promise(res => workCanvas.toBlob(res, 'image/jpeg', 0.05));
+        if (workCanvas !== canvas) { workCanvas.width = 0; workCanvas.height = 0; }
+        if (minBlob) {
+          bestBlob = minBlob;
+          bestQ = 5;
+          if (minBlob.size <= maxBytesPerCard) {
+            return { blob: bestBlob, finalQ: bestQ };
+          }
+        }
         scale -= 0.2;
-        q = 0.85;
       }
-      return { blob, finalQ: Math.round(q * 100) };
+      return { blob: bestBlob, finalQ: bestQ };
     }
 
     async function handleMainAction() {
@@ -565,6 +597,9 @@
       btn.innerText = "正在處理並壓縮...";
 
       try {
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          throw new Error('PDF 套件尚未載入，請檢查網絡連線後再試。');
+        }
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
 
@@ -613,19 +648,28 @@
       }
     }
 
+    function triggerDownloadBlob(blob, fileName) {
+      const downloadUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = downloadUrl;
+      a.download = fileName || 'ID_Card.pdf';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+    }
+
     async function downloadOrSharePDF() {
       if (!generatedResult) return;
       const file = new File([generatedResult.blob], generatedResult.fileName, { type: 'application/pdf' });
       
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file] });
+        try {
+          await navigator.share({ files: [file] });
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+          triggerDownloadBlob(generatedResult.blob, generatedResult.fileName);
+        }
       } else {
-        const downloadUrl = URL.createObjectURL(generatedResult.blob);
-        const a = document.createElement('a');
-        a.href = downloadUrl;
-        a.download = `ID_Card.pdf`;
-        a.click();
-        URL.revokeObjectURL(downloadUrl);
+        triggerDownloadBlob(generatedResult.blob, generatedResult.fileName);
       }
     }
 

@@ -823,7 +823,7 @@
   <div class="wrap">
     <!-- Header -->
     <header class="header">
-      <div class="brand">
+      <div class="brand" onclick="safeBack()" style="cursor:pointer;" title="返回主頁">
         <div class="brand-icon">🔊</div>
         <div>
           <h1>隨身發音默生字助手</h1>
@@ -2015,6 +2015,14 @@
         handleMainAction();
       }
     });
+
+    window.safeBack = function() {
+      if (document.referrer && document.referrer.startsWith(window.location.origin) && window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = '../';
+      }
+    };
 
     // Boot
     updateNetBadge();
