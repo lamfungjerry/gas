@@ -345,7 +345,7 @@
     <div class="pin-modal-card" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
       <div class="pin-modal-title" id="pinModalTitle">🔑 家庭 GAS 共用 PIN</div>
       <div class="pin-modal-desc">輸入一次即儲存在本機瀏覽器，自動共用解鎖單字、英語讀默與長篇默書後端（不會放在網址列）。</div>
-      <input type="password" id="pinInput" class="pin-input" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="輸入家庭 PIN（支援符號及字母）" onkeydown="if(event.key==='Enter') verifyAndSavePin()">
+      <input type="password" inputmode="decimal" pattern="[0-9\.]*" id="pinInput" class="pin-input" autocomplete="current-password" placeholder="輸入家庭 PIN" onkeydown="if(event.key==='Enter') verifyAndSavePin()">
       <div id="pinStatus" class="pin-status"></div>
       <div class="pin-actions">
         <button type="button" class="pin-btn pin-btn-secondary" onclick="closePinModal()">取消</button>
