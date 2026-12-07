@@ -177,10 +177,10 @@
       transform: scale(1.2);
     }
 
-    /* 家庭 PIN 浮動膠囊與設定視窗 */
+    /* 家庭 PIN 與強制更新浮動膠囊 + PIN 設定視窗 */
+    .refresh-fab,
     .pin-fab {
       position: fixed;
-      right: calc(env(safe-area-inset-right) + 14px);
       bottom: calc(env(safe-area-inset-bottom) + 12px);
       z-index: 30;
       appearance: none;
@@ -196,6 +196,19 @@
       border-radius: 999px;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .refresh-fab {
+      left: calc(env(safe-area-inset-left) + 14px);
+    }
+
+    .refresh-fab:disabled {
+      opacity: 0.65;
+      cursor: default;
+    }
+
+    .pin-fab {
+      right: calc(env(safe-area-inset-right) + 14px);
     }
 
     .pin-fab.unlocked {
@@ -316,6 +329,7 @@
 
   <main id="pagesViewport" class="pages-viewport"></main>
   <div id="pageDots" class="page-dots"></div>
+  <button type="button" id="refreshFab" class="refresh-fab" onclick="forceRefreshApp()">↻ 更新</button>
   <button type="button" id="pinFab" class="pin-fab" onclick="openPinModal()">🔑 家庭 PIN</button>
 
   <div id="pinModalBackdrop" class="pin-modal-backdrop" onclick="if(event.target===this) closePinModal()">
@@ -332,14 +346,36 @@
     </div>
   </div>
 
-  <script src="apps.js"></script>
-
   <script>
     const MAX_COLS = 4;
     const ROWS_PER_PAGE = 6;
+    const ASSET_VERSION_KEY = 'gas_asset_v1';
+    const APPS_CACHE_KEY = 'gas_apps_cache_v1';
 
     const viewport = document.getElementById('pagesViewport');
     const dotsContainer = document.getElementById('pageDots');
+
+    let currentAssetVersion = '';
+    try {
+      const urlVer = new URLSearchParams(window.location.search).get('v');
+      if (urlVer) {
+        currentAssetVersion = urlVer;
+        localStorage.setItem(ASSET_VERSION_KEY, urlVer);
+      } else {
+        currentAssetVersion = localStorage.getItem(ASSET_VERSION_KEY) || '';
+      }
+    } catch (_) {}
+
+    let lastRenderedSignature = '';
+    let lastAppsFetchAt = 0;
+    let fallbackScriptInjected = false;
+
+    viewport.addEventListener('scroll', () => {
+      if (!viewport.clientWidth) return;
+      const currentPage = Math.round(viewport.scrollLeft / viewport.clientWidth);
+      const dots = dotsContainer.querySelectorAll('.dot');
+      dots.forEach((d, idx) => d.classList.toggle('active', idx === currentPage));
+    }, { passive: true });
 
     function parsePos(pos) {
       if (Array.isArray(pos) && pos.length >= 2) {
@@ -364,7 +400,8 @@
 
       if (app.icon.includes('/') || app.icon.includes('.') || app.icon.startsWith('http')) {
         const img = document.createElement('img');
-        img.src = app.icon;
+        const sep = app.icon.includes('?') ? '&' : '?';
+        img.src = currentAssetVersion ? `${app.icon}${sep}v=${encodeURIComponent(currentAssetVersion)}` : app.icon;
         img.alt = app.title;
         img.loading = 'lazy';
         iconBox.appendChild(img);
@@ -381,8 +418,16 @@
       return item;
     }
 
-    function renderApps() {
-      if (typeof apps === 'undefined' || !Array.isArray(apps)) return;
+    function parseAppsScript(scriptText) {
+      const loader = new Function(`${scriptText}\nreturn typeof apps !== 'undefined' ? apps : [];`);
+      const parsed = loader();
+      if (!Array.isArray(parsed)) throw new Error('apps.js 格式無效');
+      return parsed;
+    }
+
+    function renderApps(appList) {
+      if (!Array.isArray(appList)) return;
+      lastRenderedSignature = JSON.stringify(appList);
 
       viewport.innerHTML = '';
       dotsContainer.innerHTML = '';
@@ -393,7 +438,7 @@
       let maxUsedRow = 0;
 
       // 1. 放置座標有效且不重複的 App（行 >= 1，列 1~4）
-      apps.forEach(app => {
+      appList.forEach(app => {
         const [row, col] = parsePos(app.pos);
         const isValid = Number.isInteger(row) && Number.isInteger(col) && row >= 1 && col >= 1 && col <= MAX_COLS;
         const key = `${row},${col}`;
@@ -454,16 +499,64 @@
           });
           dotsContainer.appendChild(dot);
         }
-
-        viewport.addEventListener('scroll', () => {
-          const currentPage = Math.round(viewport.scrollLeft / viewport.clientWidth);
-          const dots = dotsContainer.querySelectorAll('.dot');
-          dots.forEach((d, idx) => d.classList.toggle('active', idx === currentPage));
-        }, { passive: true });
       } else {
         dotsContainer.classList.remove('visible');
       }
     }
+
+    async function loadFreshApps(forceRender) {
+      lastAppsFetchAt = Date.now();
+      try {
+        const res = await fetch(`./apps.js?v=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const scriptText = await res.text();
+        const freshApps = parseAppsScript(scriptText);
+        try {
+          localStorage.setItem(APPS_CACHE_KEY, JSON.stringify(freshApps));
+        } catch (_) {}
+        const sig = JSON.stringify(freshApps);
+        if (forceRender || sig !== lastRenderedSignature) {
+          renderApps(freshApps);
+        }
+      } catch (err) {
+        if (!lastRenderedSignature && !fallbackScriptInjected) {
+          fallbackScriptInjected = true;
+          const s = document.createElement('script');
+          s.src = `apps.js?v=${Date.now()}`;
+          s.onload = () => {
+            if (typeof apps !== 'undefined' && Array.isArray(apps)) {
+              renderApps(apps);
+            }
+          };
+          document.body.appendChild(s);
+        }
+      }
+    }
+
+    async function forceRefreshApp() {
+      const btn = document.getElementById('refreshFab');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '更新中...';
+      }
+      const ts = String(Date.now());
+      try {
+        localStorage.setItem(ASSET_VERSION_KEY, ts);
+      } catch (_) {}
+      try {
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        }
+      } catch (_) {}
+      window.location.replace(`${window.location.pathname}?v=${ts}`);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && Date.now() - lastAppsFetchAt >= 30000) {
+        loadFreshApps(false);
+      }
+    });
 
     const FAMILY_PIN_STORAGE_KEY = 'family_gas_pin_v1';
     const PIN_VERIFY_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwQ0JpHtO3WAVU-RIQjPST8lu87dqCVllXLGC5AU4ILfgJB23M5K8yyLh2AqwIz3GW5/exec';
@@ -564,7 +657,16 @@
       }
     }
 
-    renderApps();
+    try {
+      const cachedRaw = localStorage.getItem(APPS_CACHE_KEY);
+      if (cachedRaw) {
+        const cachedApps = JSON.parse(cachedRaw);
+        if (Array.isArray(cachedApps) && cachedApps.length > 0) {
+          renderApps(cachedApps);
+        }
+      }
+    } catch (_) {}
+    loadFreshApps(false);
     updatePinFab();
   </script>
 </body>
