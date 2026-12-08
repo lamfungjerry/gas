@@ -51,6 +51,12 @@ const apps = [
         url: "https://lamfungjerry.github.io/gas/engtest2/",
         icon: "icons/engtest2.png"
       },
+      {
+        pos: [3, 1],
+        title: "公共採購",
+        url: "https://lamfungjerry.github.io/gas/other/cmm.html",
+        icon: "icons/cmm.png"
+      },
       
       {
         pos: [6, 1],

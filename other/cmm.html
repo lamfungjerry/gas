@@ -2,7 +2,11 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="apple-touch-icon" href="../icons/cmm.png" />
   <title>9.18 &amp; 9.19《公共採購法》及《施行細則》互動溫習懶人包（法例＋協和精校版 v4）</title>
   <style>
     :root {
@@ -40,7 +44,7 @@
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 10px 14px 8px;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 8px;
     }
     .topbar-inner {
       max-width: 760px; margin: 0 auto;
@@ -495,7 +499,7 @@
   <!-- Top Bar -->
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
+      <div class="brand" onclick="window.safeBack()" style="cursor:pointer;" title="返回主頁">
         <span id="brandBadge" class="brand-badge">9.18 &amp; 9.19</span>
         <span class="brand-title">公共採購法互動溫習懶人包（v4 精校版）</span>
       </div>
@@ -1609,7 +1613,15 @@
         document.getElementById("masterToggleBtn").addEventListener("click", () => {
           mastered[page.id] = !mastered[page.id];
           saveMastered();
-          renderPage();
+          window.safeBack = function () {
+        if (document.referrer && document.referrer.startsWith(window.location.origin) && window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = "../";
+        }
+      };
+
+      renderPage();
         });
 
         container.querySelectorAll(".num").forEach((el) => {
@@ -1708,7 +1720,15 @@
           btn.addEventListener("click", () => {
             currentPage = Number(btn.dataset.pidx);
             document.getElementById("drawerBackdrop").classList.remove("open");
-            renderPage();
+            window.safeBack = function () {
+        if (document.referrer && document.referrer.startsWith(window.location.origin) && window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = "../";
+        }
+      };
+
+      renderPage();
           });
         });
       }
@@ -1762,6 +1782,14 @@
           if (dx > 0 && currentPage > 0) { currentPage--; renderPage(); }
         }
       }, { passive: true });
+
+      window.safeBack = function () {
+        if (document.referrer && document.referrer.startsWith(window.location.origin) && window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = "../";
+        }
+      };
 
       renderPage();
     })();
