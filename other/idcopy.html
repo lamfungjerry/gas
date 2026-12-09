@@ -281,8 +281,17 @@
       </div>
     </div>
 
-    <!-- 影印深淺 -->
+    <!-- 色彩模式 -->
     <div class="control-row">
+      <span class="control-label">色彩</span>
+      <div class="btn-group" id="color-group">
+        <button class="active" onclick="setColorMode('bw', this)">黑白</button>
+        <button onclick="setColorMode('color', this)">彩色</button>
+      </div>
+    </div>
+
+    <!-- 影印深淺 -->
+    <div class="control-row" id="tone-row">
       <span class="control-label">深淺</span>
       <div class="btn-group" id="tone-group">
         <button onclick="setTone(150, this)">較淡</button>
@@ -338,6 +347,7 @@
     const data = {
       front: { img: null, rot: 0, canvas: document.getElementById('canvas-front') },
       back: { img: null, rot: 0, canvas: document.getElementById('canvas-back') },
+      colorMode: 'bw',
       whiteThreshold: 190,
       targetMB: 2.0,
       quality: 90
@@ -364,6 +374,21 @@
       data.quality = parseInt(val, 10);
       document.getElementById('q-range').value = data.quality;
       document.getElementById('q-val').innerText = `${data.quality}%`;
+      resetGeneratedState();
+      calculateEstimate();
+    }
+
+    function setColorMode(mode, btn) {
+      data.colorMode = mode === 'color' ? 'color' : 'bw';
+      document.querySelectorAll('#color-group button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const toneRow = document.getElementById('tone-row');
+      if (toneRow) {
+        toneRow.style.opacity = data.colorMode === 'color' ? '0.35' : '1';
+        toneRow.style.pointerEvents = data.colorMode === 'color' ? 'none' : '';
+      }
+      processAndRender('front');
+      processAndRender('back');
       resetGeneratedState();
       calculateEstimate();
     }
@@ -396,7 +421,8 @@
       if (!data.front.img || !data.back.img) totalPx *= 2;
 
       const qRatio = data.quality / 100;
-      const bpp = 0.05 + Math.pow(qRatio, 3.2) * 0.28;
+      const colorFactor = data.colorMode === 'color' ? 1.18 : 1.0;
+      const bpp = (0.05 + Math.pow(qRatio, 3.2) * 0.28) * colorFactor;
       let estBytes = totalPx * bpp + 40000;
 
       const maxBytes = data.targetMB * 1024 * 1024;
@@ -499,6 +525,8 @@
       ctx.rotate((card.rot * Math.PI) / 180);
       ctx.drawImage(card.img, -card.img.width / 2, -card.img.height / 2);
       ctx.restore();
+
+      if (data.colorMode === 'color') return;
 
       const imgData = ctx.getImageData(0, 0, w, h);
       const d = imgData.data;
@@ -624,7 +652,8 @@
 
         const pdfBlob = doc.output('blob');
         const finalSizeMB = (pdfBlob.size / (1024 * 1024)).toFixed(2);
-        const fileName = `ID_Card_A4_1to1_${finalSizeMB}MB_Q${actualQuality}%.pdf`;
+        const modeTag = data.colorMode === 'color' ? 'Color' : 'BW';
+        const fileName = `ID_Card_A4_1to1_${modeTag}_${finalSizeMB}MB_Q${actualQuality}%.pdf`;
 
         generatedResult = {
           blob: pdfBlob,
