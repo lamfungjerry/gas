@@ -47,9 +47,9 @@ const apps = [
       },
       {
         pos: [2, 4],
-        title: "GE Test 2",
-        url: "https://lamfungjerry.github.io/gas/engtest2/",
-        icon: "icons/engtest2.png"
+        title: "GS Test 2",
+        url: "https://lamfungjerry.github.io/gas/other/gs_test2.html",
+        icon: "icons/gstest2.png"
       },
       {
         pos: [3, 1],

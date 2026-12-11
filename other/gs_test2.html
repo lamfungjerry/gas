@@ -1,0 +1,2652 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>P2 GS Test 2 互動溫習小天地</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GS Test 2" />
+  <meta name="theme-color" content="#FFFBF2" />
+  <link rel="apple-touch-icon" href="../icons/gstest2.png" />
+  <link rel="icon" type="image/png" href="../icons/gstest2.png" />
+  <style>
+    :root {
+      --bg: #FFFBF2;
+      --card: #FFFFFF;
+      --ink: #1F2937;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+
+      --amber: #F59E0B;
+      --amber-dark: #D97706;
+      --amber-bg: #FEF3C7;
+
+      --teal: #10B981;
+      --teal-dark: #059669;
+      --teal-bg: #D1FAE5;
+
+      --orange: #F97316;
+      --orange-dark: #EA580C;
+      --orange-bg: #FFEDD5;
+
+      --blue: #3B82F6;
+      --blue-dark: #2563EB;
+      --blue-bg: #DBEAFE;
+
+      --purple: #8B5CF6;
+      --purple-dark: #7C3AED;
+      --purple-bg: #EDE9FE;
+
+      --coral: #EC4899;
+      --coral-dark: #DB2777;
+      --coral-bg: #FCE7F3;
+
+      --red: #EF4444;
+      --red-bg: #FEE2E2;
+      --green: #16A34A;
+      --green-bg: #DCFCE7;
+
+      --radius: 20px;
+      --shadow: 0 6px 20px rgba(31, 41, 55, 0.08);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "PingFang HK", "Hiragino Sans GB", "Microsoft JhengHei", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 251, 242, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid #FDE68A;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #F59E0B, #F97316);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 4px 10px rgba(245, 158, 11, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      line-height: 1.25;
+      color: #111827;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 2px solid #FCD34D;
+    }
+
+    .stat-pill.mastery {
+      background: #D1FAE5;
+      color: #065F46;
+      border-color: #6EE7B7;
+    }
+
+    .ctrl-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      border: 2px solid #E5E7EB;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.1s ease;
+    }
+
+    .ctrl-btn:active { transform: translateY(2px); }
+
+    /* Container & Main Nav */
+    .container {
+      max-width: 1020px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+    }
+
+    .main-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 680px) {
+      .main-nav { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .nav-btn {
+      min-height: 54px;
+      border: none;
+      border-radius: 18px;
+      padding: 10px 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, filter 0.15s ease;
+      opacity: 0.78;
+    }
+
+    .nav-btn.active { opacity: 1; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.12); }
+    .nav-btn:active { transform: translateY(2px); }
+    .nav-teach { background: var(--blue); border-bottom: 4px solid var(--blue-dark); }
+    .nav-games { background: var(--teal); border-bottom: 4px solid var(--teal-dark); }
+    .nav-quiz { background: var(--purple); border-bottom: 4px solid var(--purple-dark); }
+    .nav-records { background: var(--coral); border-bottom: 4px solid var(--coral-dark); }
+
+    /* Sub-tabs */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .sub-tab {
+      min-height: 46px;
+      padding: 8px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sub-tab.active[data-theme="amber"] { background: var(--amber-bg); border-color: var(--amber); color: #92400E; }
+    .sub-tab.active[data-theme="teal"] { background: var(--teal-bg); border-color: var(--teal); color: #065F46; }
+    .sub-tab.active[data-theme="orange"] { background: var(--orange-bg); border-color: var(--orange); color: #9A3412; }
+    .sub-tab.active[data-theme="blue"] { background: var(--blue-bg); border-color: var(--blue); color: #1E40AF; }
+    .sub-tab.active[data-theme="purple"] { background: var(--purple-bg); border-color: var(--purple); color: #5B21B6; }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 2px solid #F3F4F6;
+      margin-bottom: 18px;
+    }
+
+    .card.theme-amber { border-top: 6px solid var(--amber); }
+    .card.theme-teal { border-top: 6px solid var(--teal); }
+    .card.theme-orange { border-top: 6px solid var(--orange); }
+    .card.theme-blue { border-top: 6px solid var(--blue); }
+    .card.theme-purple { border-top: 6px solid var(--purple); }
+    .card.theme-coral { border-top: 6px solid var(--coral); }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .tag-amber { background: var(--amber-bg); color: #92400E; }
+    .tag-teal { background: var(--teal-bg); color: #065F46; }
+    .tag-orange { background: var(--orange-bg); color: #9A3412; }
+    .tag-blue { background: var(--blue-bg); color: #1E40AF; }
+    .tag-red { background: var(--red-bg); color: #991B1B; }
+    .tag-green { background: var(--green-bg); color: #166534; }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 14px;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease;
+    }
+    .btn:active { transform: translateY(2px); }
+    .btn-speak { background: #E0F2FE; color: #0369A1; border-bottom: 3px solid #7DD3FC; }
+    .btn-amber { background: var(--amber); color: #fff; border-bottom: 4px solid var(--amber-dark); }
+    .btn-teal { background: var(--teal); color: #fff; border-bottom: 4px solid var(--teal-dark); }
+    .btn-orange { background: var(--orange); color: #fff; border-bottom: 4px solid var(--orange-dark); }
+    .btn-blue { background: var(--blue); color: #fff; border-bottom: 4px solid var(--blue-dark); }
+    .btn-purple { background: var(--purple); color: #fff; border-bottom: 4px solid var(--purple-dark); }
+    .btn-coral { background: var(--coral); color: #fff; border-bottom: 4px solid var(--coral-dark); }
+    .btn-ghost { background: #F3F4F6; color: var(--ink); border-bottom: 3px solid #D1D5DB; }
+    .btn-learned { background: #F3F4F6; color: #374151; border: 2px solid #D1D5DB; }
+    .btn-learned.done { background: var(--green-bg); color: #166534; border-color: #4ADE80; }
+
+    /* Cloze Recite Cards */
+    .recite-box {
+      background: #FFFBEB;
+      border: 2px dashed #FCD34D;
+      border-radius: 16px;
+      padding: 16px;
+      font-size: 1.05rem;
+      line-height: 1.9;
+      margin: 10px 0;
+    }
+
+    .cloze-blank {
+      display: inline-block;
+      min-width: 66px;
+      padding: 1px 10px;
+      margin: 0 2px;
+      border-radius: 8px;
+      border: 2px solid var(--amber);
+      background: #FEF3C7;
+      color: #FEF3C7;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s ease;
+    }
+
+    .cloze-blank.revealed {
+      background: #D1FAE5;
+      border-color: #10B981;
+      color: #065F46;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 10px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #E5E7EB;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #F9FAFB; font-weight: 800; color: #374151; }
+
+    /* Grids & Interactive Elements */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    @media (max-width: 720px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .step-chip {
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid #E5E7EB;
+      background: #F9FAFB;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .step-chip.checked {
+      background: #ECFDF5;
+      border-color: var(--teal);
+      color: #065F46;
+    }
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #E5E7EB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .step-chip.checked .step-num { background: var(--teal); color: #fff; }
+
+    /* Flip Cards for Vocab */
+    .vocab-card {
+      border-radius: 16px;
+      padding: 14px;
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .vocab-card:hover { transform: translateY(-2px); }
+    .vocab-card.flipped { background: #EFF6FF; border-color: var(--blue); }
+    .vocab-card.flipped.orange { background: #FFF7ED; border-color: var(--orange); }
+    .vocab-word { font-size: 1.15rem; font-weight: 900; color: #1E293B; }
+    .vocab-zh { font-size: 1rem; font-weight: 800; color: #0F766E; margin-top: 4px; }
+    .vocab-tip { font-size: 0.82rem; color: #475569; margin-top: 4px; }
+
+    /* Heat Lab */
+    .lab-stage {
+      background: linear-gradient(180deg, #FFF7ED 0%, #FFFFFF 100%);
+      border: 2px solid #FDBA74;
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 12px;
+    }
+    .heat-compare {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 12px 0;
+    }
+    .heat-box {
+      flex: 1 1 200px;
+      max-width: 260px;
+      background: #fff;
+      border: 2px solid #FED7AA;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+    .heat-emoji { font-size: 2.6rem; display: block; margin-bottom: 6px; }
+
+    /* Magnet Car Lab */
+    .magnet-stage {
+      background: linear-gradient(180deg, #EFF6FF 0%, #F8FAFC 100%);
+      border: 2px solid #93C5FD;
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 10px;
+      text-align: center;
+    }
+    .track {
+      position: relative;
+      height: 145px;
+      max-width: 620px;
+      margin: 10px auto;
+      border-bottom: 6px solid #CBD5E1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 44px;
+      overflow: hidden;
+      padding-bottom: 8px;
+    }
+    .car-wrap {
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .car-wrap.repel-left { transform: translateX(-62px); }
+    .car-wrap.repel-right { transform: translateX(62px); }
+    .car-wrap.attract-left { transform: translateX(20px); }
+    .car-wrap.attract-right { transform: translateX(-20px); }
+
+    .result-banner {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 1rem;
+      margin-top: 8px;
+    }
+    .result-repel { background: #FEE2E2; color: #991B1B; border: 2px solid #FCA5A5; }
+    .result-attract { background: #DCFCE7; color: #166534; border: 2px solid #86EFAC; }
+    .result-ready { background: #E0E7FF; color: #3730A3; border: 2px solid #A5B4FC; }
+
+    /* Quiz UI */
+    .quiz-option {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      border-radius: 16px;
+      border: 2px solid #E5E7EB;
+      background: #fff;
+      color: var(--ink);
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.12s ease;
+    }
+    .quiz-option:hover:not(:disabled) { border-color: var(--purple); background: #F5F3FF; }
+    .quiz-option.selected { border-color: var(--purple); background: #EDE9FE; color: #4C1D95; }
+    .quiz-option.correct { border-color: var(--green); background: var(--green-bg); color: #166534; }
+    .quiz-option.wrong { border-color: var(--red); background: var(--red-bg); color: #991B1B; }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .word-chip {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 2px solid #C4B5FD;
+      background: #F5F3FF;
+      color: #4C1D95;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .word-chip.used { opacity: 0.35; text-decoration: line-through; }
+
+    .fill-slot {
+      display: inline-block;
+      min-width: 96px;
+      padding: 2px 12px;
+      margin: 2px 4px;
+      border-bottom: 3px solid var(--purple);
+      background: #F5F3FF;
+      border-radius: 8px 8px 0 0;
+      font-weight: 800;
+      color: #4C1D95;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: 2px solid #C4B5FD;
+      border-radius: 14px;
+      margin: 8px 0;
+      font-family: inherit;
+    }
+
+    .feedback-box {
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      font-weight: 700;
+    }
+    .feedback-ok { background: var(--green-bg); border: 2px solid #4ADE80; color: #166534; }
+    .feedback-no { background: var(--red-bg); border: 2px solid #F87171; color: #991B1B; }
+
+    /* Progress Bars */
+    .progress-bar-outer {
+      width: 100%;
+      height: 14px;
+      background: #E5E7EB;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0;
+    }
+    .progress-bar-inner {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Callouts */
+    .callout {
+      padding: 12px 16px;
+      border-radius: 14px;
+      margin: 10px 0;
+      font-weight: 700;
+    }
+    .callout-warn { background: #FEF2F2; border-left: 5px solid var(--red); color: #991B1B; }
+    .callout-tip { background: #EFF6FF; border-left: 5px solid var(--blue); color: #1E40AF; }
+    .callout-ok { background: #ECFDF5; border-left: 5px solid var(--teal); color: #065F46; }
+
+    /* Confetti */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -12px;
+      z-index: 999;
+      pointer-events: none;
+      animation: fall 1.6s linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(100vh) rotate(540deg); opacity: 0; }
+    }
+
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="window.safeBack()" style="cursor:pointer;" title="返回主頁">
+        <div class="brand-badge">🌟</div>
+        <div>
+          <h1>P2 GS Test 2 互動溫習小天地</h1>
+          <small>測驗日期：14/12/2026 ｜ 中文常識 1–3 課 ＋ Science Unit 8 &amp; 11</small>
+        </div>
+      </div>
+      <div class="controls-bar">
+        <span class="stat-pill" id="statStars">⭐ 0</span>
+        <span class="stat-pill mastery" id="statMastered">✅ 0/32 題</span>
+        <button class="ctrl-btn" id="btnZhVoice" title="切換中文讀音">🗣️ 粵語</button>
+        <button class="ctrl-btn" id="btnSpeed" title="切換朗讀速度">🐇 正常語速</button>
+        <button class="ctrl-btn" id="btnSfx" title="開關音效">🔊 音效開</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- MAIN NAV -->
+    <nav class="main-nav">
+      <button class="nav-btn nav-teach active" data-view="teach">📖 互動教學</button>
+      <button class="nav-btn nav-games" data-view="games">🎮 互動遊戲</button>
+      <button class="nav-btn nav-quiz" data-view="quiz">📝 練習與測驗</button>
+      <button class="nav-btn nav-records" data-view="records">📊 記錄與錯題本</button>
+    </nav>
+
+    <!-- VIEW: TEACH -->
+    <section id="view-teach">
+      <div class="sub-tabs" id="teachSubTabs">
+        <button class="sub-tab active" data-theme="amber" data-teach="mustknow">🔥 必背原題</button>
+        <button class="sub-tab" data-theme="teal" data-teach="chinese">🧼 中文常識（第1–3課）</button>
+        <button class="sub-tab" data-theme="orange" data-teach="unit8">🔥 Science Unit 8: Heat</button>
+        <button class="sub-tab" data-theme="blue" data-teach="unit11">🧲 Science Unit 11: Magnets</button>
+      </div>
+      <div id="teachContent"></div>
+    </section>
+
+    <!-- VIEW: GAMES -->
+    <section id="view-games" class="hidden">
+      <div class="sub-tabs" id="gameSubTabs">
+        <button class="sub-tab active" data-theme="blue" data-game="magnetSort">🧲 磁鐵吸吸樂</button>
+        <button class="sub-tab" data-theme="teal" data-game="shareSort">🧼 共用分類大挑戰</button>
+        <button class="sub-tab" data-theme="orange" data-game="orderSteps">📋 步驟排排隊</button>
+      </div>
+      <div id="gameContent"></div>
+    </section>
+
+    <!-- VIEW: QUIZ -->
+    <section id="view-quiz" class="hidden">
+      <div id="quizContent"></div>
+    </section>
+
+    <!-- VIEW: RECORDS -->
+    <section id="view-records" class="hidden">
+      <div id="recordsContent"></div>
+    </section>
+  </main>
+
+<script>
+(() => {
+  "use strict";
+
+  /* =========================
+     1. STORAGE & STATE
+  ========================= */
+  const STORAGE_KEY = "p2_gs_test2_v1";
+  const INITIAL_MISTAKES = ["C05", "C10", "H02", "H05", "M10"];
+
+  const defaultState = () => ({
+    stars: 0,
+    learned: {},       // { mustknow1: true, ... }
+    mastered: {},      // { C01: true, ... }
+    mistakes: [...INITIAL_MISTAKES],
+    seededMistakes: [...INITIAL_MISTAKES],
+    history: [],       // { date, mode, score, total, pct, stars }
+    settings: {
+      zhLang: "zh-HK", // "zh-HK" | "zh-TW"
+      rate: 0.95,      // 0.75 | 0.95
+      sfx: true,
+      fillMode: "chips" // "chips" | "type"
+    }
+  });
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      const parsed = JSON.parse(raw);
+      return {
+        ...defaultState(),
+        ...parsed,
+        settings: { ...defaultState().settings, ...(parsed.settings || {}) }
+      };
+    } catch (e) {
+      return defaultState();
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+    window.safeBack = function() {
+    if (document.referrer && document.referrer.startsWith(window.location.origin) && window.history.length > 1) {
+      window.history.back();
+    } else {
+      window.location.href = "../";
+    }
+  };
+
+  updateTopStats();
+  }
+
+  let state = loadState();
+  let currentView = "teach";
+  let currentTeachTab = "mustknow";
+  let currentGameTab = "magnetSort";
+
+  /* =========================
+     2. VOICE (TTS) & SOUND FX
+  ========================= */
+  let audioCtx = null;
+  function getAudioCtx() {
+    if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function playSound(type) {
+    if (!state.settings.sfx) return;
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+
+    const tone = (freq, start, dur, wave = "sine", gainVal = 0.14) => {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = wave;
+      osc.frequency.setValueAtTime(freq, now + start);
+      g.gain.setValueAtTime(gainVal, now + start);
+      g.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(now + start);
+      osc.stop(now + start + dur);
+    };
+
+    if (type === "correct") {
+      tone(523.25, 0, 0.12, "triangle", 0.18);
+      tone(659.25, 0.1, 0.14, "triangle", 0.18);
+      tone(783.99, 0.2, 0.22, "triangle", 0.18);
+    } else if (type === "wrong") {
+      tone(280, 0, 0.16, "sawtooth", 0.09);
+      tone(220, 0.14, 0.22, "sawtooth", 0.08);
+    } else if (type === "repel") {
+      tone(420, 0, 0.1, "sine", 0.15);
+      tone(280, 0.09, 0.18, "sine", 0.12);
+    } else if (type === "attract") {
+      tone(392, 0, 0.1, "triangle", 0.15);
+      tone(587.33, 0.08, 0.2, "triangle", 0.16);
+    } else if (type === "fanfare") {
+      tone(523.25, 0, 0.12, "triangle", 0.16);
+      tone(659.25, 0.11, 0.12, "triangle", 0.16);
+      tone(783.99, 0.22, 0.12, "triangle", 0.16);
+      tone(1046.5, 0.34, 0.35, "triangle", 0.18);
+    } else if (type === "click") {
+      tone(620, 0, 0.05, "sine", 0.08);
+    }
+  }
+
+  function speak(text, langType = "en") {
+    if (!("speechSynthesis" in window) || !text) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    const voices = window.speechSynthesis.getVoices();
+    const targetLang = langType === "zh" ? state.settings.zhLang : "en-GB";
+    utter.lang = targetLang;
+    utter.rate = state.settings.rate;
+
+    if (voices.length) {
+      let match = voices.find(v => v.lang.toLowerCase() === targetLang.toLowerCase());
+      if (!match && langType === "en") {
+        match = voices.find(v => v.lang.toLowerCase().startsWith("en-gb")) ||
+                voices.find(v => v.lang.toLowerCase().startsWith("en"));
+      }
+      if (!match && langType === "zh") {
+        match = voices.find(v => v.lang.toLowerCase().startsWith(state.settings.zhLang.toLowerCase())) ||
+                voices.find(v => v.lang.toLowerCase().startsWith("zh"));
+      }
+      if (match) utter.voice = match;
+    }
+    window.speechSynthesis.speak(utter);
+  }
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  }
+
+  function launchConfetti() {
+    const colors = ["#F59E0B", "#10B981", "#3B82F6", "#EC4899", "#8B5CF6", "#F97316"];
+    for (let i = 0; i < 28; i++) {
+      const el = document.createElement("div");
+      el.className = "confetti-piece";
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.background = colors[i % colors.length];
+      el.style.borderRadius = i % 2 === 0 ? "50%" : "2px";
+      el.style.animationDuration = (1.1 + Math.random() * 0.9) + "s";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2200);
+    }
+  }
+
+  /* =========================
+     3. CURRICULUM DATA
+  ========================= */
+  const MUST_KNOW_CARDS = [
+    {
+      id: "mk_zh",
+      title: "1. 中文常識必背問答：亂拋垃圾的影響",
+      badge: "中文常識",
+      badgeClass: "tag-teal",
+      lang: "zh",
+      speakText: "亂拋垃圾會造成甚麼影響？ A，滋生蚊蟲。 B，傳播疾病。 C，影響公眾健康。",
+      question: "亂拋垃圾會造成甚麼影響？",
+      lines: [
+        "A. 滋生{{蚊蟲}}。",
+        "B. 傳播{{疾病}}。",
+        "C. 影響{{公眾健康}}。"
+      ],
+      tip: "記住三個「4字詞」：滋生蚊蟲、傳播疾病、影響公眾健康！"
+    },
+    {
+      id: "mk_u8",
+      title: "2. Science Unit 8 Must-Know Q&A: Safe Use of Heat",
+      badge: "Unit 8: Heat",
+      badgeClass: "tag-orange",
+      lang: "en",
+      speakText: "How can we use heat safely? A. We should never play with fire. B. We should not touch hot things with our bare hands. C. We can wear gloves or use tongs to handle hot things.",
+      question: "How can we use heat safely?",
+      lines: [
+        "A. We should {{never}} play with {{fire}}.",
+        "B. We should not {{touch}} hot things with our {{bare hands}}.",
+        "C. We can wear {{gloves}} or use {{tongs}} to handle hot things."
+      ],
+      tip: "中文解釋：A 絕不玩火；B 不赤手碰熱物；C 戴手套或用夾子拿熱物。記得串字：never, bare hands, gloves, tongs。"
+    },
+    {
+      id: "mk_u11",
+      title: "3. Science Unit 11 Must-Know Definition: What is a magnet?",
+      badge: "Unit 11: Magnets",
+      badgeClass: "tag-blue",
+      lang: "en",
+      speakText: "What is a magnet? A magnet is a metal that can pull or attract some types of metals, including iron and steel. A magnet consists of the north pole and the south pole. Like poles repel and opposite poles attract.",
+      question: "What is a magnet?",
+      lines: [
+        "A magnet is a {{metal}} that can {{pull}} or {{attract}} some types of metals, including {{iron}} and {{steel}}.",
+        "A magnet consists of the {{north pole}} and the {{south pole}}.",
+        "{{Like poles}} {{repel}} and {{opposite poles}} {{attract}}."
+      ],
+      tip: "中文解釋：磁鐵能拉動或吸引鐵、鋼等部分金屬；有北極和南極；同極相斥、異極相吸。留意串字：consists of, repel, opposite。"
+    }
+  ];
+
+  const UNIT8_HEAT_LAB = [
+    {
+      id: "candle",
+      name: "🕯️ Burning Candle",
+      zh: "燃燒的蠟燭",
+      beforeIcon: "🕯️ 長蠟燭",
+      afterIcon: "🕯️ 短蠟燭",
+      aspect: "size",
+      sentence: "Heat changes the size of the candle. The candle becomes shorter.",
+      tip: "蠟燭越燒越短 → 改變了大小（size）。"
+    },
+    {
+      id: "icelolly",
+      name: "🍦 Melting Ice Lolly",
+      zh: "融化的冰棒 / 冰塊",
+      beforeIcon: "🧊 固體冰棒",
+      afterIcon: "💧 融化成水",
+      aspect: "size and shape",
+      sentence: "Heat changes the size and shape of the ice lolly.",
+      tip: "融化時體積變細、形狀變散 → 同時改變 size and shape！（課堂補充：形態由固體變液體）"
+    },
+    {
+      id: "dress",
+      name: "👗 Ironing a Dress",
+      zh: "熨平皺裙子",
+      beforeIcon: "〰️👗 皺巴巴",
+      afterIcon: "✨👗 平滑整齊",
+      aspect: "texture",
+      sentence: "Heat changes the texture of the dress.",
+      tip: "熨斗把皺衣服燙平 → 摸起來變平滑，改變了質地（texture）。"
+    },
+    {
+      id: "egg",
+      name: "🍳 Cooking an Egg",
+      zh: "煎雞蛋",
+      beforeIcon: "🥚 透明生蛋液",
+      afterIcon: "🍳 白色凝固熟蛋",
+      aspect: "colour and texture",
+      sentence: "Heat changes the colour and texture of the egg.",
+      tip: "老師筆記圖特別標記：蛋白由透明變白（colour）且由液體變固體（texture）！"
+    },
+    {
+      id: "bread",
+      name: "🍞 Toasting Bread",
+      zh: "烤麵包 / 煎焦鬆餅",
+      beforeIcon: "🍞 淺色麵包",
+      afterIcon: "⬛ 深啡 / 燒焦",
+      aspect: "colour",
+      sentence: "Heat changes the colour of the bread.",
+      tip: "烤到變金黃或焦黑 → 改變顏色（必記英式串法 colour！）。"
+    }
+  ];
+
+  const UNIT8_VOCAB = [
+    { en: "heat", zh: "熱、熱能", tip: "Burning, rubbing and using electricity produce heat." },
+    { en: "burning", zh: "燃燒", tip: "Burning wood or charcoal produces heat." },
+    { en: "rubbing", zh: "摩擦", tip: "Rubbing hands, stones or an eraser on paper produces heat." },
+    { en: "using electricity", zh: "用電（電力）", tip: "老師筆記補充的第 3 種生熱方法！" },
+    { en: "size", zh: "大小（尺寸）", tip: "Burning candle becomes shorter." },
+    { en: "shape", zh: "形狀", tip: "Melting ice changes in size and shape." },
+    { en: "texture", zh: "質地、觸感", tip: "Ironing clothes makes them smooth." },
+    { en: "colour", zh: "顏色（英式串法）", tip: "必須寫 c-o-l-o-u-r（不可少 u）！" },
+    { en: "injured", zh: "受傷", tip: "Never play with fire, or we can get injured." },
+    { en: "burnt", zh: "燙傷／燒傷", tip: "Do not touch hot things with bare hands." },
+    { en: "oven gloves", zh: "隔熱手套", tip: "Wear oven gloves to handle hot things." },
+    { en: "tongs", zh: "夾子", tip: "Use tongs to pick up hot food." },
+    { en: "solar cooker", zh: "太陽能灶", tip: "Cooks without fire and does not use fuels." }
+  ];
+
+  const UNIT11_WORKSHEET_ITEMS = [
+    { name: "Silk ribbon", zh: "絲帶", icon: "🎀", material: "Silk", attract: false, metal: false },
+    { name: "Plastic ruler", zh: "膠尺", icon: "📏", material: "Plastic", attract: false, metal: false },
+    { name: "Pencil", zh: "鉛筆", icon: "✏️", material: "Wood", attract: false, metal: false },
+    { name: "Hair pin", zh: "髮夾", icon: "📎", material: "Iron", attract: true, metal: true },
+    { name: "Copper coin", zh: "銅幣", icon: "🪙", material: "Copper", attract: false, metal: true },
+    { name: "Glass marbles", zh: "玻璃彈珠", icon: "🔮", material: "Glass", attract: false, metal: false },
+    { name: "Binder clip", zh: "長尾夾", icon: "🖇️", material: "Steel", attract: true, metal: true },
+    { name: "Screws", zh: "螺絲", icon: "🔩", material: "Steel", attract: true, metal: true }
+  ];
+
+  const UNIT11_VOCAB = [
+    { en: "magnet", zh: "磁鐵", tip: "Pulls or attracts iron and steel." },
+    { en: "attract", zh: "吸引", tip: "Another word for attract is pull." },
+    { en: "repel", zh: "排斥（推開）", tip: "Like poles repel（同極相斥）." },
+    { en: "north pole", zh: "北極 (N)", tip: "One end of a magnet." },
+    { en: "south pole", zh: "南極 (S)", tip: "The other end of a magnet." },
+    { en: "like poles", zh: "同極", tip: "N-N or S-S → repel." },
+    { en: "opposite poles", zh: "異極", tip: "N-S or S-N → attract." },
+    { en: "iron", zh: "鐵", tip: "Can be attracted (e.g. iron nail, hair pin)." },
+    { en: "steel", zh: "鋼", tip: "Can be attracted (e.g. binder clip, screws)." },
+    { en: "copper", zh: "銅", tip: "A metal that magnets CANNOT attract!" },
+    { en: "hold", zh: "固定、吸住", tip: "Hold paper onto a whiteboard." },
+    { en: "sort", zh: "分類", tip: "Sort rubbish in a scrapyard." },
+    { en: "thin", zh: "薄的", tip: "Magnet can move iron through thin paper." },
+    { en: "thick", zh: "厚重的", tip: "Magnet cannot move iron through a thick dictionary." },
+    { en: "lodestone", zh: "天然磁石", tip: "A natural stone that is a magnet." }
+  ];
+
+  /* =========================
+     4. CURATED 32-QUESTION BANK
+  ========================= */
+  const QUESTIONS = [
+    // --- PART A: 中文常識 (10 題) ---
+    {
+      id: "C01", subject: "chinese", type: "mcq",
+      prompt: "判斷對錯：「如廁後和進食前才需要洗手。」",
+      options: ["✓ 正確", "✗ 錯誤"],
+      answer: "✗ 錯誤",
+      explain: "陷阱字「才」！除了如廁後和進食前，玩耍後、接觸污物或動物後、外出回家後都要洗手。"
+    },
+    {
+      id: "C02", subject: "chinese", type: "fill",
+      prompt: "用洗手液洗手時，應該最少洗擦雙手 ______ 秒；若在缺水的地方，可以使用 ______ 清潔雙手，直至乾透。",
+      blanks: ["20", "酒精搓手液"],
+      wordBank: ["10", "20", "30", "酒精搓手液", "清水", "抹手紙"],
+      explain: "搓手最少要 20 秒！缺水時可使用酒精搓手液搓洗最少 20 秒至乾透。"
+    },
+    {
+      id: "C03", subject: "chinese", type: "multi",
+      prompt: "根據課堂筆記，洗澡時要特別注意清潔哪三個部位？（選出 3 項）",
+      options: ["私隱部位", "關節位", "腋下", "頭髮表面"],
+      answer: ["私隱部位", "關節位", "腋下"],
+      explain: "老師筆記歸納洗澡 3 大重點部位：私隱部位、關節位、腋下。"
+    },
+    {
+      id: "C04", subject: "chinese", type: "multi",
+      prompt: "以下哪些衣物或用品需要「每天」更換或清洗？（多選）",
+      options: ["內衣褲", "書包", "襪子", "水壺", "皮鞋", "毛巾"],
+      answer: ["內衣褲", "襪子", "水壺", "毛巾"],
+      explain: "貼身衣物（內衣褲、襪子）及接觸口鼻汗液的水壺、毛巾要每天清洗；書包和皮鞋屬定期清潔。"
+    },
+    {
+      id: "C05", subject: "chinese", type: "fill",
+      homeworkTag: true,
+      prompt: "我們應該把穿過的鞋子放在 ______ 的地方。",
+      blanks: ["通風"],
+      wordBank: ["潮濕", "通風", "陰暗", "密閉"],
+      explain: "📌 功課重溫：穿過的鞋子有汗水，要放在「通風」的地方吹乾防臭。"
+    },
+    {
+      id: "C06", subject: "chinese", type: "mcq",
+      prompt: "判斷對錯：「跟好朋友共用帽子和梳子是沒有問題的。」",
+      options: ["✓ 正確", "✗ 錯誤"],
+      answer: "✗ 錯誤",
+      explain: "共用帽子和梳子容易傳播頭蝨或頭皮病菌，不可以共用！"
+    },
+    {
+      id: "C07", subject: "chinese", type: "mcq",
+      prompt: "處理骯髒衣物的正確次序是哪一個？",
+      options: [
+        "放入洗衣籃 → 放進洗衣機清洗 → 掛在陽光通風處晾乾 → 摺疊放進衣櫃",
+        "放進洗衣機清洗 → 放入洗衣籃 → 摺疊放進衣櫃 → 掛在陽光通風處晾乾",
+        "掛在陽光通風處晾乾 → 放入洗衣籃 → 放進洗衣機清洗 → 摺疊放進衣櫃"
+      ],
+      answer: "放入洗衣籃 → 放進洗衣機清洗 → 掛在陽光通風處晾乾 → 摺疊放進衣櫃",
+      explain: "記住 4 步口訣：放籃 → 清洗 → 晾乾 → 摺疊存放。"
+    },
+    {
+      id: "C08", subject: "chinese", type: "mcq",
+      prompt: "舒適的家居「不需要」以下哪一項條件？",
+      options: ["光線充足", "空氣流通", "佈置豪華", "地方乾爽"],
+      answer: "佈置豪華",
+      explain: "必考陷阱！舒適的家居只需要乾淨、光線充足、空氣流通、乾爽及空間充足，不必「佈置豪華」。"
+    },
+    {
+      id: "C09", subject: "chinese", type: "fill",
+      prompt: "家居清潔時，應以 1 份家用漂白水混和 ______ 份清水稀釋使用；另外，冷氣機的 ______ 需要定期清洗。",
+      blanks: ["99", "隔塵網"],
+      wordBank: ["10", "50", "99", "隔塵網", "電線", "遙控器"],
+      explain: "必背比例 1 : 99 稀釋漂白水！冷氣機要定期清洗「隔塵網」。"
+    },
+    {
+      id: "C10", subject: "chinese", type: "multi",
+      homeworkTag: true,
+      prompt: "男孩說「我從不收拾房間」（牀上有打開的零食罐、地上散落書本與皮球），可能引致哪些後果？（多選）",
+      options: ["引來蚊蟲", "找不到想找的物品", "容易發生家居意外", "容易引起火警"],
+      answer: ["引來蚊蟲", "找不到想找的物品", "容易發生家居意外"],
+      explain: "📌 功課重溫：留意牀上有「打開的零食罐」，所以一定會「引來蚊蟲」，連同找不到物品和易絆倒意外三項全選！"
+    },
+
+    // --- PART B: Science Unit 8: Heat (10 題) ---
+    {
+      id: "H01", subject: "unit8", type: "fill",
+      prompt: "Fill in the blanks (3 ways to produce heat): B______, r______ and using e______ produce heat.",
+      blanks: ["Burning", "rubbing", "electricity"],
+      wordBank: ["Burning", "rubbing", "electricity", "cooling", "blowing"],
+      explain: "課本教燃燒（Burning）同摩擦（rubbing），老師筆記特別補充第 3 種：using electricity（用電）。"
+    },
+    {
+      id: "H02", subject: "unit8", type: "multi",
+      homeworkTag: true,
+      prompt: "Select ALL the actions that produce heat.",
+      options: [
+        "Blowing on hot soup",
+        "Rubbing two stones together",
+        "Rubbing an eraser on paper",
+        "Lighting a campfire"
+      ],
+      answer: ["Rubbing two stones together", "Rubbing an eraser on paper", "Lighting a campfire"],
+      explain: "📌 功課重溫：記得唔好漏選「Rubbing two stones together」同「Rubbing an eraser on paper」！吹熱湯係降溫，不會生熱。"
+    },
+    {
+      id: "H03", subject: "unit8", type: "fill",
+      prompt: "Amir leaves an ice cube on a plate under the Sun. After some time, it melts. Heat has changed the ______ and ______ of the ice cube.",
+      blanks: ["size", "shape"],
+      wordBank: ["size", "shape", "texture", "colour"],
+      explain: "冰塊融化時，大小（size）和形狀（shape）都會一齊改變。"
+    },
+    {
+      id: "H04", subject: "unit8", type: "fill",
+      prompt: "When we iron a crumpled dress, heat changes its ______. When bread is toasted until burnt black, heat changes its ______.",
+      blanks: ["texture", "colour"],
+      wordBank: ["size", "shape", "texture", "colour", "color"],
+      explain: "燙平衣物改變質地（texture）；烤焦改變顏色（必用英式串法 colour！）。"
+    },
+    {
+      id: "H05", subject: "unit8", type: "fill",
+      homeworkTag: true,
+      prompt: "What will happen when there is no heat? (1) When there is no heat, we cannot ______. (2) When there is no heat, ______.",
+      blanks: ["cook our food.", "we cannot warm our bodies."],
+      wordBank: ["cook our food.", "cook any food.", "we cannot warm our bodies.", "we cannot iron our clothes."],
+      explain: "📌 功課重溫：老師訂正要寫「cook our food.」（不是 cook any food）同「we cannot warm our bodies.」，記得補 we cannot 同句號！"
+    },
+    {
+      id: "H06", subject: "unit8", type: "mcq",
+      prompt: "How can we use heat safely? Which sentence is NOT safe?",
+      options: [
+        "We should never play with fire.",
+        "We should not touch hot things with our bare hands.",
+        "We can wear oven gloves or use tongs to handle hot things.",
+        "We can use a roll of kitchen paper towels to carry a hot pot."
+      ],
+      answer: "We can use a roll of kitchen paper towels to carry a hot pot.",
+      explain: "廚房紙巾太薄且容易著火，唔可以用嚟端熱鍋！應該用隔熱手套（oven gloves）或夾子（tongs）。"
+    },
+    {
+      id: "H07", subject: "unit8", type: "fill",
+      prompt: "We should ask an adult for help when handling hot things because we can get ______ if we are not careful. If we touch hot things with bare hands, we can get ______.",
+      blanks: ["injured", "burnt"],
+      wordBank: ["injured", "burnt", "cold", "smooth"],
+      explain: "記住課本 p.98 筆記：玩火或不留神會 get injured（受傷）；赤手碰熱物會 get burnt（燙傷）。"
+    },
+    {
+      id: "H08", subject: "unit8", type: "mcq",
+      prompt: "True or False: It is safe to use matches when no adult is around.",
+      options: ["True", "False"],
+      answer: "False",
+      explain: "沒有大人陪同下使用火柴非常危險，所以係 False。"
+    },
+    {
+      id: "H09", subject: "unit8", type: "fill",
+      prompt: "A solar cooker cooks food without fire and does not use ______. It uses light from the ______ to produce ______.",
+      blanks: ["fuels", "Sun", "heat"],
+      wordBank: ["fuels", "Sun", "heat", "rubbing", "water"],
+      explain: "太陽能灶不用燃料（fuels），利用太陽（Sun）的光來產生熱（heat）。"
+    },
+    {
+      id: "H10", subject: "unit8", type: "multi",
+      prompt: "It is a very cold day. What can Sue do to keep herself warm? (Select all correct answers)",
+      options: [
+        "Rub her hands together.",
+        "Eat an ice cream.",
+        "Wear a sweater.",
+        "Play with her doll."
+      ],
+      answer: ["Rub her hands together.", "Wear a sweater."],
+      explain: "寒冷時可以搓手摩擦生熱（rub hands together），以及穿毛衣保暖（wear a sweater）。"
+    },
+
+    // --- PART C: Science Unit 11: Magnets (12 題) ---
+    {
+      id: "M01", subject: "unit11", type: "fill",
+      prompt: "A magnet is a metal that can pull or attract some types of metals, including ______ and ______. A magnet consists of the ______ and the ______.",
+      blanks: ["iron", "steel", "north pole", "south pole"],
+      wordBank: ["iron", "steel", "copper", "north pole", "south pole"],
+      explain: "老師筆記定義：磁鐵只吸 iron（鐵）同 steel（鋼），並有 north pole（北極）同 south pole（南極）。"
+    },
+    {
+      id: "M02", subject: "unit11", type: "mcq",
+      visual: "cars_repel",
+      prompt: "Look at the two magnetic toy cars: Car 1 [ N | S ] and Car 2 [ S | N ]. What will happen?",
+      options: [
+        "Like poles repel (push away from each other).",
+        "Opposite poles attract (pull towards each other)."
+      ],
+      answer: "Like poles repel (push away from each other).",
+      explain: "S 極對住 S 極係同極（like poles），同極相斥（repel）會互相推開！"
+    },
+    {
+      id: "M03", subject: "unit11", type: "mcq",
+      visual: "cars_attract",
+      prompt: "Look at the two magnetic toy cars: Car 1 [ N | S ] and Car 2 [ N | S ]. What will happen?",
+      options: [
+        "Like poles repel (push away from each other).",
+        "Opposite poles attract (pull towards each other)."
+      ],
+      answer: "Opposite poles attract (pull towards each other).",
+      explain: "S 極對住 N 極係異極（opposite poles），異極相吸（attract）會互相拉近吸在一起！"
+    },
+    {
+      id: "M04", subject: "unit11", type: "mcq",
+      prompt: "True or False: Magnets can attract all metals, including a copper coin and a gold ring.",
+      options: ["True", "False"],
+      answer: "False",
+      explain: "超級必考題！銅（copper）同黃金（gold）雖然是金屬，但磁鐵不能吸引它們。"
+    },
+    {
+      id: "M05", subject: "unit11", type: "fill",
+      prompt: "From the school worksheet: A hair pin is made of ______. A binder clip and screws are made of ______. A copper coin is made of ______, which a magnet ______ attract.",
+      blanks: ["iron", "steel", "copper", "cannot"],
+      wordBank: ["iron", "steel", "copper", "cannot", "can"],
+      explain: "工作紙實物必記：Hair pin (iron / 可吸)、Binder clip & Screws (steel / 可吸)、Copper coin (copper / 不可吸)。"
+    },
+    {
+      id: "M06", subject: "unit11", type: "multi",
+      prompt: "Select the things that a magnet would NOT attract.",
+      options: [
+        "Iron nail",
+        "Plastic toy truck",
+        "Paper boat",
+        "Wooden chopping board",
+        "Steel pot"
+      ],
+      answer: ["Plastic toy truck", "Paper boat", "Wooden chopping board"],
+      explain: "審題陷阱「NOT attract」！塑膠、紙、木頭都不會被磁鐵吸引；鐵釘和鋼鍋會被吸引。"
+    },
+    {
+      id: "M07", subject: "unit11", type: "fill",
+      prompt: "A magnet ______ move an iron object on top of a piece of paper because the paper is ______. A magnet ______ move it through a dictionary because the dictionary is ______.",
+      blanks: ["can", "thin", "cannot", "thick"],
+      wordBank: ["can", "cannot", "thin", "thick"],
+      explain: "工作紙 Part B 必考：紙張薄（thin）穿得過；字典厚（thick）穿不過！"
+    },
+    {
+      id: "M08", subject: "unit11", type: "mcq",
+      prompt: "Jamie has a bowl with sand, iron balls, glass marbles, steel needles and erasers. She uses a magnet to take some things out without touching them. Which things will STAY in the bowl?",
+      options: [
+        "Iron balls and steel needles",
+        "Sand, glass marbles and erasers"
+      ],
+      answer: "Sand, glass marbles and erasers",
+      explain: "審題陷阱！題目問「STAY in the bowl（留在碗裏）」的東西：鐵球和鋼針會被吸走，剩下沙、玻璃彈珠和橡皮擦。"
+    },
+    {
+      id: "M09", subject: "unit11", type: "mcq",
+      prompt: "Zainal tries to use a magnet to hold a note onto a board, but the magnet keeps falling down. What could the board be made of?",
+      options: ["iron", "steel", "plastic"],
+      answer: "plastic",
+      explain: "磁鐵吸住的是「板」，塑膠（plastic）不能被磁鐵吸引，所以磁鐵會掉下來。"
+    },
+    {
+      id: "M10", subject: "unit11", type: "mcq",
+      homeworkTag: true,
+      prompt: "In a fishing toy made of card paper fish with steel clips: (1) Which part does the magnet attract? (2) Why should you read 'Circle the pictures' carefully?",
+      options: [
+        "The steel clip; and follow the exact instruction (circle the whole picture, not just the letter).",
+        "The card paper fish; and only circle the letters A or D."
+      ],
+      answer: "The steel clip; and follow the exact instruction (circle the whole picture, not just the letter).",
+      explain: "📌 功課重溫：磁鐵吸的是鋼製迴紋針（steel clip），且看到 Circle the pictures 時要圈整幅圖畫，不要只圈字母！"
+    },
+    {
+      id: "M11", subject: "unit11", type: "mcq",
+      prompt: "True or False: Some gold coins and iron nails are mixed together. We can use a magnet to take the iron nails out without touching them with our hands.",
+      options: ["True", "False"],
+      answer: "True",
+      explain: "磁鐵會隔空吸出鐵釘（iron nails），而金幣（gold coins）不會被吸起，正好用來分類！"
+    },
+    {
+      id: "M12", subject: "unit11", type: "fill",
+      prompt: "Another word for 'attract' is ______. Magnets can be used to ______ things together or ______ things. A magnet can ______ things without having to ______ them.",
+      blanks: ["pull", "hold", "sort", "move", "touch"],
+      wordBank: ["pull", "hold", "sort", "move", "touch", "repel"],
+      explain: "課本核心生字總匯：attract = pull；兩大用途 hold 與 sort；隔空移動 move without touch。"
+    }
+  ];
+
+  const Q_BY_ID = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+
+  /* =========================
+     5. TOP BAR & NAVIGATION
+  ========================= */
+  function updateTopStats() {
+    document.getElementById("statStars").textContent = "⭐ " + state.stars;
+    const masteredCount = Object.keys(state.mastered).length;
+    document.getElementById("statMastered").textContent = `✅ ${masteredCount}/${QUESTIONS.length} 題`;
+
+    const zhBtn = document.getElementById("btnZhVoice");
+    zhBtn.textContent = state.settings.zhLang === "zh-HK" ? "🗣️ 粵語" : "🗣️ 普通話";
+
+    const spdBtn = document.getElementById("btnSpeed");
+    spdBtn.textContent = state.settings.rate < 0.85 ? "🐢 慢速 0.75x" : "🐇 正常語速";
+
+    const sfxBtn = document.getElementById("btnSfx");
+    sfxBtn.textContent = state.settings.sfx ? "🔊 音效開" : "🔇 靜音";
+  }
+
+  document.getElementById("btnZhVoice").addEventListener("click", () => {
+    state.settings.zhLang = state.settings.zhLang === "zh-HK" ? "zh-TW" : "zh-HK";
+    saveState();
+    speak(state.settings.zhLang === "zh-HK" ? "你好，一齊溫習常識啦！" : "你好，一起複習常識吧！", "zh");
+  });
+
+  document.getElementById("btnSpeed").addEventListener("click", () => {
+    state.settings.rate = state.settings.rate < 0.85 ? 0.95 : 0.75;
+    saveState();
+    playSound("click");
+  });
+
+  document.getElementById("btnSfx").addEventListener("click", () => {
+    state.settings.sfx = !state.settings.sfx;
+    saveState();
+    if (state.settings.sfx) playSound("click");
+  });
+
+  function switchView(view) {
+    currentView = view;
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.view === view);
+    });
+    ["teach", "games", "quiz", "records"].forEach(v => {
+      document.getElementById("view-" + v).classList.toggle("hidden", v !== view);
+    });
+    if (view === "teach") renderTeach();
+    if (view === "games") renderGame();
+    if (view === "quiz") renderQuizHome();
+    if (view === "records") renderRecords();
+  }
+
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      playSound("click");
+      switchView(btn.dataset.view);
+    });
+  });
+
+  document.getElementById("teachSubTabs").addEventListener("click", e => {
+    const btn = e.target.closest(".sub-tab");
+    if (!btn) return;
+    currentTeachTab = btn.dataset.teach;
+    document.querySelectorAll("#teachSubTabs .sub-tab").forEach(b => b.classList.toggle("active", b === btn));
+    playSound("click");
+    renderTeach();
+  });
+
+  document.getElementById("gameSubTabs").addEventListener("click", e => {
+    const btn = e.target.closest(".sub-tab");
+    if (!btn) return;
+    currentGameTab = btn.dataset.game;
+    document.querySelectorAll("#gameSubTabs .sub-tab").forEach(b => b.classList.toggle("active", b === btn));
+    playSound("click");
+    renderGame();
+  });
+
+  /* =========================
+     6. TEACH VIEW RENDERERS
+  ========================= */
+  function learnedBtnHtml(key, label) {
+    const isDone = !!state.learned[key];
+    return `<button class="btn btn-learned ${isDone ? "done" : ""}" data-learn-key="${key}">
+      ${isDone ? "✅ 已學會（+5⭐）" : "⬜ " + label}
+    </button>`;
+  }
+
+  function formatClozeLine(line, hiddenMode) {
+    return line.replace(/\{\{(.+?)\}\}/g, (_, word) => {
+      if (!hiddenMode) {
+        return `<strong style="color:#B45309; background:#FEF3C7; padding:1px 6px; border-radius:6px;">${word}</strong>`;
+      }
+      return `<span class="cloze-blank" data-cloze="1">${word}</span>`;
+    });
+  }
+
+  let clozeHidden = {};
+
+  function renderTeach() {
+    const root = document.getElementById("teachContent");
+    if (currentTeachTab === "mustknow") {
+      root.innerHTML = `
+        <div class="callout callout-tip">
+          💡 <strong>溫習貼士：</strong>按「🙈 遮字背誦」把關鍵字遮起來，試著自己背出嚟，再點灰色方格偷睇答案！
+        </div>
+        ${MUST_KNOW_CARDS.map(card => {
+          const isHidden = !!clozeHidden[card.id];
+          return `
+            <div class="card theme-amber">
+              <div class="card-head">
+                <h2 class="card-title">${card.title} <span class="tag ${card.badgeClass}">${card.badge}</span></h2>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                  <button class="btn btn-speak" data-speak="${card.id}">🔊 朗讀</button>
+                  <button class="btn btn-ghost" data-toggle-cloze="${card.id}">${isHidden ? "👁️ 顯示全部" : "🙈 遮字背誦"}</button>
+                  ${learnedBtnHtml(card.id, "我背熟咗！")}
+                </div>
+              </div>
+              <div style="font-weight:800; font-size:1.08rem; color:#92400E;">${card.question}</div>
+              <div class="recite-box">
+                ${card.lines.map(l => `<div>${formatClozeLine(l, isHidden)}</div>`).join("")}
+              </div>
+              <div class="muted">${card.tip}</div>
+            </div>
+          `;
+        }).join("")}
+      `;
+    } else if (currentTeachTab === "chinese") {
+      renderTeachChinese(root);
+    } else if (currentTeachTab === "unit8") {
+      renderTeachUnit8(root);
+    } else if (currentTeachTab === "unit11") {
+      renderTeachUnit11(root);
+    }
+  }
+
+  function renderTeachChinese(root) {
+    const washSteps = [
+      "1. 用水弄濕雙手",
+      "2. 加入適量洗手液",
+      "3. 用手擦出泡沫",
+      "4. 最少用 20 秒洗擦手指、指縫、指甲四周、手掌和手背",
+      "5. 用水沖洗乾淨",
+      "6. 用清潔的毛巾或抹手紙抹乾雙手"
+    ];
+    root.innerHTML = `
+      <div class="card theme-teal">
+        <div class="card-head">
+          <h2 class="card-title">🧼 第 1 課《身體常清潔》</h2>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn btn-speak" data-speak-text="進食前和如廁後要洗手。用洗手液最少用二十秒洗擦雙手。缺水時可用酒精搓手液。洗澡要注意私隱部位、關節位和腋下。" data-speak-lang="zh">🔊 朗讀重點</button>
+            ${learnedBtnHtml("zh_l1", "學會第 1 課")}
+          </div>
+        </div>
+        <p><strong>👆 點擊複習正確洗手 6 步驟（最少 20 秒！）：</strong></p>
+        <div class="grid-2" id="washChecklist">
+          ${washSteps.map((s, idx) => `
+            <div class="step-chip" data-step-toggle="1">
+              <span class="step-num">${idx + 1}</span>
+              <span>${s}</span>
+            </div>
+          `).join("")}
+        </div>
+        <div class="callout callout-warn">
+          ⚠️ <strong>判斷題陷阱：</strong>「如廁後和進食前<strong>才</strong>需要洗手。」→ <strong>✗ 錯！</strong> 玩耍後、觸摸污物／動物後、外出回家後都要洗手！<br>
+          💧 <strong>缺水時：</strong>用<strong>酒精搓手液</strong>搓洗最少 20 秒至乾透。❌ 不可用衣服抹手！
+        </div>
+        <div class="grid-3">
+          <div class="callout callout-ok" style="margin:0;">
+            <strong>😊 洗臉特別注意：</strong><br>① 眼角　② 耳背　③ 頸<br><span class="muted">順序：濕毛巾→洗臉→洗毛巾→晾毛巾</span>
+          </div>
+          <div class="callout callout-ok" style="margin:0;">
+            <strong>🚿 洗澡特別注意（筆記）：</strong><br>① 私隱部位　② 關節位　③ 腋下<br><span class="muted">另定期修剪手指甲、腳甲</span>
+          </div>
+          <div class="callout callout-ok" style="margin:0;">
+            <strong>🧴 身體 vs 廚具清潔：</strong><br>✅ 身體：洗髮露、洗手液、沐浴露、毛巾、牙刷<br>❌ 非身體：洗潔精、百潔布
+          </div>
+        </div>
+      </div>
+
+      <div class="card theme-teal">
+        <div class="card-head">
+          <h2 class="card-title">👕 第 2 課《衣物、用品常清潔》</h2>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn btn-speak" data-speak-text="內衣褲、襪子、水壺和毛巾要每天清洗。穿過的鞋子要放在通風的地方。牙刷、毛巾、內衣褲、水壺和帽子不可以共用。" data-speak-lang="zh">🔊 朗讀重點</button>
+            ${learnedBtnHtml("zh_l2", "學會第 2 課")}
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <tr><th>清潔頻率</th><th>對應衣物與用品</th></tr>
+            <tr><td><strong>每天更換／清洗</strong></td><td><strong>內衣褲、襪子、水壺、毛巾／手帕</strong></td></tr>
+            <tr><td><strong>定期清潔／更換</strong></td><td>校服、睡衣、皮鞋／運動鞋、書包、枕頭、梳子、牙刷</td></tr>
+          </table>
+        </div>
+        <p><strong>🧺 處理骯髒衣物 4 步驟：</strong> <code>1. 放入洗衣籃</code> → <code>2. 洗衣機清洗</code> → <code>3. 陽光通風處晾乾</code> → <code>4. 摺疊／掛好放進衣櫃</code></p>
+        <p><strong>👟 鞋子清潔：</strong>穿鞋前先穿<strong>襪子</strong>吸汗；穿過的鞋子放在<strong>通風</strong>的地方。</p>
+        <div class="grid-3">
+          <div class="callout callout-tip" style="margin:0; text-align:center;">
+            <svg width="56" height="44" viewBox="0 0 60 44"><path d="M8 16 L14 38 H46 L52 16 Z" fill="none" stroke="#1E40AF" stroke-width="3"/><path d="M22 8 V24 M27 6 V24 M32 8 V24 M37 11 V24" stroke="#1E40AF" stroke-width="2.5" stroke-linecap="round"/></svg>
+            <div><strong>水盆內有手</strong>：手洗</div>
+          </div>
+          <div class="callout callout-tip" style="margin:0; text-align:center;">
+            <svg width="56" height="44" viewBox="0 0 60 44"><path d="M8 16 L14 38 H46 L52 16 Z" fill="none" stroke="#DC2626" stroke-width="3"/><path d="M14 10 L46 38 M46 10 L14 38" stroke="#DC2626" stroke-width="3"/></svg>
+            <div><strong>水盆畫交叉 ✗</strong>：不可水洗</div>
+          </div>
+          <div class="callout callout-tip" style="margin:0; text-align:center;">
+            <svg width="56" height="44" viewBox="0 0 60 44"><path d="M8 16 L14 38 H46 L52 16 Z" fill="none" stroke="#1E40AF" stroke-width="3"/><text x="30" y="31" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E40AF">40℃</text></svg>
+            <div><strong>40℃</strong>：可用機洗，最高水溫 40℃</div>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="callout callout-warn" style="margin:0;">
+            ❌ <strong>不可以共用（✗ share）：</strong><br>牙刷、毛巾、內衣褲、水壺、梳子、運動鞋、帽子、手帕、餐具
+          </div>
+          <div class="callout callout-ok" style="margin:0;">
+            ✅ <strong>可以共用（✓ share）：</strong><br>文具、玩具、<strong>書包</strong>（老師筆記歸類）、鉛筆、足球、圖書
+          </div>
+        </div>
+      </div>
+
+      <div class="card theme-teal">
+        <div class="card-head">
+          <h2 class="card-title">🏠 第 3 課《家居常清潔》</h2>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn btn-speak" data-speak-text="舒適的家居要光線充足、空氣流通、地方乾爽、整齊衛生和活動空間充足，不需要佈置豪華。清潔家居可用一比九十九的漂白水，也要定期清洗冷氣機隔塵網。" data-speak-lang="zh">🔊 朗讀重點</button>
+            ${learnedBtnHtml("zh_l3", "學會第 3 課")}
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="callout callout-ok" style="margin:0;">
+            ✅ <strong>舒適家居 5 大條件：</strong><br>活動空間充足、光線充足、整齊衛生、空氣流通、地方乾爽<br>
+            ❌ <strong>不需要：佈置豪華</strong>（必考陷阱！）
+          </div>
+          <div class="callout callout-tip" style="margin:0;">
+            🧪 <strong>必背數據與零件：</strong><br>
+            1. 漂白水比例：<strong>1 份家用漂白水 ： 99 份清水（1 : 99）</strong><br>
+            2. 冷氣機定期清洗：<strong>隔塵網</strong>
+          </div>
+        </div>
+        <div class="callout callout-warn">
+          🚫 <strong>三大破壞周邊環境衛生行為：</strong>① 把垃圾拋出窗外　② 把垃圾掃出門外走廊　③ 任由小狗隨處排便不清理<br>
+          🐛 <strong>情景提醒：</strong>「從不收拾房間」如果圖中有<strong>開蓋零食罐</strong>，記住一定會<strong>引來蚊蟲</strong>！
+        </div>
+      </div>
+    `;
+  }
+
+  let selectedHeatIdx = 0;
+  function renderTeachUnit8(root) {
+    const obj = UNIT8_HEAT_LAB[selectedHeatIdx];
+    root.innerHTML = `
+      <div class="card theme-orange">
+        <div class="card-head">
+          <h2 class="card-title">🔥 1. Ways to Produce Heat（產生熱的 3 種方法）</h2>
+          ${learnedBtnHtml("sci_u8", "學會 Unit 8")}
+        </div>
+        <div class="grid-3">
+          <div class="callout callout-tip" style="margin:0; border-left-color:var(--orange); background:#FFF7ED; color:#9A3412;">
+            <strong>1. Burning（燃燒）</strong><br>
+            campfire, burning wood, burning charcoal, gas stove<br>
+            <button class="btn btn-speak" style="margin-top:8px;" data-speak-text="Burning wood or charcoal produces heat." data-speak-lang="en">🔊 Listen</button>
+          </div>
+          <div class="callout callout-tip" style="margin:0; border-left-color:var(--orange); background:#FFF7ED; color:#9A3412;">
+            <strong>2. Rubbing（摩擦）</strong><br>
+            rubbing hands, two stones, sandpaper, <strong>an eraser on paper</strong>!<br>
+            <button class="btn btn-speak" style="margin-top:8px;" data-speak-text="Rubbing hands, two stones, or an eraser on paper produces heat." data-speak-lang="en">🔊 Listen</button>
+          </div>
+          <div class="callout callout-tip" style="margin:0; border-left-color:var(--orange); background:#FFF7ED; color:#9A3412;">
+            <strong>3. Using electricity（用電）</strong><br>
+            老師筆記補充！e.g. hairdryer, electric iron<br>
+            <button class="btn btn-speak" style="margin-top:8px;" data-speak-text="Using electricity can also produce heat." data-speak-lang="en">🔊 Listen</button>
+          </div>
+        </div>
+        <div class="callout callout-warn" style="margin-top:12px;">
+          ❌ <strong>不產生熱的干擾項：</strong>blowing on hot soup（吹氣降溫）、singing、watering a plant。<br>
+          🧣 <strong>天冷保暖：</strong><code>rub hands together</code>（生熱）＋ <code>wear a sweater</code>（保暖），絕不可 <code>touch the fire</code>！
+        </div>
+      </div>
+
+      <div class="card theme-orange">
+        <div class="card-head">
+          <h2 class="card-title">🧪 2. 互動小實驗：How Heat Changes Things</h2>
+          <button class="btn btn-speak" data-speak-text="Heat can change the size, shape, texture and colour of things." data-speak-lang="en">🔊 讀核心句</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          ${UNIT8_HEAT_LAB.map((item, idx) => `
+            <button class="btn ${idx === selectedHeatIdx ? "btn-orange" : "btn-ghost"}" data-heat-idx="${idx}">${item.name}</button>
+          `).join("")}
+        </div>
+        <div class="lab-stage">
+          <div class="heat-compare">
+            <div class="heat-box">
+              <div class="muted">Before 受熱前</div>
+              <span class="heat-emoji">${obj.beforeIcon}</span>
+            </div>
+            <div style="font-size:1.6rem; font-weight:900; color:#EA580C;">➡️ 🔥 Heat ➡️</div>
+            <div class="heat-box">
+              <div class="muted">After 受熱後</div>
+              <span class="heat-emoji">${obj.afterIcon}</span>
+            </div>
+          </div>
+          <div style="text-align:center;">
+            <span class="tag tag-orange" style="font-size:0.95rem;">Change in: <strong>${obj.aspect}</strong></span>
+            <p style="font-size:1.08rem; font-weight:800; margin:8px 0;">"${obj.sentence}"</p>
+            <p class="muted">${obj.tip}</p>
+            <button class="btn btn-speak" data-speak-text="${obj.sentence}" data-speak-lang="en">🔊 朗讀英文實驗結果</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card theme-orange">
+        <h2 class="card-title">⚡ 3. 沒有熱會怎樣？ &amp; 安全用品 / 太陽能灶</h2>
+        <div class="grid-2">
+          <div class="callout callout-ok" style="margin:0;">
+            <strong>📝 必背「When there is no heat」3 句：</strong><br>
+            1. When there is no heat, we cannot <strong>cook our food.</strong><br>
+            2. When there is no heat, <strong>we cannot iron our clothes.</strong><br>
+            3. When there is no heat, <strong>we cannot warm our bodies.</strong><br>
+            <button class="btn btn-speak" style="margin-top:8px;" data-speak-text="When there is no heat, we cannot cook our food, we cannot iron our clothes, and we cannot warm our bodies." data-speak-lang="en">🔊 Listen</button>
+          </div>
+          <div class="callout callout-tip" style="margin:0;">
+            <strong>🧤 廚房安全 &amp; ☀️ Solar Cookers：</strong><br>
+            ✅ Safe: <strong>oven gloves</strong>, <strong>thick kitchen towel</strong><br>
+            ❌ Unsafe: <strong>kitchen paper towel roll</strong>（易燃）, <strong>metal ladle</strong>（會傳熱燙手）<br>
+            ☀️ Solar cooker: cooks <strong>without fire</strong>, does not use <strong>fuels</strong>, uses light from the <strong>Sun</strong>.
+          </div>
+        </div>
+      </div>
+
+      <div class="card theme-orange">
+        <h2 class="card-title">🃏 4. Unit 8 互動生字卡（點擊翻卡＋英式發音）</h2>
+        <div class="grid-4">
+          ${UNIT8_VOCAB.map((v, i) => `
+            <div class="vocab-card orange" data-vocab-toggle="u8_${i}">
+              <div>
+                <div class="vocab-word">${v.en}</div>
+                <div class="vocab-back hidden" id="vb_u8_${i}">
+                  <div class="vocab-zh">${v.zh}</div>
+                  <div class="vocab-tip">${v.tip}</div>
+                </div>
+              </div>
+              <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;">
+                <span class="muted">點擊翻卡</span>
+                <button class="btn btn-speak" style="min-height:36px; padding:4px 10px;" data-speak-text="${v.en}" data-speak-lang="en">🔊</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  let magnetLab = { left: "NS", right: "SN", status: "ready" };
+  let thicknessMode = "thin";
+
+  function renderTeachUnit11(root) {
+    const isSame = magnetLab.left[1] === magnetLab.right[0];
+    const animLeft = magnetLab.status === "tested" ? (isSame ? "repel-left" : "attract-left") : "";
+    const animRight = magnetLab.status === "tested" ? (isSame ? "repel-right" : "attract-right") : "";
+    let bannerHtml = `<span class="result-banner result-ready">點按「▶️ 測試磁力！」看看兩架車點樣郁！</span>`;
+    if (magnetLab.status === "tested") {
+      bannerHtml = isSame
+        ? `<span class="result-banner result-repel">← → Like poles repel!（同極相斥：互相推開！）</span>`
+        : `<span class="result-banner result-attract">→ ← Opposite poles attract!（異極相吸：吸埋一齊！）</span>`;
+    }
+
+    const carSvg = (poles, dirArrow) => {
+      const p1 = poles[0], p2 = poles[1];
+      const c1 = p1 === "N" ? "#EF4444" : "#3B82F6";
+      const c2 = p2 === "N" ? "#EF4444" : "#3B82F6";
+      return `
+        <svg width="136" height="92" viewBox="0 0 136 92">
+          ${dirArrow ? `<text x="68" y="20" text-anchor="middle" font-size="22" font-weight="900" fill="#1E293B">${dirArrow}</text>` : ""}
+          <rect x="12" y="28" width="112" height="38" rx="8" fill="#E2E8F0" stroke="#475569" stroke-width="2.5"/>
+          <rect x="18" y="34" width="50" height="26" rx="4" fill="${c1}"/>
+          <rect x="68" y="34" width="50" height="26" rx="4" fill="${c2}"/>
+          <text x="43" y="53" text-anchor="middle" font-size="16" font-weight="900" fill="#FFFFFF">${p1}</text>
+          <text x="93" y="53" text-anchor="middle" font-size="16" font-weight="900" fill="#FFFFFF">${p2}</text>
+          <circle cx="34" cy="74" r="10" fill="#334155"/>
+          <circle cx="102" cy="74" r="10" fill="#334155"/>
+        </svg>
+      `;
+    };
+
+    const leftArrow = magnetLab.status === "tested" ? (isSame ? "⬅️" : "➡️") : "";
+    const rightArrow = magnetLab.status === "tested" ? (isSame ? "➡️" : "⬅️") : "";
+
+    root.innerHTML = `
+      <div class="card theme-blue">
+        <div class="card-head">
+          <h2 class="card-title">🚗 1. 互動磁力小車實驗（Poles of a Magnet）</h2>
+          ${learnedBtnHtml("sci_u11", "學會 Unit 11")}
+        </div>
+        <div class="magnet-stage">
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:8px;">
+            <button class="btn btn-ghost" data-flip-car="left">🔄 反轉左車磁極</button>
+            <button class="btn btn-blue" data-test-cars="1">▶️ 測試磁力！</button>
+            <button class="btn btn-ghost" data-flip-car="right">🔄 反轉右車磁極</button>
+          </div>
+          <div class="track">
+            <div class="car-wrap ${animLeft}">${carSvg(magnetLab.left, leftArrow)}</div>
+            <div class="car-wrap ${animRight}">${carSvg(magnetLab.right, rightArrow)}</div>
+          </div>
+          <div>${bannerHtml}</div>
+          <p class="muted" style="margin-top:8px;">超快記法：面對面字母<strong>一樣</strong>（S對S / N對N）= <strong>repel</strong>（推開）；<strong>唔一樣</strong>（S對N）= <strong>attract</strong>（吸埋）。</p>
+        </div>
+      </div>
+
+      <div class="card theme-blue">
+        <div class="card-head">
+          <h2 class="card-title">📄 2. 學校工作紙：8 件物品測試 &amp; 厚薄實驗</h2>
+          <button class="btn btn-speak" data-speak-text="Iron, steel and copper are metals. Only iron and steel can be attracted by magnets." data-speak-lang="en">🔊 Listen Rule</button>
+        </div>
+        <p><strong>👆 點擊每件物品，睇材質同能否被磁鐵吸引：</strong></p>
+        <div class="grid-4">
+          ${UNIT11_WORKSHEET_ITEMS.map((it, idx) => `
+            <div class="vocab-card" data-ws-item="${idx}">
+              <div>
+                <div style="font-size:1.5rem;">${it.icon} <strong>${it.name}</strong></div>
+                <div class="muted">${it.zh}</div>
+                <div class="hidden" id="ws_rev_${idx}" style="margin-top:6px;">
+                  <span class="tag ${it.attract ? "tag-green" : "tag-red"}">Material: ${it.material}</span>
+                  <div style="font-weight:800; margin-top:4px; color:${it.attract ? "#166534" : "#991B1B"};">
+                    ${it.attract ? "✅ Yes, it can" : "❌ No, it can't"}
+                  </div>
+                </div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="callout callout-warn" style="margin-top:14px;">
+          ⚠️ <strong>必背金屬陷阱：</strong>以上 3 種金屬是 <strong>Iron, steel, copper</strong>，但只有 <strong>Iron and steel</strong> 能被磁鐵吸！<strong>Copper（銅）</strong>同 <strong>Gold（金）</strong>都吸唔到！
+        </div>
+
+        <div class="magnet-stage" style="text-align:left;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <strong>📐 厚薄實驗（Thickness Experiment）：</strong>
+            <div style="display:flex; gap:8px;">
+              <button class="btn ${thicknessMode === "thin" ? "btn-blue" : "btn-ghost"}" data-thick="thin">📄 Thin Paper（薄紙）</button>
+              <button class="btn ${thicknessMode === "thick" ? "btn-blue" : "btn-ghost"}" data-thick="thick">📕 Thick Dictionary（厚字典）</button>
+            </div>
+          </div>
+          <div style="margin-top:12px; background:#fff; border-radius:14px; padding:14px; border:2px solid #BFDBFE;">
+            ${thicknessMode === "thin"
+              ? `<div style="font-size:1.05rem; font-weight:800; color:#166534;">✅ [ Yes ], the magnet [ can ] move the iron object on top of a piece of paper because the paper is [ thin ].</div>
+                 <div class="muted" style="margin-top:4px;">薄紙阻隔唔到磁力，所以隔住紙都可以移動鐵釘！</div>`
+              : `<div style="font-size:1.05rem; font-weight:800; color:#991B1B;">❌ [ No ], the magnet [ cannot ] move the iron object on top of a dictionary because the dictionary is [ thick ].</div>
+                 <div class="muted" style="margin-top:4px;">字典太厚了，磁鐵隔住字典就吸唔郁鐵釘！</div>`
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="card theme-blue">
+        <h2 class="card-title">🏗️ 3. Uses, Extra Knowledge &amp; 審題陷阱</h2>
+        <div class="grid-2">
+          <div class="callout callout-tip" style="margin:0;">
+            <strong>Two Uses of Magnets：</strong><br>
+            1. <strong>Hold</strong> things together（吸住紙張、刀架、鑰匙）<br>
+            2. <strong>Sort</strong> things（廢料場 <code>scrapyard</code> 分類鐵/鋼；分開 <code>gold coins</code> &amp; <code>iron nails</code>）<br>
+            💡 Synonym for <code>attract</code> = <strong><code>pull</code></strong>
+          </div>
+          <div class="callout callout-warn" style="margin:0;">
+            <strong>⚠️ 審題兩大陷阱：</strong><br>
+            • 問 <code>stay in the bowl</code> → 選<strong>留低不被吸</strong>嘅非磁性物！<br>
+            • 問 <code>would NOT attract</code> → 圈<strong>吸唔到</strong>嘅物品！<br>
+            🪨 天然磁石：<strong>Lodestone</strong> ｜ 💪 最強磁鐵：<strong>Neodymium magnets</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="card theme-blue">
+        <h2 class="card-title">🃏 4. Unit 11 互動生字卡（點擊翻卡＋英式發音）</h2>
+        <div class="grid-4">
+          ${UNIT11_VOCAB.map((v, i) => `
+            <div class="vocab-card" data-vocab-toggle="u11_${i}">
+              <div>
+                <div class="vocab-word">${v.en}</div>
+                <div class="vocab-back hidden" id="vb_u11_${i}">
+                  <div class="vocab-zh">${v.zh}</div>
+                  <div class="vocab-tip">${v.tip}</div>
+                </div>
+              </div>
+              <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;">
+                <span class="muted">點擊翻卡</span>
+                <button class="btn btn-speak" style="min-height:36px; padding:4px 10px;" data-speak-text="${v.en}" data-speak-lang="en">🔊</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  /* =========================
+     7. INTERACTIVE GAMES
+  ========================= */
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  const MAGNET_GAME_ITEMS = [
+    ...UNIT11_WORKSHEET_ITEMS.map(x => ({ name: x.name, zh: x.zh, icon: x.icon, attract: x.attract, why: `材質係 ${x.material}` })),
+    { name: "Gold ring", zh: "金戒指", icon: "💍", attract: false, why: "黃金是金屬，但磁鐵不能吸引金！" },
+    { name: "Iron nail", zh: "鐵釘", icon: "📍", attract: true, why: "鐵（Iron）可以被磁鐵吸引！" }
+  ];
+
+  const SHARE_GAME_ITEMS = [
+    { name: "牙刷", icon: "🪥", share: false, why: "直接接觸口腔，絕對不可共用！" },
+    { name: "毛巾", icon: "🧻", share: false, why: "抹臉抹汗貼身物品，不可共用！" },
+    { name: "帽子", icon: "🧢", share: false, why: "共用帽子容易傳播頭蝨或頭皮病菌！" },
+    { name: "水壺", icon: "🍼", share: false, why: "直接接觸嘴巴，不可共用！" },
+    { name: "梳子", icon: "🪮", share: false, why: "接觸頭髮頭皮，不可共用！" },
+    { name: "文具", icon: "🖍️", share: true, why: "鉛筆、擦膠等文具可以共用。" },
+    { name: "玩具", icon: "🧸", share: true, why: "玩具、足球可以同朋友一齊玩。" },
+    { name: "書包", icon: "🎒", share: true, why: "老師筆記將書包歸入可以共用（✓ share）！" }
+  ];
+
+  const ORDER_ROUNDS = [
+    {
+      title: "第一關：處理骯髒衣物的正確 4 步驟",
+      correct: ["把髒衣物放進洗衣籃", "放進洗衣機加入洗衣液清洗", "掛在陽光充足、通風的地方晾乾", "摺疊整齊或掛好放進衣櫃"]
+    },
+    {
+      title: "第二關：正確洗臉的 4 步驟",
+      correct: ["弄濕毛巾", "清洗臉部（特別注意眼角、耳背、頸）", "清洗毛巾", "晾毛巾"]
+    }
+  ];
+
+  let gameState = {
+    magnetSort: null,
+    shareSort: null,
+    orderSteps: null
+  };
+
+  function initSortGame(type) {
+    const items = type === "magnetSort" ? shuffle(MAGNET_GAME_ITEMS) : shuffle(SHARE_GAME_ITEMS);
+    gameState[type] = { items, idx: 0, score: 0, feedback: null, done: false };
+  }
+
+  function initOrderGame(roundIdx = 0) {
+    const r = ORDER_ROUNDS[roundIdx];
+    gameState.orderSteps = {
+      roundIdx,
+      shuffled: shuffle(r.correct),
+      picked: [],
+      errorMsg: null,
+      done: false
+    };
+  }
+
+  function renderGame() {
+    const root = document.getElementById("gameContent");
+    if (currentGameTab === "magnetSort") {
+      if (!gameState.magnetSort) initSortGame("magnetSort");
+      const g = gameState.magnetSort;
+      if (g.done) {
+        root.innerHTML = gameDoneHtml("🧲 磁鐵吸吸樂", g.score, g.items.length, "magnetSort");
+        return;
+      }
+      const cur = g.items[g.idx];
+      root.innerHTML = `
+        <div class="card theme-blue">
+          <div class="card-head">
+            <h2 class="card-title">🧲 磁鐵吸吸樂（第 ${g.idx + 1} / ${g.items.length} 題，唔重複）</h2>
+            <span class="tag tag-blue">得分：${g.score}</span>
+          </div>
+          <div style="text-align:center; padding:18px 8px;">
+            <div style="font-size:3.5rem;">${cur.icon}</div>
+            <div style="font-size:1.5rem; font-weight:900; margin:6px 0;">${cur.name}</div>
+            <div class="muted" style="margin-bottom:12px;">${cur.zh}</div>
+            <button class="btn btn-speak" style="margin-bottom:16px;" data-speak-text="${cur.name}" data-speak-lang="en">🔊 Listen</button>
+            <div class="grid-2" style="max-width:520px; margin:0 auto;">
+              <button class="btn btn-blue" style="min-height:58px; font-size:1.05rem;" data-sort-ans="true">🧲 Can Attract（吸到）</button>
+              <button class="btn btn-ghost" style="min-height:58px; font-size:1.05rem;" data-sort-ans="false">🚫 Cannot Attract（吸唔到）</button>
+            </div>
+          </div>
+          ${g.feedback ? `<div class="feedback-box ${g.feedback.ok ? "feedback-ok" : "feedback-no"}">${g.feedback.msg}</div>` : ""}
+        </div>
+      `;
+    } else if (currentGameTab === "shareSort") {
+      if (!gameState.shareSort) initSortGame("shareSort");
+      const g = gameState.shareSort;
+      if (g.done) {
+        root.innerHTML = gameDoneHtml("🧼 共用分類大挑戰", g.score, g.items.length, "shareSort");
+        return;
+      }
+      const cur = g.items[g.idx];
+      root.innerHTML = `
+        <div class="card theme-teal">
+          <div class="card-head">
+            <h2 class="card-title">🧼 共用分類大挑戰（第 ${g.idx + 1} / ${g.items.length} 題，唔重複）</h2>
+            <span class="tag tag-teal">得分：${g.score}</span>
+          </div>
+          <div style="text-align:center; padding:18px 8px;">
+            <div style="font-size:3.5rem;">${cur.icon}</div>
+            <div style="font-size:1.6rem; font-weight:900; margin:6px 0;">${cur.name}</div>
+            <button class="btn btn-speak" style="margin-bottom:16px;" data-speak-text="${cur.name}" data-speak-lang="zh">🔊 讀出名稱</button>
+            <div class="grid-2" style="max-width:520px; margin:0 auto;">
+              <button class="btn btn-teal" style="min-height:58px; font-size:1.05rem;" data-sort-ans="true">✅ 可以共用（✓ share）</button>
+              <button class="btn btn-coral" style="min-height:58px; font-size:1.05rem;" data-sort-ans="false">❌ 不可以共用（✗ share）</button>
+            </div>
+          </div>
+          ${g.feedback ? `<div class="feedback-box ${g.feedback.ok ? "feedback-ok" : "feedback-no"}">${g.feedback.msg}</div>` : ""}
+        </div>
+      `;
+    } else if (currentGameTab === "orderSteps") {
+      if (!gameState.orderSteps) initOrderGame(0);
+      const g = gameState.orderSteps;
+      const r = ORDER_ROUNDS[g.roundIdx];
+      root.innerHTML = `
+        <div class="card theme-orange">
+          <div class="card-head">
+            <h2 class="card-title">📋 ${r.title}</h2>
+            <div style="display:flex; gap:8px;">
+              <button class="btn ${g.roundIdx === 0 ? "btn-orange" : "btn-ghost"}" data-order-round="0">第 1 關：衣物</button>
+              <button class="btn ${g.roundIdx === 1 ? "btn-orange" : "btn-ghost"}" data-order-round="1">第 2 關：洗臉</button>
+            </div>
+          </div>
+          <p class="muted">由第 1 步到第 4 步，順序點擊下面嘅步驟卡片：</p>
+          <div class="grid-2">
+            ${g.shuffled.map((txt, i) => {
+              const pos = g.picked.indexOf(txt);
+              return `
+                <button class="step-chip ${pos >= 0 ? "checked" : ""}" style="text-align:left; font-size:0.98rem;" data-order-pick="${i}" ${pos >= 0 ? "disabled" : ""}>
+                  <span class="step-num">${pos >= 0 ? pos + 1 : "?"}</span>
+                  <span>${txt}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+          ${g.errorMsg ? `<div class="feedback-box feedback-no">${g.errorMsg}</div>` : ""}
+          ${g.done ? `
+            <div class="feedback-box feedback-ok">
+              🎉 全部排啱晒！（+3 ⭐）
+              <div style="margin-top:8px;">
+                <button class="btn btn-orange" data-order-round="${g.roundIdx === 0 ? 1 : 0}">
+                  ${g.roundIdx === 0 ? "➡️ 挑戰第 2 關（洗臉）" : "🔄 再玩第 1 關（衣物）"}
+                </button>
+              </div>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+  }
+
+  function gameDoneHtml(title, score, total, gameKey) {
+    return `
+      <div class="card theme-teal" style="text-align:center; padding:28px;">
+        <div style="font-size:3rem;">🏆</div>
+        <h2>${title} 完成！</h2>
+        <p style="font-size:1.25rem; font-weight:800;">你答對咗 ${score} / ${total} 題！</p>
+        <button class="btn btn-teal" data-restart-game="${gameKey}">🔄 再玩一局（重新洗牌）</button>
+      </div>
+    `;
+  }
+
+  /* =========================
+     8. QUIZ & ANTI-REPETITION ENGINE
+  ========================= */
+  let quizSession = null;
+
+  function renderQuizHome() {
+    if (quizSession) {
+      renderQuizActive();
+      return;
+    }
+    const root = document.getElementById("quizContent");
+    const unmastered = QUESTIONS.filter(q => !state.mastered[q.id]);
+    const mistakeCount = state.mistakes.length;
+
+    root.innerHTML = `
+      <div class="card theme-purple">
+        <div class="card-head">
+          <h2 class="card-title">📝 選擇溫習／測驗模式</h2>
+          <span class="tag tag-green">已掌握：${Object.keys(state.mastered).length} / ${QUESTIONS.length} 題</span>
+        </div>
+        <p class="muted">系統會自動記錄你答啱嘅題目。用「智慧溫習」<strong>唔會成日重複做已經識嘅題目</strong>，直接集中攻克未熟同錯題！</p>
+
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="card" style="margin:0; border:2px solid #C4B5FD; background:#FAF5FF;">
+            <h3 style="margin-top:0;">✨ 智慧溫習（只練未掌握，唔重複）</h3>
+            <p class="muted">目前仲有 <strong>${unmastered.length}</strong> 題未掌握（錯題優先）。</p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button class="btn btn-purple" data-start-quiz="smart_all">🚀 開始全部未掌握 (${unmastered.length})</button>
+              <button class="btn btn-ghost" data-start-quiz="smart_chinese">🧼 只練常識</button>
+              <button class="btn btn-ghost" data-start-quiz="smart_unit8">🔥 只練 Unit 8</button>
+              <button class="btn btn-ghost" data-start-quiz="smart_unit11">🧲 只練 Unit 11</button>
+            </div>
+          </div>
+
+          <div class="card" style="margin:0; border:2px solid #F9A8D4; background:#FDF2F8;">
+            <h3 style="margin-top:0;">🎯 專攻錯題本 &amp; 🏆 模擬考卷</h3>
+            <p class="muted">錯題本目前有 <strong>${mistakeCount}</strong> 題（含平時功課真實錯題）。</p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button class="btn btn-coral" data-start-quiz="mistakes" ${mistakeCount === 0 ? "disabled" : ""}>🎯 重練錯題 (${mistakeCount})</button>
+              <button class="btn btn-amber" data-start-quiz="mock_15">🏆 15 題模擬小測</button>
+              <button class="btn btn-blue" data-start-quiz="mock_32">📋 32 題全卷模擬</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function startQuiz(mode) {
+    let pool = [];
+    let label = "";
+    if (mode.startsWith("smart_")) {
+      const sub = mode.replace("smart_", "");
+      const unmastered = QUESTIONS.filter(q => !state.mastered[q.id] && (sub === "all" || q.subject === sub));
+      // Mistakes first, then remaining unmastered
+      const mSet = new Set(state.mistakes);
+      pool = [
+        ...unmastered.filter(q => mSet.has(q.id)),
+        ...shuffle(unmastered.filter(q => !mSet.has(q.id)))
+      ];
+      label = "智慧溫習（未掌握題目）";
+      if (pool.length === 0) {
+        alert("🎉 太棒啦！呢個範圍嘅題目你已經全部掌握晒！可以去挑戰「32 題全卷模擬」或者喺「記錄與錯題本」重置進度再練。");
+        return;
+      }
+    } else if (mode === "mistakes") {
+      pool = state.mistakes.map(id => Q_BY_ID[id]).filter(Boolean);
+      label = "專攻錯題本";
+      if (pool.length === 0) {
+        alert("🎉 錯題本已經清空啦！");
+        return;
+      }
+    } else if (mode === "mock_15") {
+      const zh = shuffle(QUESTIONS.filter(q => q.subject === "chinese")).slice(0, 5);
+      const u8 = shuffle(QUESTIONS.filter(q => q.subject === "unit8")).slice(0, 5);
+      const u11 = shuffle(QUESTIONS.filter(q => q.subject === "unit11")).slice(0, 5);
+      pool = [...zh, ...u8, ...u11];
+      label = "15 題模擬小測";
+    } else if (mode === "mock_32") {
+      pool = [...QUESTIONS];
+      label = "32 題全卷模擬";
+    }
+
+    quizSession = {
+      mode,
+      label,
+      pool,
+      idx: 0,
+      score: 0,
+      starsEarned: 0,
+      answered: false,
+      lastResult: null,
+      selectedMcq: null,
+      selectedMulti: [],
+      fillPicks: [],
+      typedInputs: [],
+      wrongThisRun: [],
+      done: false
+    };
+    renderQuizActive();
+  }
+
+  function quizCarVisualHtml(kind) {
+    const isRepel = kind === "cars_repel";
+    return `
+      <div style="background:#EFF6FF; border:2px solid #93C5FD; border-radius:14px; padding:12px; margin:10px 0; text-align:center;">
+        <div style="display:flex; justify-content:center; align-items:center; gap:26px; flex-wrap:wrap;">
+          <svg width="128" height="72" viewBox="0 0 136 78">
+            <rect x="12" y="14" width="112" height="36" rx="8" fill="#E2E8F0" stroke="#475569" stroke-width="2.5"/>
+            <rect x="18" y="20" width="50" height="24" rx="4" fill="#EF4444"/>
+            <rect x="68" y="20" width="50" height="24" rx="4" fill="#3B82F6"/>
+            <text x="43" y="38" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">N</text>
+            <text x="93" y="38" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">S</text>
+            <circle cx="34" cy="58" r="9" fill="#334155"/><circle cx="102" cy="58" r="9" fill="#334155"/>
+          </svg>
+          <span style="font-weight:900; font-size:1.3rem; color:#1E40AF;">❓</span>
+          <svg width="128" height="72" viewBox="0 0 136 78">
+            <rect x="12" y="14" width="112" height="36" rx="8" fill="#E2E8F0" stroke="#475569" stroke-width="2.5"/>
+            <rect x="18" y="20" width="50" height="24" rx="4" fill="${isRepel ? "#3B82F6" : "#EF4444"}"/>
+            <rect x="68" y="20" width="50" height="24" rx="4" fill="${isRepel ? "#EF4444" : "#3B82F6"}"/>
+            <text x="43" y="38" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">${isRepel ? "S" : "N"}</text>
+            <text x="93" y="38" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">${isRepel ? "N" : "S"}</text>
+            <circle cx="34" cy="58" r="9" fill="#334155"/><circle cx="102" cy="58" r="9" fill="#334155"/>
+          </svg>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderQuizActive() {
+    const root = document.getElementById("quizContent");
+    const s = quizSession;
+    if (s.done) {
+      const pct = Math.round((s.score / s.pool.length) * 100);
+      root.innerHTML = `
+        <div class="card theme-purple" style="text-align:center; padding:26px;">
+          <div style="font-size:3.2rem;">${pct >= 80 ? "🏆" : "💪"}</div>
+          <h2>${s.label} 完成！</h2>
+          <p style="font-size:1.4rem; font-weight:900; color:#5B21B6;">得分：${s.score} / ${s.pool.length}（${pct}%）</p>
+          <p>今次獲得：<strong>+${s.starsEarned} ⭐</strong>（已自動存入溫習記錄）</p>
+          ${s.wrongThisRun.length > 0 ? `<p class="muted">答錯的 ${s.wrongThisRun.length} 題已自動收入「錯題本」。</p>` : `<p style="color:#166534; font-weight:800;">🎉 零失誤，太厲害喇！</p>`}
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:16px;">
+            <button class="btn btn-purple" id="btnQuizBack">📋 返回模式選擇</button>
+            ${s.wrongThisRun.length > 0 ? `<button class="btn btn-coral" data-start-quiz="mistakes">🎯 立即重練錯題</button>` : ""}
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    const q = s.pool[s.idx];
+    const subjBadge = q.subject === "chinese"
+      ? `<span class="tag tag-teal">中文常識</span>`
+      : q.subject === "unit8"
+        ? `<span class="tag tag-orange">Unit 8: Heat</span>`
+        : `<span class="tag tag-blue">Unit 11: Magnets</span>`;
+    const ttsLang = q.subject === "chinese" ? "zh" : "en";
+
+    let bodyHtml = "";
+    if (q.type === "mcq") {
+      bodyHtml = q.options.map((opt, i) => {
+        let cls = "quiz-option";
+        if (s.answered) {
+          if (opt === q.answer) cls += " correct";
+          else if (opt === s.selectedMcq) cls += " wrong";
+        }
+        return `<button class="${cls}" data-mcq-idx="${i}" ${s.answered ? "disabled" : ""}>
+          <span>${String.fromCharCode(65 + i)}.</span><span>${opt}</span>
+        </button>`;
+      }).join("");
+    } else if (q.type === "multi") {
+      bodyHtml = `
+        <p class="muted">（可多選：揀完所有答案再按「確認答案」）</p>
+        ${q.options.map((opt, i) => {
+          const isPicked = s.selectedMulti.includes(opt);
+          let cls = "quiz-option";
+          if (!s.answered && isPicked) cls += " selected";
+          if (s.answered) {
+            if (q.answer.includes(opt)) cls += " correct";
+            else if (isPicked) cls += " wrong";
+          }
+          return `<button class="${cls}" data-multi-idx="${i}" ${s.answered ? "disabled" : ""}>
+            <span>${isPicked ? "☑️" : "⬜"}</span><span>${opt}</span>
+          </button>`;
+        }).join("")}
+        ${!s.answered ? `<button class="btn btn-purple" id="btnSubmitMulti">✅ 確認答案</button>` : ""}
+      `;
+    } else if (q.type === "fill") {
+      const isType = state.settings.fillMode === "type";
+      const parts = q.prompt.split("______");
+      const promptWithSlots = parts.map((p, idx) => {
+        if (idx >= q.blanks.length) return p;
+        const val = isType ? (s.typedInputs[idx] || "") : (s.fillPicks[idx] || "");
+        if (isType) {
+          return `${p}<input class="text-input" style="display:inline-block; width:170px; margin:2px 4px; padding:6px 10px;" data-type-idx="${idx}" value="${val.replace(/"/g, "&quot;")}" placeholder="輸入答案..." ${s.answered ? "disabled" : ""}/>`;
+        }
+        return `${p}<span class="fill-slot" data-clear-slot="${idx}">${val || "（點選詞塊）"}</span>`;
+      }).join("");
+
+      bodyHtml = `
+        <div style="display:flex; justify-content:flex-end; margin-bottom:8px;">
+          <button class="ctrl-btn" id="btnToggleFillMode">${isType ? "👆 轉回點選詞塊（iPad 推薦）" : "⌨️ 轉用鍵盤串字練習"}</button>
+        </div>
+        <div style="font-size:1.12rem; font-weight:800; line-height:2.1; background:#F9FAFB; padding:14px; border-radius:14px; border:2px solid #E5E7EB;">
+          ${promptWithSlots}
+        </div>
+        ${!isType && !s.answered ? `
+          <div class="word-bank">
+            ${q.wordBank.map((w, i) => {
+              const usedCount = s.fillPicks.filter(x => x === w).length;
+              const totalCount = q.wordBank.filter(x => x === w).length;
+              return `<button class="word-chip ${usedCount >= totalCount ? "used" : ""}" data-word-idx="${i}">${w}</button>`;
+            }).join("")}
+          </div>
+        ` : ""}
+        ${!s.answered ? `<button class="btn btn-purple" style="margin-top:8px;" id="btnSubmitFill">✅ 確認答案</button>` : ""}
+      `;
+    }
+
+    root.innerHTML = `
+      <div class="card theme-purple">
+        <div class="card-head">
+          <div>
+            ${subjBadge}
+            ${q.homeworkTag ? `<span class="tag tag-red">📌 功課錯題</span>` : ""}
+            <span class="tag" style="background:#F3F4F6;">${s.idx + 1} / ${s.pool.length}</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-speak" data-speak-text="${q.prompt.replace(/"/g, "")}" data-speak-lang="${ttsLang}">🔊 讀題目</button>
+            <button class="btn btn-ghost" id="btnQuitQuiz">返回</button>
+          </div>
+        </div>
+        ${q.type !== "fill" ? `<h3 style="font-size:1.15rem; margin:8px 0 14px;">${q.prompt}</h3>` : ""}
+        ${q.visual ? quizCarVisualHtml(q.visual) : ""}
+        ${bodyHtml}
+        ${s.answered ? `
+          <div class="feedback-box ${s.lastResult.ok ? "feedback-ok" : "feedback-no"}">
+            <div>${s.lastResult.ok ? "🎉 答啱喇！（+2 ⭐）" : "❌ 未完全啱喎，記住呢個重點："}</div>
+            ${!s.lastResult.ok ? `<div style="margin-top:4px;">正確答案：<strong>${Array.isArray(q.answer) ? q.answer.join(" / ") : (q.blanks ? q.blanks.join(" ｜ ") : q.answer)}</strong></div>` : ""}
+            <div style="margin-top:6px; font-weight:600;">${q.explain}</div>
+          </div>
+          <div style="margin-top:14px; text-align:right;">
+            <button class="btn btn-purple" id="btnNextQ">${s.idx + 1 >= s.pool.length ? "🏁 睇成績表" : "➡️ 下一題"}</button>
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }
+
+  function recordQuestionResult(q, isOk) {
+    const s = quizSession;
+    s.answered = true;
+    s.lastResult = { ok: isOk };
+    if (isOk) {
+      s.score += 1;
+      s.starsEarned += 2;
+      state.stars += 2;
+      state.mastered[q.id] = true;
+      state.mistakes = state.mistakes.filter(id => id !== q.id);
+      playSound("correct");
+    } else {
+      if (!state.mistakes.includes(q.id)) state.mistakes.push(q.id);
+      delete state.mastered[q.id];
+      s.wrongThisRun.push(q.id);
+      playSound("wrong");
+    }
+    saveState();
+    renderQuizActive();
+  }
+
+  function finishQuiz() {
+    const s = quizSession;
+    s.done = true;
+    const pct = Math.round((s.score / s.pool.length) * 100);
+    const now = new Date();
+    const pad = n => String(n).padStart(2, "0");
+    const stamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    state.history.unshift({
+      date: stamp,
+      mode: s.label,
+      score: s.score,
+      total: s.pool.length,
+      pct,
+      stars: s.starsEarned
+    });
+    if (state.history.length > 20) state.history.length = 20;
+    saveState();
+    playSound("fanfare");
+    if (pct >= 80) launchConfetti();
+    renderQuizActive();
+  }
+
+  /* =========================
+     9. RECORDS & MISTAKE BANK
+  ========================= */
+  function countMasteredBySubject(sub) {
+    const list = QUESTIONS.filter(q => q.subject === sub);
+    const done = list.filter(q => state.mastered[q.id]).length;
+    return { done, total: list.length };
+  }
+
+  function renderRecords() {
+    const root = document.getElementById("recordsContent");
+    const zhP = countMasteredBySubject("chinese");
+    const u8P = countMasteredBySubject("unit8");
+    const u11P = countMasteredBySubject("unit11");
+    const learnedCount = Object.keys(state.learned).length;
+
+    root.innerHTML = `
+      <div class="card theme-coral">
+        <div class="card-head">
+          <h2 class="card-title">📊 溫習進度總覽</h2>
+          <button class="btn btn-ghost" id="btnResetAll">🔄 重置溫習記錄</button>
+        </div>
+        <div class="grid-3">
+          <div class="callout callout-ok" style="margin:0;">
+            <div><strong>🧼 中文常識（第 1–3 課）</strong>：${zhP.done} / ${zhP.total} 題</div>
+            <div class="progress-bar-outer"><div class="progress-bar-inner" style="width:${Math.round(zhP.done / zhP.total * 100)}%; background:var(--teal);"></div></div>
+          </div>
+          <div class="callout callout-tip" style="margin:0; border-left-color:var(--orange); background:#FFF7ED; color:#9A3412;">
+            <div><strong>🔥 Science Unit 8: Heat</strong>：${u8P.done} / ${u8P.total} 題</div>
+            <div class="progress-bar-outer"><div class="progress-bar-inner" style="width:${Math.round(u8P.done / u8P.total * 100)}%; background:var(--orange);"></div></div>
+          </div>
+          <div class="callout callout-tip" style="margin:0;">
+            <div><strong>🧲 Science Unit 11: Magnets</strong>：${u11P.done} / ${u11P.total} 題</div>
+            <div class="progress-bar-outer"><div class="progress-bar-inner" style="width:${Math.round(u11P.done / u11P.total * 100)}%; background:var(--blue);"></div></div>
+          </div>
+        </div>
+        <p class="muted" style="margin-top:10px;">⭐ 總星星：<strong>${state.stars}</strong> ｜ 📖 教學卡片已完成：<strong>${learnedCount} / 6</strong></p>
+      </div>
+
+      <div class="card theme-coral">
+        <div class="card-head">
+          <h2 class="card-title">🎯 個人錯題本（目前 ${state.mistakes.length} 題）</h2>
+          <button class="btn btn-coral" data-start-quiz="mistakes" ${state.mistakes.length === 0 ? "disabled" : ""}>🎯 立即重練錯題</button>
+        </div>
+        ${state.mistakes.length === 0
+          ? `<div class="callout callout-ok">🎉 錯題本已經清零！所有錯題都成功克服喇！</div>`
+          : state.mistakes.map(id => {
+              const q = Q_BY_ID[id];
+              if (!q) return "";
+              return `
+                <div style="border:2px solid #FBCFE8; background:#FFFDFD; border-radius:14px; padding:12px 14px; margin-bottom:10px;">
+                  <div>
+                    ${q.homeworkTag ? `<span class="tag tag-red">📌 功課錯題</span>` : `<span class="tag tag-amber">練習錯題</span>`}
+                    <strong>${q.prompt}</strong>
+                  </div>
+                  <div class="muted" style="margin-top:6px;">💡 解析：${q.explain}</div>
+                </div>
+              `;
+            }).join("")
+        }
+      </div>
+
+      <div class="card theme-coral">
+        <h2 class="card-title">🕒 最近溫習與測驗記錄</h2>
+        ${state.history.length === 0
+          ? `<p class="muted">仲未有測驗記錄，去「📝 練習與測驗」試做一局啦！</p>`
+          : `<div class="table-wrap"><table>
+              <tr><th>日期時間</th><th>模式</th><th>得分</th><th>獲得星星</th></tr>
+              ${state.history.map(h => `
+                <tr>
+                  <td>${h.date}</td>
+                  <td>${h.mode}</td>
+                  <td><strong>${h.score}/${h.total}</strong> (${h.pct}%)</td>
+                  <td>+${h.stars} ⭐</td>
+                </tr>
+              `).join("")}
+            </table></div>`
+        }
+      </div>
+    `;
+  }
+
+  /* =========================
+     10. GLOBAL EVENT DELEGATION
+  ========================= */
+  document.addEventListener("click", e => {
+    const t = e.target;
+
+    // Speak buttons
+    const speakCardBtn = t.closest("[data-speak]");
+    if (speakCardBtn) {
+      const card = MUST_KNOW_CARDS.find(c => c.id === speakCardBtn.dataset.speak);
+      if (card) speak(card.speakText, card.lang);
+      return;
+    }
+
+    const speakTextBtn = t.closest("[data-speak-text]");
+    if (speakTextBtn) {
+      e.stopPropagation();
+      speak(speakTextBtn.dataset.speakText, speakTextBtn.dataset.speakLang || "en");
+      return;
+    }
+
+    // Cloze toggle & individual blank reveal
+    const clozeToggle = t.closest("[data-toggle-cloze]");
+    if (clozeToggle) {
+      const id = clozeToggle.dataset.toggleCloze;
+      clozeHidden[id] = !clozeHidden[id];
+      playSound("click");
+      renderTeach();
+      return;
+    }
+
+    const blankEl = t.closest("[data-cloze]");
+    if (blankEl) {
+      blankEl.classList.toggle("revealed");
+      playSound("click");
+      return;
+    }
+
+    // Learned toggle
+    const learnBtn = t.closest("[data-learn-key]");
+    if (learnBtn) {
+      const key = learnBtn.dataset.learnKey;
+      if (!state.learned[key]) {
+        state.learned[key] = true;
+        state.stars += 5;
+        playSound("correct");
+        launchConfetti();
+      } else {
+        delete state.learned[key];
+        playSound("click");
+      }
+      saveState();
+      renderTeach();
+      return;
+    }
+
+    // Wash checklist toggle
+    const stepChip = t.closest("[data-step-toggle]");
+    if (stepChip) {
+      stepChip.classList.toggle("checked");
+      playSound("click");
+      return;
+    }
+
+    // Heat lab selector
+    const heatBtn = t.closest("[data-heat-idx]");
+    if (heatBtn) {
+      selectedHeatIdx = Number(heatBtn.dataset.heatIdx);
+      playSound("click");
+      renderTeach();
+      return;
+    }
+
+    // Vocab flip cards
+    const vocabEl = t.closest("[data-vocab-toggle]");
+    if (vocabEl) {
+      const id = vocabEl.dataset.vocabToggle;
+      const back = document.getElementById("vb_" + id);
+      if (back) {
+        back.classList.toggle("hidden");
+        vocabEl.classList.toggle("flipped");
+        playSound("click");
+      }
+      return;
+    }
+
+    // Magnet Car Lab
+    const flipCar = t.closest("[data-flip-car]");
+    if (flipCar) {
+      const side = flipCar.dataset.flipCar;
+      magnetLab[side] = magnetLab[side] === "NS" ? "SN" : "NS";
+      magnetLab.status = "ready";
+      playSound("click");
+      renderTeach();
+      return;
+    }
+
+    if (t.closest("[data-test-cars]")) {
+      magnetLab.status = "tested";
+      const isSame = magnetLab.left[1] === magnetLab.right[0];
+      playSound(isSame ? "repel" : "attract");
+      speak(isSame ? "Like poles repel!" : "Opposite poles attract!", "en");
+      renderTeach();
+      return;
+    }
+
+    // Worksheet 8 items
+    const wsItem = t.closest("[data-ws-item]");
+    if (wsItem) {
+      const idx = Number(wsItem.dataset.wsItem);
+      const rev = document.getElementById("ws_rev_" + idx);
+      if (rev) {
+        rev.classList.toggle("hidden");
+        wsItem.classList.toggle("flipped");
+        const item = UNIT11_WORKSHEET_ITEMS[idx];
+        speak(`${item.name}. Material used: ${item.material}.`, "en");
+      }
+      return;
+    }
+
+    // Thickness Lab
+    const thickBtn = t.closest("[data-thick]");
+    if (thickBtn) {
+      thicknessMode = thickBtn.dataset.thick;
+      playSound("click");
+      speak(
+        thicknessMode === "thin"
+          ? "Yes, the magnet can move the iron object because the paper is thin."
+          : "No, the magnet cannot move the iron object because the dictionary is thick.",
+        "en"
+      );
+      renderTeach();
+      return;
+    }
+
+    // Games: Sorting
+    const sortAns = t.closest("[data-sort-ans]");
+    if (sortAns) {
+      const g = gameState[currentGameTab];
+      if (!g || g.done) return;
+      const pick = sortAns.dataset.sortAns === "true";
+      const cur = g.items[g.idx];
+      const target = currentGameTab === "magnetSort" ? cur.attract : cur.share;
+      const ok = pick === target;
+      if (ok) {
+        g.score += 1;
+        state.stars += 1;
+        saveState();
+        playSound("correct");
+      } else {
+        playSound("wrong");
+      }
+      g.feedback = {
+        ok,
+        msg: ok ? `✅ 啱晒！${cur.why}（+1 ⭐）` : `❌ 唔啱喎！${cur.why}`
+      };
+      renderGame();
+      setTimeout(() => {
+        if (!gameState[currentGameTab]) return;
+        g.idx += 1;
+        g.feedback = null;
+        if (g.idx >= g.items.length) {
+          g.done = true;
+          playSound("fanfare");
+          launchConfetti();
+        }
+        renderGame();
+      }, 1150);
+      return;
+    }
+
+    const restartGameBtn = t.closest("[data-restart-game]");
+    if (restartGameBtn) {
+      initSortGame(restartGameBtn.dataset.restartGame);
+      playSound("click");
+      renderGame();
+      return;
+    }
+
+    // Games: Order Steps
+    const orderRoundBtn = t.closest("[data-order-round]");
+    if (orderRoundBtn) {
+      initOrderGame(Number(orderRoundBtn.dataset.orderRound));
+      playSound("click");
+      renderGame();
+      return;
+    }
+
+    const orderPickBtn = t.closest("[data-order-pick]");
+    if (orderPickBtn) {
+      const g = gameState.orderSteps;
+      const r = ORDER_ROUNDS[g.roundIdx];
+      const txt = g.shuffled[Number(orderPickBtn.dataset.orderPick)];
+      const expected = r.correct[g.picked.length];
+      if (txt === expected) {
+        g.picked.push(txt);
+        g.errorMsg = null;
+        playSound("click");
+        if (g.picked.length === r.correct.length) {
+          g.done = true;
+          state.stars += 3;
+          saveState();
+          playSound("fanfare");
+          launchConfetti();
+        }
+      } else {
+        g.errorMsg = `提示：下一步應該做邊個呢？（第 ${g.picked.length + 1} 步仲未係「${txt}」）`;
+        playSound("wrong");
+      }
+      renderGame();
+      return;
+    }
+
+    // Quiz start triggers (from Quiz view or Records view)
+    const startQuizBtn = t.closest("[data-start-quiz]");
+    if (startQuizBtn) {
+      const mode = startQuizBtn.dataset.startQuiz;
+      playSound("click");
+      if (currentView !== "quiz") switchView("quiz");
+      startQuiz(mode);
+      return;
+    }
+
+    if (t.id === "btnQuitQuiz" || t.id === "btnQuizBack") {
+      quizSession = null;
+      playSound("click");
+      renderQuizHome();
+      return;
+    }
+
+    // Quiz MCQ
+    const mcqBtn = t.closest("[data-mcq-idx]");
+    if (mcqBtn && quizSession && !quizSession.answered) {
+      const q = quizSession.pool[quizSession.idx];
+      const picked = q.options[Number(mcqBtn.dataset.mcqIdx)];
+      quizSession.selectedMcq = picked;
+      recordQuestionResult(q, picked === q.answer);
+      return;
+    }
+
+    // Quiz Multi
+    const multiBtn = t.closest("[data-multi-idx]");
+    if (multiBtn && quizSession && !quizSession.answered) {
+      const q = quizSession.pool[quizSession.idx];
+      const opt = q.options[Number(multiBtn.dataset.multiIdx)];
+      const arr = quizSession.selectedMulti;
+      const pos = arr.indexOf(opt);
+      if (pos >= 0) arr.splice(pos, 1);
+      else arr.push(opt);
+      playSound("click");
+      renderQuizActive();
+      return;
+    }
+
+    if (t.id === "btnSubmitMulti" && quizSession && !quizSession.answered) {
+      const q = quizSession.pool[quizSession.idx];
+      const picked = [...quizSession.selectedMulti].sort();
+      const target = [...q.answer].sort();
+      const ok = picked.length === target.length && picked.every((v, i) => v === target[i]);
+      recordQuestionResult(q, ok);
+      return;
+    }
+
+    // Quiz Fill
+    if (t.id === "btnToggleFillMode" && quizSession && !quizSession.answered) {
+      state.settings.fillMode = state.settings.fillMode === "chips" ? "type" : "chips";
+      saveState();
+      playSound("click");
+      renderQuizActive();
+      return;
+    }
+
+    const wordChip = t.closest("[data-word-idx]");
+    if (wordChip && quizSession && !quizSession.answered) {
+      const q = quizSession.pool[quizSession.idx];
+      const word = q.wordBank[Number(wordChip.dataset.wordIdx)];
+      const slotIdx = quizSession.fillPicks.findIndex(x => !x);
+      if (slotIdx >= 0) quizSession.fillPicks[slotIdx] = word;
+      else if (quizSession.fillPicks.length < q.blanks.length) quizSession.fillPicks.push(word);
+      playSound("click");
+      renderQuizActive();
+      return;
+    }
+
+    const clearSlot = t.closest("[data-clear-slot]");
+    if (clearSlot && quizSession && !quizSession.answered) {
+      const idx = Number(clearSlot.dataset.clearSlot);
+      quizSession.fillPicks[idx] = "";
+      playSound("click");
+      renderQuizActive();
+      return;
+    }
+
+    if (t.id === "btnSubmitFill" && quizSession && !quizSession.answered) {
+      const q = quizSession.pool[quizSession.idx];
+      const norm = (str, expect) => {
+        const clean = (str || "").trim().replace(/\s+/g, " ");
+        const cleanNoDot = clean.replace(/\.$/, "");
+        const expNoDot = expect.replace(/\.$/, "");
+        return cleanNoDot.toLowerCase() === expNoDot.toLowerCase();
+      };
+      const userVals = state.settings.fillMode === "type" ? quizSession.typedInputs : quizSession.fillPicks;
+      const ok = q.blanks.every((b, i) => norm(userVals[i], b));
+      recordQuestionResult(q, ok);
+      return;
+    }
+
+    if (t.id === "btnNextQ" && quizSession) {
+      quizSession.idx += 1;
+      quizSession.answered = false;
+      quizSession.lastResult = null;
+      quizSession.selectedMcq = null;
+      quizSession.selectedMulti = [];
+      quizSession.fillPicks = [];
+      quizSession.typedInputs = [];
+      if (quizSession.idx >= quizSession.pool.length) {
+        finishQuiz();
+      } else {
+        playSound("click");
+        renderQuizActive();
+      }
+      return;
+    }
+
+    // Reset all progress
+    if (t.id === "btnResetAll") {
+      if (confirm("確定要清空所有星星、進度同測驗記錄嗎？（5 題功課重點錯題會保留）")) {
+        state = defaultState();
+        saveState();
+        renderRecords();
+      }
+    }
+  });
+
+  document.addEventListener("input", e => {
+    const inp = e.target.closest("[data-type-idx]");
+    if (inp && quizSession) {
+      quizSession.typedInputs[Number(inp.dataset.typeIdx)] = inp.value;
+    }
+  });
+
+  /* =========================
+     11. INIT
+  ========================= */
+  window.safeBack = function() {
+    if (document.referrer && document.referrer.startsWith(window.location.origin) && window.history.length > 1) {
+      window.history.back();
+    } else {
+      window.location.href = "../";
+    }
+  };
+
+  updateTopStats();
+  renderTeach();
+})();
+</script>
+</body>
+</html>
