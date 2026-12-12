@@ -874,9 +874,14 @@
           <button class="pill-stat mistakes" onclick="switchTab('mistakes')" title="打開錯題本">
             📕 錯題本 <span id="stat-mistakes">0</span>
           </button>
-          <button class="pill-stat voice-btn" id="btn-voice-speed" onclick="toggleVoiceSpeed()" title="切換朗讀語速">
-            🔊 正常語速
-          </button>
+          <select class="pill-stat voice-btn" id="sel-voice-speed" onchange="setVoiceSpeed(this.value)" aria-label="選擇朗讀語速" title="選擇朗讀語速" style="cursor:pointer;">
+            <option value="0.55">🐢 0.55x 超慢</option>
+            <option value="0.65">🐢 0.65x 較慢</option>
+            <option value="0.75">🔉 0.75x 適中</option>
+            <option value="0.85">🔊 0.85x 稍快</option>
+            <option value="0.95">🐇 0.95x 正常</option>
+            <option value="1.05">⚡ 1.05x 快速</option>
+          </select>
           <button class="pill-stat" id="btn-voice-accent" onclick="toggleVoiceAccent()" title="切換英式／美式發音">
             🇬🇧 英式
           </button>
@@ -1465,6 +1470,13 @@
        ============================================================ */
     const STORAGE_KEY = 'p2_ge_test2_v1';
 
+    const VOICE_RATES = [0.55, 0.65, 0.75, 0.85, 0.95, 1.05];
+    function normalizeVoiceRate(r) {
+      const n = Number(r);
+      if (!isFinite(n) || n <= 0) return 0.75;
+      return VOICE_RATES.reduce((best, curr) => Math.abs(curr - n) < Math.abs(best - n) ? curr : best, VOICE_RATES[0]);
+    }
+
     function loadProgress() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1477,7 +1489,7 @@
             completedGrammar: parsed.completedGrammar || [],
             mistakes: parsed.mistakes || {}, // { qId: { userAns, count, updatedAt } }
             mockHistory: parsed.mockHistory || [],
-            voiceRate: parsed.voiceRate || 0.9,
+            voiceRate: parsed.voiceRate !== undefined ? normalizeVoiceRate(parsed.voiceRate) : 0.75,
             voiceAccent: parsed.voiceAccent || 'en-GB'
           };
         }
@@ -1489,7 +1501,7 @@
         completedGrammar: [],
         mistakes: {},
         mockHistory: [],
-        voiceRate: 0.9,
+        voiceRate: 0.75,
         voiceAccent: 'en-GB'
       };
     }
@@ -1559,11 +1571,17 @@
       window.speechSynthesis.speak(utter);
     }
 
-    function toggleVoiceSpeed() {
-      progress.voiceRate = progress.voiceRate === 0.9 ? 0.68 : 0.9;
+    function setVoiceSpeed(val) {
+      progress.voiceRate = normalizeVoiceRate(val);
       saveProgress();
-      showToast(progress.voiceRate < 0.8 ? '🐢 已切換：慢速朗讀（適合聽音默書）' : '🔊 已切換：正常語速');
+      showToast(`🔊 已切換語速：${progress.voiceRate}x`);
       speak('Good job');
+    }
+
+    function toggleVoiceSpeed() {
+      const idx = VOICE_RATES.indexOf(normalizeVoiceRate(progress.voiceRate));
+      const next = VOICE_RATES[(idx + 1) % VOICE_RATES.length];
+      setVoiceSpeed(next);
     }
 
     function toggleVoiceAccent() {
@@ -1688,7 +1706,8 @@
       badge.textContent = mCount;
       badge.classList.toggle('hidden', mCount === 0);
 
-      document.getElementById('btn-voice-speed').textContent = progress.voiceRate < 0.8 ? '🐢 慢速朗讀' : '🔊 正常語速';
+      const selSpeed = document.getElementById('sel-voice-speed');
+      if (selSpeed) selSpeed.value = String(normalizeVoiceRate(progress.voiceRate));
       document.getElementById('btn-voice-accent').textContent = progress.voiceAccent === 'en-GB' ? '🇬🇧 英式' : '🇺🇸 美式';
     }
 

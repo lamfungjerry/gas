@@ -623,7 +623,14 @@
         <span class="stat-pill mastery" id="statMastered">✅ 0/32</span>
       </div>
       <div class="top-actions">
-        <button class="icon-btn" id="btnSpeed" title="朗讀速度">🐇</button>
+        <select class="icon-btn" id="selSpeed" aria-label="朗讀速度" title="選擇朗讀速度" style="width:auto;padding:0 6px;font-size:0.78rem;font-weight:800;color:#92400E;">
+          <option value="0.55">🐢 0.55x</option>
+          <option value="0.65">🐢 0.65x</option>
+          <option value="0.75">🔉 0.75x</option>
+          <option value="0.85">🔊 0.85x</option>
+          <option value="0.95">🐇 0.95x</option>
+          <option value="1.05">⚡ 1.05x</option>
+        </select>
         <button class="icon-btn" id="btnSfx" title="音效開關">🔊</button>
       </div>
     </div>
@@ -682,6 +689,13 @@
   const STORAGE_KEY = "p2_gs_test2_v1";
   const INITIAL_MISTAKES = ["C05", "C10", "H02", "H05", "M10"];
 
+  const SPEED_OPTIONS = [0.55, 0.65, 0.75, 0.85, 0.95, 1.05];
+  function normalizeRate(r) {
+    const n = Number(r);
+    if (!isFinite(n) || n <= 0) return 0.75;
+    return SPEED_OPTIONS.reduce((best, curr) => Math.abs(curr - n) < Math.abs(best - n) ? curr : best, SPEED_OPTIONS[0]);
+  }
+
   const defaultState = () => ({
     stars: 0,
     learned: {},
@@ -689,7 +703,7 @@
     mistakes: [...INITIAL_MISTAKES],
     history: [],
     settings: {
-      rate: 0.95,       // 0.75 | 0.95
+      rate: 0.75,       // 0.55 - 1.05
       sfx: true,
       fillMode: "chips" // "chips" | "type"
     }
@@ -700,10 +714,12 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return defaultState();
       const parsed = JSON.parse(raw);
+      const mergedSettings = { ...defaultState().settings, ...(parsed.settings || {}) };
+      mergedSettings.rate = normalizeRate(mergedSettings.rate);
       return {
         ...defaultState(),
         ...parsed,
-        settings: { ...defaultState().settings, ...(parsed.settings || {}) }
+        settings: mergedSettings
       };
     } catch (e) {
       return defaultState();
@@ -714,15 +730,7 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {}
-    window.safeBack = function() {
-    if (document.referrer && document.referrer.startsWith(window.location.origin) && window.history.length > 1) {
-      window.history.back();
-    } else {
-      window.location.href = "../";
-    }
-  };
-
-  updateTopStats();
+    updateTopStats();
   }
 
   let state = loadState();
@@ -1255,15 +1263,15 @@
     const masteredCount = Object.keys(state.mastered).length;
     document.getElementById("statMastered").textContent = `✅ ${masteredCount}/${QUESTIONS.length}`;
 
-    const spdBtn = document.getElementById("btnSpeed");
-    spdBtn.textContent = state.settings.rate < 0.85 ? "🐢" : "🐇";
+    const spdSel = document.getElementById("selSpeed");
+    if (spdSel) spdSel.value = String(normalizeRate(state.settings.rate));
 
     const sfxBtn = document.getElementById("btnSfx");
     sfxBtn.textContent = state.settings.sfx ? "🔊" : "🔇";
   }
 
-  document.getElementById("btnSpeed").addEventListener("click", () => {
-    state.settings.rate = state.settings.rate < 0.85 ? 0.95 : 0.75;
+  document.getElementById("selSpeed").addEventListener("change", (e) => {
+    state.settings.rate = normalizeRate(e.target.value);
     saveState();
     playSound("click");
   });
