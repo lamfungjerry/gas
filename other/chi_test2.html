@@ -46,7 +46,7 @@
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
     }
     .header-inner {
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -77,11 +77,11 @@
       gap: 8px;
     }
     nav.tabs {
-      max-width: 920px;
+      max-width: 940px;
       margin: 16px auto 0;
       padding: 0 12px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 8px;
     }
     .tab-btn {
@@ -89,9 +89,9 @@
       border: 2px solid var(--border);
       background: var(--card);
       color: var(--ink);
-      padding: 12px 8px;
+      padding: 11px 6px;
       border-radius: 14px;
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
@@ -106,7 +106,7 @@
       box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
     }
     main {
-      max-width: 920px;
+      max-width: 940px;
       margin: 16px auto 48px;
       padding: 0 12px;
     }
@@ -126,7 +126,7 @@
     }
     .card h2 {
       margin: 0 0 12px;
-      font-size: 1.25rem;
+      font-size: 1.24rem;
       color: var(--primary);
       display: flex;
       align-items: center;
@@ -184,6 +184,16 @@
       color: #0f5132;
       font-weight: 700;
     }
+    .vocab-group {
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .vocab-group:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
     .vocab-chips {
       display: flex;
       flex-wrap: wrap;
@@ -194,9 +204,9 @@
       border: 2px solid var(--border);
       background: #fffdf9;
       color: var(--ink);
-      padding: 9px 16px;
+      padding: 10px 18px;
       border-radius: 12px;
-      font-size: 1.08rem;
+      font-size: 1.15rem;
       font-family: inherit;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -235,7 +245,7 @@
     /* Flip cards for 筆記問答 */
     .flip-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 14px;
     }
     .flip-card {
@@ -244,7 +254,7 @@
       border-radius: 14px;
       padding: 16px;
       cursor: pointer;
-      min-height: 155px;
+      min-height: 160px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -256,7 +266,7 @@
       border-color: var(--primary);
     }
     .flip-tag {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: var(--accent);
       margin-bottom: 6px;
@@ -292,7 +302,7 @@
       padding: 7px 11px;
       border-radius: 6px;
       margin: 6px 0;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
     }
 
     /* Poem vertical grid (no writing-mode) */
@@ -331,35 +341,6 @@
       border-color: var(--ok);
       color: var(--ink);
     }
-    .idiom-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-    .idiom-card {
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      background: #fffdf9;
-      cursor: pointer;
-      text-align: center;
-    }
-    .idiom-title {
-      font-size: 1.35rem;
-      letter-spacing: 0.16em;
-      color: var(--primary);
-      font-weight: 700;
-    }
-    .idiom-meaning {
-      display: none;
-      margin-top: 8px;
-      font-size: 0.92rem;
-      color: var(--ink);
-      text-align: left;
-      border-top: 1px dashed var(--border);
-      padding-top: 8px;
-    }
-    .idiom-card.open .idiom-meaning { display: block; }
 
     /* Quiz */
     .quiz-bar {
@@ -462,11 +443,24 @@
       cursor: pointer;
     }
     .small-muted { font-size: 0.9rem; color: var(--muted); }
+    .extra-badge {
+      display: inline-block;
+      background: #f3f4f6;
+      color: #4b5563;
+      border: 1px solid #d1d5db;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
 
-    @media (max-width: 640px) {
-      nav.tabs { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 720px) {
+      nav.tabs { grid-template-columns: repeat(3, 1fr); }
       header h1 { font-size: 1.25rem; }
       table.poem-v td { width: 34px; height: 34px; font-size: 1.35rem; }
+    }
+    @media (max-width: 480px) {
+      nav.tabs { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
@@ -475,39 +469,70 @@
     <div class="header-inner">
       <div>
         <h1 onclick="window.safeBack()" style="cursor:pointer;" title="返回主頁">小二中文測驗二・互動溫習站</h1>
-        <p class="subtitle">範圍：第五、七、八、九課｜筆記問答（單元3–5）｜工作紙（二、三）｜古詩兩首</p>
+        <p class="subtitle">100% 貼緊測驗範圍：第五、七、八、九課｜寫字冊｜筆記問答（單元3–5）｜工作紙（二、三）｜古詩兩首</p>
       </div>
-      <div class="star-badge" id="starSummary">★ 已掌握詞語 0 / 34 ｜ 測驗最高分 0</div>
+      <div class="star-badge" id="starSummary">★ 寫字冊生字 0 / 35 ｜ 測驗最高分 0</div>
     </div>
   </header>
 
   <nav class="tabs" aria-label="溫習分頁">
-    <button class="tab-btn active" data-tab="lessons">1. 課文與字詞</button>
-    <button class="tab-btn" data-tab="grammar">2. 筆記與語文</button>
-    <button class="tab-btn" data-tab="poems">3. 古詩與成語</button>
-    <button class="tab-btn" data-tab="quiz">4. 互動小測驗</button>
+    <button class="tab-btn active" data-tab="qa">1. 筆記問答</button>
+    <button class="tab-btn" data-tab="vocab">2. 寫字冊生字</button>
+    <button class="tab-btn" data-tab="poems">3. 古詩與課文</button>
+    <button class="tab-btn" data-tab="grammar">4. 語文與句式</button>
+    <button class="tab-btn" data-tab="quiz">5. 互動小測驗</button>
+    <button class="tab-btn" data-tab="appendix">6. 附錄參考</button>
   </nav>
 
   <main>
-    <!-- TAB 1: LESSONS -->
-    <section id="tab-lessons" class="panel active">
+    <!-- TAB 1: 筆記問答 -->
+    <section id="tab-qa" class="panel active">
       <div class="card">
-        <h2>選擇課文</h2>
+        <h2>一、筆記問答（單元三至五）— 點擊翻牌背誦</h2>
+        <p class="small-muted">點一下卡片可以切換「題目」同「標準答案」，100% 貼緊學校筆記原句。</p>
+        <div class="flip-grid" id="noteFlipGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 寫字冊生字（精準 35 個） -->
+    <section id="tab-vocab" class="panel">
+      <div class="card">
+        <h2>二、寫字冊生字詞（共 35 個）</h2>
+        <p class="small-muted">只收錄寫字冊第五、七、八、九課正本詞語。點擊詞語可以標記「已識寫 ✓」，進度會自動儲存。</p>
+        <div class="action-row" style="margin-top:0; margin-bottom:14px;">
+          <button class="btn-secondary" id="resetVocabBtn">重設全部打卡</button>
+        </div>
+        <div id="vocabAllWrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 古詩兩首 + 四課課文內容 -->
+    <section id="tab-poems" class="panel">
+      <div class="card">
+        <h2>三、古詩兩首 — 直排背誦</h2>
+        <div class="pill-row">
+          <button class="pill-btn active" id="poemBtn0">《小兒垂釣》</button>
+          <button class="pill-btn" id="poemBtn1">《江雪》</button>
+        </div>
+        <div class="pill-row">
+          <button class="btn-secondary" id="modeFull">全文顯示</button>
+          <button class="btn-secondary" id="modeBlank">遮蓋關鍵字（考背誦）</button>
+        </div>
+        <p class="small-muted" id="poemModeTip">直排閱讀順序：由右至左、由上至下。</p>
+        <div class="poem-stage" id="poemStage"></div>
+      </div>
+
+      <div class="card">
+        <h2>四、課文內容重點（第五、七、八、九課）</h2>
         <div class="pill-row" id="lessonPills"></div>
         <div id="lessonBody"></div>
       </div>
     </section>
 
-    <!-- TAB 2: GRAMMAR & NOTES -->
+    <!-- TAB 4: 語文知識與句式 -->
     <section id="tab-grammar" class="panel">
       <div class="card">
-        <h2>筆記問答（單元三至五）— 點擊翻牌背誦</h2>
-        <p class="small-muted">點一下卡片可以切換「題目」同「標準答案」，貼緊學校筆記原句。</p>
-        <div class="flip-grid" id="noteFlipGrid"></div>
-      </div>
-
-      <div class="card">
-        <h2>語文基礎知識與句式重點</h2>
+        <h2>五、語文基礎知識與句式（課後練習、作業、工作紙二、三）</h2>
         <div class="rule-grid">
           <div class="rule-box">
             <h4>1. 時間副詞：曾經 ／ 已經</h4>
@@ -521,7 +546,7 @@
             <h4>2. 動詞重疊：X 一 X</h4>
             <p>在重疊的動詞中間加上「一」字，表示動作進行的時間很短，也包含嘗試的意思。</p>
             <div class="example">想一想、試一試、嚐一嚐、聽一聽、摁一摁</div>
-            <p class="small-muted">留意：「愛」不能用「愛一愛」；已完成的事（寫了一首詩）不用「寫一寫」。</p>
+            <p class="small-muted">留意：「愛」不能用「愛一愛」；「寫了一首詩」不用「寫一寫」。</p>
           </div>
 
           <div class="rule-box">
@@ -562,7 +587,7 @@
           <thead>
             <tr>
               <th style="width:34%;">結構類別</th>
-              <th>課本及工作紙例字</th>
+              <th>書本及工作紙例字</th>
             </tr>
           </thead>
           <tbody>
@@ -578,34 +603,10 @@
       </div>
     </section>
 
-    <!-- TAB 3: POEMS & IDIOMS -->
-    <section id="tab-poems" class="panel">
-      <div class="card">
-        <h2>古詩兩首 — 背誦練習</h2>
-        <div class="pill-row">
-          <button class="pill-btn active" id="poemBtn0">《小兒垂釣》七言絕句</button>
-          <button class="pill-btn" id="poemBtn1">《江雪》五言絕句</button>
-        </div>
-        <div class="pill-row">
-          <button class="btn-secondary" id="modeFull">全文顯示</button>
-          <button class="btn-secondary" id="modeBlank">遮蓋關鍵字（考背誦）</button>
-          <button class="btn-secondary" id="toggleTrans">顯示／隱藏詩譯</button>
-        </div>
-        <p class="small-muted" id="poemModeTip">直排閱讀順序：由右至左、由上至下。</p>
-        <div class="poem-stage" id="poemStage"></div>
-        <div class="example" id="poemTransBox" style="display:none;"></div>
-      </div>
-
-      <div class="card">
-        <h2>成語六個 — 點擊查看意思</h2>
-        <div class="idiom-grid" id="idiomGrid"></div>
-      </div>
-    </section>
-
-    <!-- TAB 4: INTERACTIVE QUIZ -->
+    <!-- TAB 5: 互動小測驗 -->
     <section id="tab-quiz" class="panel">
       <div class="card">
-        <h2>互動小測驗（練兵場）</h2>
+        <h2>互動小測驗（30 題精選範圍練習）</h2>
         <div class="pill-row" id="quizFilterRow"></div>
         <div class="quiz-bar">
           <span id="quizCounter">第 1 / 1 題</span>
@@ -615,10 +616,23 @@
         <div id="quizBody"></div>
       </div>
     </section>
+
+    <!-- TAB 6: 附錄（額外參考，放最後） -->
+    <section id="tab-appendix" class="panel">
+      <div class="card">
+        <span class="extra-badge">額外參考・非測驗範圍必考</span>
+        <h2>附錄：古詩體裁與詩譯</h2>
+        <p class="small-muted">範圍未有列明要求詩譯，以下內容放於最後供家長講解或小朋友理解詩意之用。</p>
+        <h3>《小兒垂釣》唐　胡令能（七言絕句）</h3>
+        <div class="example">一個頭髮蓬亂的小孩兒正在學着釣魚，他側身坐在河邊長滿青苔的草叢中。聽到有過路的人問路，他就擺手示意，生怕驚跑了魚才不向路人回話。</div>
+        <h3>《江雪》唐　柳宗元（五言絕句）</h3>
+        <div class="example">山峰被厚厚的雪籠罩住，一隻飛鳥也看不到。遠近的小路都被厚厚的雪覆蓋，一個腳印也找不到。一隻小船停泊在江中；船上正坐着一位頭戴斗笠、身上披着蓑衣的漁翁，在那冰天雪地的江邊垂釣。</div>
+      </div>
+    </section>
   </main>
 
   <script>
-    const STORAGE_KEY = "p2_chi_test2_progress_v1";
+    const STORAGE_KEY = "p2_chi_test2_progress_v2";
 
     function loadProgress() {
       try {
@@ -645,7 +659,6 @@
       activeLesson: 0,
       activePoem: 0,
       poemBlankMode: false,
-      showTrans: false,
       quizCat: "全部",
       quizList: [],
       quizIndex: 0,
@@ -653,6 +666,15 @@
       quizAnswered: false,
       wrongIds: []
     };
+
+    const VOCAB_GROUPS = [
+      { id: "L5", title: "第五課《我的名字叫貓熊》（7 個）", words: ["熊貓", "曾經", "寫", "已經", "樣子", "親戚", "環紋"] },
+      { id: "L7", title: "第七課《很大很大的爸爸》（9 個）", words: ["爬山", "躺", "身體", "艘", "輪船", "穩", "駕駛", "光顧", "翻跟頭"] },
+      { id: "L8", title: "第八課《鞋》（6 個）", words: ["鞋", "脫", "姊姊", "溫暖", "港灣", "依偎"] },
+      { id: "L9", title: "第九課《小貓刮鬍子》（13 個）", words: ["鏡子", "難看", "以後", "眨", "碰", "腦袋", "碧綠", "追捕", "耐心", "乾乾淨淨", "老鼠", "刮", "牆"] }
+    ];
+
+    const TOTAL_VOCAB = VOCAB_GROUPS.reduce((sum, g) => sum + g.words.length, 0);
 
     const LESSONS = [
       {
@@ -673,8 +695,6 @@
             ["尾巴", "長尾巴上面有黃白相間的環紋", "白色短尾巴"]
           ]
         },
-        vocab: ["熊貓", "曾經", "寫", "已經", "樣子", "親戚", "環紋"],
-        extraVocab: "運用字詞：不對、改正、記住",
         qas: [
           { q: "1. 熊貓原本的名字是甚麼？為甚麼叫「熊貓」不對？", a: "原本應該叫「貓熊」（像貓的熊）；叫「熊貓」就變成「像熊的貓」，成了貓的親戚。" },
           { q: "2. 為甚麼連熊貓專家也把「貓熊」叫作「熊貓」？", a: "因為大家已經叫習慣了，只好將錯就錯。" }
@@ -691,8 +711,6 @@
           "摁一摁爸爸的鼻子，他還會發出和大輪船一樣的汽笛聲。",
           "進門時要千萬小心，不要光顧着抬頭看爸爸的臉，而不當心自己往後倒地。"
         ],
-        vocab: ["爬山", "躺", "身體", "艘", "輪船", "穩", "駕駛", "光顧", "翻跟頭"],
-        extraVocab: "運用字詞：跑步、跳高、進、小心、當心",
         qas: [
           { q: "1. 爸爸站着像甚麼？三層分別是甚麼？", a: "像一座樓。腳是第一層，手是第二層，肩是第三層。" },
           { q: "2. 爸爸躺着像甚麼？各部分分別是甚麼？", a: "像一條船。腳是船尾，頭是駕駛台，身體是又寬又大的甲板。" },
@@ -709,8 +727,6 @@
           "比喻寫法：大大小小的鞋，就像大大小小的船，回到安靜的港灣，享受家的溫暖。",
           "「大大小小的鞋」除了指鞋子，更代表一家人團聚與家的溫暖。"
         ],
-        vocab: ["鞋", "脫", "姊姊", "溫暖", "港灣", "依偎"],
-        extraVocab: "運用字詞：回家、哥哥、安靜",
         qas: [
           { q: "1. 課文中把「大大小小的鞋」比喻成甚麼？回到哪裏？", a: "比喻成大大小小的船，回到安靜的港灣（家）。" },
           { q: "2. 課文中哪一句用了擬人手法？", a: "「大大小小的鞋，是一家人，依偎在一起，說着一天的見聞。」" }
@@ -726,16 +742,12 @@
           "結果：貓媽媽耐心告訴小花貓，貓的鬍子好比一把尺子，要先量一量能不能從洞裏鑽過去。從那以後，小花貓再也不刮鬍子了。",
           "道理：做事要先了解事物的用處，不要盲目模仿別人。"
         ],
-        vocab: ["鏡子", "難看", "以後", "眨", "碰", "腦袋", "碧綠", "追捕", "耐心", "乾乾淨淨", "老鼠", "刮", "牆"],
-        extraVocab: "運用字詞：泡、撞、尺子、量",
         qas: [
           { q: "1. 為甚麼小花貓刮掉鬍子後會碰得頭破血流？", a: "因為貓的鬍子像尺子，用來量洞口大小；刮掉後量不到洞口，就一頭撞在牆上。" },
           { q: "2. 小花貓聽完貓媽媽的話後怎樣做？", a: "從那以後，小花貓再也不刮鬍子了。" }
         ]
       }
     ];
-
-    const TOTAL_VOCAB = LESSONS.reduce((sum, l) => sum + l.vocab.length, 0);
 
     const NOTES_QA = [
       {
@@ -758,7 +770,7 @@
     const POEMS = [
       {
         title: "小兒垂釣",
-        meta: "唐　胡令能（七言絕句）",
+        meta: "唐　胡令能",
         titleCol: ["小", "兒", "垂", "釣", "　", "唐", "　", "胡", "令", "能"],
         lines: [
           ["蓬", "頭", "稚", "子", "學", "垂", "綸", "，"],
@@ -766,12 +778,11 @@
           ["路", "人", "借", "問", "遙", "招", "手", "，"],
           ["怕", "得", "魚", "驚", "不", "應", "人", "。"]
         ],
-        blanks: ["0-2", "0-6", "1-2", "1-5", "2-4", "2-5", "3-3", "3-5"],
-        trans: "詩譯：一個頭髮蓬亂的小孩兒正在學着釣魚，他側身坐在河邊長滿青苔的草叢中。聽到有過路的人問路，他就擺手示意，生怕驚跑了魚才不向路人回話。"
+        blanks: ["0-2", "0-6", "1-2", "1-5", "2-4", "2-5", "3-3", "3-5"]
       },
       {
         title: "江雪",
-        meta: "唐　柳宗元（五言絕句）",
+        meta: "唐　柳宗元",
         titleCol: ["江", "雪", "　", "唐", "　", "柳", "宗", "元"],
         lines: [
           ["千", "山", "鳥", "飛", "絕", "，"],
@@ -779,18 +790,8 @@
           ["孤", "舟", "蓑", "笠", "翁", "，"],
           ["獨", "釣", "寒", "江", "雪", "。"]
         ],
-        blanks: ["0-4", "1-1", "1-3", "2-2", "2-3", "3-2"],
-        trans: "詩譯：山峰被厚厚的雪籠罩住，一隻飛鳥也看不到。遠近的小路都被厚厚的雪覆蓋，一個腳印也找不到。一隻小船停泊在江中；船上正坐着一位頭戴斗笠、身上披着蓑衣的漁翁，在那冰天雪地的江邊垂釣。"
+        blanks: ["0-4", "1-1", "1-3", "2-2", "2-3", "3-2"]
       }
-    ];
-
-    const IDIOMS = [
-      { word: "魚目混珠", meaning: "拿魚眼睛冒充珍珠，比喻用假的東西冒充真的，使人分不清好壞。" },
-      { word: "乘風破浪", meaning: "船隻順着風勢破開大浪前進，比喻不怕困難，勇敢向前。" },
-      { word: "兩敗俱傷", meaning: "互相爭鬥的雙方都受到損傷，誰也沒有得到好處。" },
-      { word: "孺子可教", meaning: "稱讚年輕人或小朋友聰明懂事，值得好好教導培養。" },
-      { word: "城門失火", meaning: "比喻無辜受到牽連而遭殃（常說「城門失火，殃及池魚」）。" },
-      { word: "指鹿為馬", meaning: "指着鹿硬說是馬，比喻故意顛倒黑白、混淆是非。" }
     ];
 
     const QUESTIONS = [
@@ -827,13 +828,13 @@
       { id: 26, cat: "課文・筆記・古詩", q: "《我的名字叫貓熊》中，小熊貓長着甚麼顏色的毛？", opts: ["黑白色", "深紅色", "純白色"], ans: 1, exp: "課文重點：小熊貓個子小，長着深紅色的毛，長尾巴上有黃白相間的環紋。" },
       { id: 27, cat: "課文・筆記・古詩", q: "《很大很大的爸爸》中，爸爸躺着像一條船，他的「頭」是甚麼？", opts: ["船尾", "甲板", "駕駛台"], ans: 2, exp: "腳是船尾，頭是駕駛台，身體是又寬又大的甲板。" },
       { id: 28, cat: "課文・筆記・古詩", q: "《小貓刮鬍子》中，貓媽媽說貓的鬍子好比甚麼？", opts: ["一把剪刀", "一把尺子", "一面鏡子"], ans: 1, exp: "鬍子好比一把尺子，用來量一量能不能從洞裏鑽過去。" },
-      { id: 29, cat: "課文・筆記・古詩", q: "《小兒垂釣》中，小孩兒為甚麼不回應路人問路？", opts: ["因為聽不見", "怕驚跑了魚", "不認識路"], ans: 1, exp: "「路人借問遙招手，怕得魚驚不應人。」" },
-      { id: 30, cat: "課文・筆記・古詩", q: "《江雪》的作者是誰？屬於哪種體裁？", opts: ["胡令能・七言絕句", "柳宗元・五言絕句", "柳宗元・七言絕句"], ans: 1, exp: "《江雪》是唐代柳宗元的五言絕句；《小兒垂釣》才是胡令能的七言絕句。" }
+      { id: 29, cat: "課文・筆記・古詩", q: "《小兒垂釣》中，「路人借問遙招手」的下一句是甚麼？", opts: ["側坐莓苔草映身", "怕得魚驚不應人", "獨釣寒江雪"], ans: 1, exp: "全詩：蓬頭稚子學垂綸，側坐莓苔草映身。路人借問遙招手，怕得魚驚不應人。" },
+      { id: 30, cat: "課文・筆記・古詩", q: "《江雪》中，「千山鳥飛絕」的下一句是甚麼？", opts: ["萬徑人蹤滅", "孤舟蓑笠翁", "獨釣寒江雪"], ans: 0, exp: "全詩：千山鳥飛絕，萬徑人蹤滅。孤舟蓑笠翁，獨釣寒江雪。" }
     ];
 
     function updateStarBanner() {
       const el = document.getElementById("starSummary");
-      el.textContent = "★ 已掌握詞語 " + state.progress.vocab.length + " / " + TOTAL_VOCAB + " ｜ 測驗最高分 " + state.progress.bestScore;
+      el.textContent = "★ 寫字冊生字 " + state.progress.vocab.length + " / " + TOTAL_VOCAB + " ｜ 測驗最高分 " + state.progress.bestScore;
     }
 
     // Tabs
@@ -847,7 +848,116 @@
       });
     });
 
-    // Tab 1: Lessons
+    // Tab 1: 筆記問答翻牌
+    function renderNoteFlips() {
+      const grid = document.getElementById("noteFlipGrid");
+      grid.innerHTML = "";
+      NOTES_QA.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "flip-card";
+        let flipped = false;
+        function paint() {
+          card.className = "flip-card" + (flipped ? " flipped" : "");
+          card.innerHTML =
+            "<div><div class='flip-tag'>" + item.unit + "</div>" +
+            "<div>" + (flipped ? item.a : item.q) + "</div></div>" +
+            "<div class='flip-hint'>" + (flipped ? "點擊返轉睇題目 ↺" : "點擊翻牌睇答案 ↻") + "</div>";
+        }
+        paint();
+        card.addEventListener("click", () => {
+          flipped = !flipped;
+          paint();
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    // Tab 2: 寫字冊生字（精準 35 個）
+    function renderAllVocab() {
+      const wrap = document.getElementById("vocabAllWrap");
+      wrap.innerHTML = "";
+      VOCAB_GROUPS.forEach(g => {
+        const block = document.createElement("div");
+        block.className = "vocab-group";
+        const h3 = document.createElement("h3");
+        h3.textContent = g.title;
+        block.appendChild(h3);
+
+        const chips = document.createElement("div");
+        chips.className = "vocab-chips";
+        g.words.forEach(w => {
+          const key = g.id + ":" + w;
+          const done = state.progress.vocab.includes(key);
+          const chip = document.createElement("button");
+          chip.className = "vocab-chip" + (done ? " done" : "");
+          chip.textContent = (done ? "✓ " : "○ ") + w;
+          chip.addEventListener("click", () => {
+            const i = state.progress.vocab.indexOf(key);
+            if (i >= 0) state.progress.vocab.splice(i, 1);
+            else state.progress.vocab.push(key);
+            saveProgress(state.progress);
+            updateStarBanner();
+            renderAllVocab();
+          });
+          chips.appendChild(chip);
+        });
+        block.appendChild(chips);
+        wrap.appendChild(block);
+      });
+    }
+
+    document.getElementById("resetVocabBtn").addEventListener("click", () => {
+      state.progress.vocab = [];
+      saveProgress(state.progress);
+      updateStarBanner();
+      renderAllVocab();
+    });
+
+    // Tab 3: 古詩 + 課文內容
+    function renderPoem() {
+      const p = POEMS[state.activePoem];
+      document.getElementById("poemBtn0").classList.toggle("active", state.activePoem === 0);
+      document.getElementById("poemBtn1").classList.toggle("active", state.activePoem === 1);
+      document.getElementById("poemModeTip").textContent =
+        p.meta + " — " + (state.poemBlankMode ? "點一下黃色虛線格就可以偷睇答案！" : "直排閱讀順序：由右至左、由上至下。");
+
+      const maxRows = Math.max(p.titleCol.length, ...p.lines.map(l => l.length));
+      const tbl = document.createElement("table");
+      tbl.className = "poem-v";
+
+      for (let r = 0; r < maxRows; r++) {
+        const tr = document.createElement("tr");
+        for (let c = p.lines.length - 1; c >= 0; c--) {
+          const td = document.createElement("td");
+          const ch = p.lines[c][r] || "";
+          td.textContent = ch;
+          const coord = c + "-" + r;
+          if (state.poemBlankMode && ch && p.blanks.includes(coord)) {
+            td.className = "blank-char";
+            td.addEventListener("click", () => td.classList.toggle("revealed"));
+          }
+          tr.appendChild(td);
+        }
+        const gap = document.createElement("td");
+        gap.className = "gap-col";
+        tr.appendChild(gap);
+
+        const ttd = document.createElement("td");
+        ttd.textContent = p.titleCol[r] || "";
+        tr.appendChild(ttd);
+        tbl.appendChild(tr);
+      }
+
+      const stage = document.getElementById("poemStage");
+      stage.innerHTML = "";
+      stage.appendChild(tbl);
+    }
+
+    document.getElementById("poemBtn0").addEventListener("click", () => { state.activePoem = 0; renderPoem(); });
+    document.getElementById("poemBtn1").addEventListener("click", () => { state.activePoem = 1; renderPoem(); });
+    document.getElementById("modeFull").addEventListener("click", () => { state.poemBlankMode = false; renderPoem(); });
+    document.getElementById("modeBlank").addEventListener("click", () => { state.poemBlankMode = true; renderPoem(); });
+
     function renderLessonPills() {
       const row = document.getElementById("lessonPills");
       row.innerHTML = "";
@@ -879,32 +989,9 @@
           "</tbody></table>";
       }
 
-      html += "<h3>寫字冊生字詞（點擊標記「已識寫 ✓」）</h3>";
-      html += "<div class='vocab-chips' id='vocabChipsWrap'></div>";
-      html += "<p class='small-muted' style='margin-top:8px;'>" + l.extraVocab + "</p>";
-
       html += "<h3>課文討論問答（點擊睇答案）</h3>";
       html += "<div id='lessonQaWrap'></div>";
-
       box.innerHTML = html;
-
-      const vw = document.getElementById("vocabChipsWrap");
-      l.vocab.forEach(w => {
-        const key = l.id + ":" + w;
-        const done = state.progress.vocab.includes(key);
-        const chip = document.createElement("button");
-        chip.className = "vocab-chip" + (done ? " done" : "");
-        chip.textContent = (done ? "✓ " : "○ ") + w;
-        chip.addEventListener("click", () => {
-          const i = state.progress.vocab.indexOf(key);
-          if (i >= 0) state.progress.vocab.splice(i, 1);
-          else state.progress.vocab.push(key);
-          saveProgress(state.progress);
-          updateStarBanner();
-          renderLessonBody();
-        });
-        vw.appendChild(chip);
-      });
 
       const qw = document.getElementById("lessonQaWrap");
       l.qas.forEach(item => {
@@ -916,96 +1003,7 @@
       });
     }
 
-    // Tab 2: Flip cards
-    function renderNoteFlips() {
-      const grid = document.getElementById("noteFlipGrid");
-      grid.innerHTML = "";
-      NOTES_QA.forEach(item => {
-        const card = document.createElement("div");
-        card.className = "flip-card";
-        let flipped = false;
-        function paint() {
-          card.className = "flip-card" + (flipped ? " flipped" : "");
-          card.innerHTML =
-            "<div><div class='flip-tag'>" + item.unit + "</div>" +
-            "<div>" + (flipped ? item.a : item.q) + "</div></div>" +
-            "<div class='flip-hint'>" + (flipped ? "點擊返轉睇題目 ↺" : "點擊翻牌睇答案 ↻") + "</div>";
-        }
-        paint();
-        card.addEventListener("click", () => {
-          flipped = !flipped;
-          paint();
-        });
-        grid.appendChild(card);
-      });
-    }
-
-    // Tab 3: Poems & Idioms
-    function renderPoem() {
-      const p = POEMS[state.activePoem];
-      document.getElementById("poemBtn0").classList.toggle("active", state.activePoem === 0);
-      document.getElementById("poemBtn1").classList.toggle("active", state.activePoem === 1);
-      document.getElementById("poemModeTip").textContent =
-        p.meta + " — " + (state.poemBlankMode ? "點一下黃色虛線格就可以偷睇答案！" : "直排閱讀順序：由右至左、由上至下。");
-
-      const maxRows = Math.max(p.titleCol.length, ...p.lines.map(l => l.length));
-      const tbl = document.createElement("table");
-      tbl.className = "poem-v";
-
-      for (let r = 0; r < maxRows; r++) {
-        const tr = document.createElement("tr");
-        // Lines right-to-left: line 3, 2, 1, 0, gap, titleCol
-        for (let c = p.lines.length - 1; c >= 0; c--) {
-          const td = document.createElement("td");
-          const ch = p.lines[c][r] || "";
-          td.textContent = ch;
-          const coord = c + "-" + r;
-          if (state.poemBlankMode && ch && p.blanks.includes(coord)) {
-            td.className = "blank-char";
-            td.addEventListener("click", () => td.classList.toggle("revealed"));
-          }
-          tr.appendChild(td);
-        }
-        const gap = document.createElement("td");
-        gap.className = "gap-col";
-        tr.appendChild(gap);
-
-        const ttd = document.createElement("td");
-        ttd.textContent = p.titleCol[r] || "";
-        tr.appendChild(ttd);
-        tbl.appendChild(tr);
-      }
-
-      const stage = document.getElementById("poemStage");
-      stage.innerHTML = "";
-      stage.appendChild(tbl);
-
-      const tbox = document.getElementById("poemTransBox");
-      tbox.textContent = p.trans;
-      tbox.style.display = state.showTrans ? "block" : "none";
-    }
-
-    document.getElementById("poemBtn0").addEventListener("click", () => { state.activePoem = 0; renderPoem(); });
-    document.getElementById("poemBtn1").addEventListener("click", () => { state.activePoem = 1; renderPoem(); });
-    document.getElementById("modeFull").addEventListener("click", () => { state.poemBlankMode = false; renderPoem(); });
-    document.getElementById("modeBlank").addEventListener("click", () => { state.poemBlankMode = true; renderPoem(); });
-    document.getElementById("toggleTrans").addEventListener("click", () => { state.showTrans = !state.showTrans; renderPoem(); });
-
-    function renderIdioms() {
-      const grid = document.getElementById("idiomGrid");
-      grid.innerHTML = "";
-      IDIOMS.forEach(item => {
-        const card = document.createElement("div");
-        card.className = "idiom-card";
-        card.innerHTML =
-          "<div class='idiom-title'>" + item.word + "</div>" +
-          "<div class='idiom-meaning'>" + item.meaning + "</div>";
-        card.addEventListener("click", () => card.classList.toggle("open"));
-        grid.appendChild(card);
-      });
-    }
-
-    // Tab 4: Quiz
+    // Tab 5: Quiz
     const QUIZ_CATS = ["全部", "曾經與已經", "比喻與擬人", "的・地・得", "X一X與詞語", "標點與字形結構", "課文・筆記・古詩"];
 
     function shuffle(arr) {
@@ -1141,11 +1139,11 @@
 
     // Init
     updateStarBanner();
+    renderNoteFlips();
+    renderAllVocab();
+    renderPoem();
     renderLessonPills();
     renderLessonBody();
-    renderNoteFlips();
-    renderPoem();
-    renderIdioms();
     startQuiz("全部", false);
   </script>
 </body>
