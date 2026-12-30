@@ -57,6 +57,12 @@ const apps = [
         url: "https://lamfungjerry.github.io/gas/other/cmm.html",
         icon: "icons/cmm.png"
       },
+      {
+        pos: [3, 2],
+        title: "英文演講",
+        url: "https://lamfungjerry.github.io/gas/other/speaking_practice.html",
+        icon: "icons/speaking_practice.png"
+      },
       
       {
         pos: [6, 1],
