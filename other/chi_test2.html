@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>小二中文測驗二・互動溫習站</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Chi Test 2">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="apple-touch-icon" href="../icons/chitest2.png">
+  <link rel="icon" type="image/png" href="../icons/chitest2.png">
+  <style>
+    :root {
+      --bg: #fdfbf7;
+      --card: #ffffff;
+      --ink: #1f2937;
+      --muted: #57606a;
+      --primary: #0f766e;
+      --primary-light: #e6f4f1;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --border: #e5e0d5;
+      --radius: 16px;
+      --shadow: 0 4px 14px rgba(31, 41, 55, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0 0 env(safe-area-inset-bottom, 0px);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "PingFang HK", "Noto Sans CJK HK", "Hiragino Sans CNS", "Microsoft JhengHei", sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+      color: #ffffff;
+      padding: calc(20px + env(safe-area-inset-top, 0px)) 16px 18px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+    .header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.92rem;
+      opacity: 0.92;
+    }
+    .star-badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    nav.tabs {
+      max-width: 920px;
+      margin: 16px auto 0;
+      padding: 0 12px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 12px 8px;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: center;
+    }
+    .tab-btn:hover { border-color: var(--primary); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+    main {
+      max-width: 920px;
+      margin: 16px auto 48px;
+      padding: 0 12px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card h3 {
+      margin: 14px 0 8px;
+      font-size: 1.08rem;
+      color: #115e59;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .pill-btn {
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .point-list {
+      margin: 0 0 12px;
+      padding-left: 22px;
+    }
+    .point-list li {
+      margin-bottom: 8px;
+    }
+    table.cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.96rem;
+    }
+    table.cmp-table th, table.cmp-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.cmp-table th {
+      background: var(--primary-light);
+      color: #0f5132;
+      font-weight: 700;
+    }
+    .vocab-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .vocab-chip {
+      border: 2px solid var(--border);
+      background: #fffdf9;
+      color: var(--ink);
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 1.08rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .vocab-chip.done {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: #14532d;
+    }
+    .qa-toggle {
+      width: 100%;
+      text-align: left;
+      border: 1.5px solid var(--border);
+      background: #faf8f4;
+      border-radius: 12px;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .qa-toggle .ans {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .qa-toggle.open .ans { display: block; }
+
+    /* Flip cards for 筆記問答 */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+    .flip-card {
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      min-height: 155px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .flip-card:hover { transform: translateY(-2px); }
+    .flip-card.flipped {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+    .flip-tag {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .flip-card.flipped .flip-tag { color: var(--primary); }
+    .flip-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 10px;
+      text-align: right;
+    }
+
+    /* Knowledge cards */
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+    }
+    .rule-box {
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 15px 16px;
+    }
+    .rule-box h4 {
+      margin: 0 0 8px;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+    .example {
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      padding: 7px 11px;
+      border-radius: 6px;
+      margin: 6px 0;
+      font-size: 0.95rem;
+    }
+
+    /* Poem vertical grid (no writing-mode) */
+    .poem-stage {
+      display: flex;
+      justify-content: center;
+      padding: 14px 8px;
+      background: #fffdf8;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      margin: 12px 0;
+      overflow-x: auto;
+    }
+    table.poem-v {
+      border-collapse: separate;
+      border-spacing: 6px 4px;
+    }
+    table.poem-v td {
+      width: 40px;
+      height: 40px;
+      text-align: center;
+      vertical-align: middle;
+      font-size: 1.55rem;
+      border-radius: 8px;
+    }
+    table.poem-v td.gap-col { width: 18px; }
+    table.poem-v td.blank-char {
+      background: var(--accent-light);
+      border: 2px dashed var(--accent);
+      color: transparent;
+      cursor: pointer;
+      user-select: none;
+    }
+    table.poem-v td.blank-char.revealed {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ink);
+    }
+    .idiom-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .idiom-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: #fffdf9;
+      cursor: pointer;
+      text-align: center;
+    }
+    .idiom-title {
+      font-size: 1.35rem;
+      letter-spacing: 0.16em;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .idiom-meaning {
+      display: none;
+      margin-top: 8px;
+      font-size: 0.92rem;
+      color: var(--ink);
+      text-align: left;
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+    }
+    .idiom-card.open .idiom-meaning { display: block; }
+
+    /* Quiz */
+    .quiz-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .q-cat {
+      display: inline-block;
+      background: var(--accent-light);
+      color: #92400e;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .q-text {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 0 0 16px;
+      line-height: 1.6;
+    }
+    .opt-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      font-size: 1.05rem;
+      font-family: inherit;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #f0fdfa; }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: #14532d; font-weight: 700; }
+    .opt-btn.wrong { background: var(--err-bg); border-color: var(--err); color: #7f1d1d; }
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-bg); color: #14532d; border: 1px solid #86efac; }
+    .feedback.no { background: var(--err-bg); color: #7f1d1d; border: 1px solid #fca5a5; }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .small-muted { font-size: 0.9rem; color: var(--muted); }
+
+    @media (max-width: 640px) {
+      nav.tabs { grid-template-columns: repeat(2, 1fr); }
+      header h1 { font-size: 1.25rem; }
+      table.poem-v td { width: 34px; height: 34px; font-size: 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1 onclick="window.safeBack()" style="cursor:pointer;" title="返回主頁">小二中文測驗二・互動溫習站</h1>
+        <p class="subtitle">範圍：第五、七、八、九課｜筆記問答（單元3–5）｜工作紙（二、三）｜古詩兩首</p>
+      </div>
+      <div class="star-badge" id="starSummary">★ 已掌握詞語 0 / 34 ｜ 測驗最高分 0</div>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="溫習分頁">
+    <button class="tab-btn active" data-tab="lessons">1. 課文與字詞</button>
+    <button class="tab-btn" data-tab="grammar">2. 筆記與語文</button>
+    <button class="tab-btn" data-tab="poems">3. 古詩與成語</button>
+    <button class="tab-btn" data-tab="quiz">4. 互動小測驗</button>
+  </nav>
+
+  <main>
+    <!-- TAB 1: LESSONS -->
+    <section id="tab-lessons" class="panel active">
+      <div class="card">
+        <h2>選擇課文</h2>
+        <div class="pill-row" id="lessonPills"></div>
+        <div id="lessonBody"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: GRAMMAR & NOTES -->
+    <section id="tab-grammar" class="panel">
+      <div class="card">
+        <h2>筆記問答（單元三至五）— 點擊翻牌背誦</h2>
+        <p class="small-muted">點一下卡片可以切換「題目」同「標準答案」，貼緊學校筆記原句。</p>
+        <div class="flip-grid" id="noteFlipGrid"></div>
+      </div>
+
+      <div class="card">
+        <h2>語文基礎知識與句式重點</h2>
+        <div class="rule-grid">
+          <div class="rule-box">
+            <h4>1. 時間副詞：曾經 ／ 已經</h4>
+            <p><strong>曾經</strong>：從前有過某種行為或情況（現在未必如此）。</p>
+            <div class="example">爺爺年輕時<strong>曾經</strong>當過軍人。</div>
+            <p><strong>已經</strong>：動作或狀況在某時間之前完成或達到某種程度。</p>
+            <div class="example">雨<strong>已經</strong>停了，我們可以到公園玩耍了。</div>
+          </div>
+
+          <div class="rule-box">
+            <h4>2. 動詞重疊：X 一 X</h4>
+            <p>在重疊的動詞中間加上「一」字，表示動作進行的時間很短，也包含嘗試的意思。</p>
+            <div class="example">想一想、試一試、嚐一嚐、聽一聽、摁一摁</div>
+            <p class="small-muted">留意：「愛」不能用「愛一愛」；已完成的事（寫了一首詩）不用「寫一寫」。</p>
+          </div>
+
+          <div class="rule-box">
+            <h4>3. 修辭：比喻 vs 擬人</h4>
+            <p><strong>比喻</strong>：把某事物比作另一種相似的事物（常用：像、好像、彷彿）。</p>
+            <div class="example">天上的白雲軟綿綿的，<strong>好像</strong>棉花糖。</div>
+            <p><strong>擬人</strong>：把事物當作人來寫，加入人的動作、表情或感情。</p>
+            <div class="example">風弟弟輕輕地<strong>撫摸</strong>我的臉。</div>
+          </div>
+
+          <div class="rule-box">
+            <h4>4. 結構助詞：的、地、得</h4>
+            <p><strong>的</strong> ＋ 名詞：碧綠<strong>的</strong>大眼睛</p>
+            <p><strong>地</strong> ＋ 動詞：一眨不眨<strong>地</strong>看着主人</p>
+            <p>動詞／形容詞 ＋ <strong>得</strong> ＋ 程度或結果：刮<strong>得</strong>乾乾淨淨的 ／ 痛<strong>得</strong>哭了</p>
+          </div>
+
+          <div class="rule-box">
+            <h4>5. 頓號（、）與部件「刀」</h4>
+            <p><strong>頓號（、）</strong>：用在兩個或以上的同類詞語之間，停頓比逗號短。</p>
+            <div class="example">爸爸<strong>、</strong>哥哥回家也都把鞋脫下。</div>
+            <p><strong>包含「刀」部件</strong>：劃（划）、切、別、前、剪</p>
+            <p class="small-muted">陷阱字：加、男是「力」，不是「刀」。</p>
+          </div>
+
+          <div class="rule-box">
+            <h4>6. 三大重點句式</h4>
+            <div class="example"><strong>除了……還……</strong>：班長除了努力學習，還常常幫助同學。</div>
+            <div class="example"><strong>要是……就……</strong>：要是每個人都愛護環境，家園就會越來越美麗。</div>
+            <div class="example"><strong>……被……</strong>：明亮的太陽被烏雲遮住了。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>字形間架結構總表</h2>
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th style="width:34%;">結構類別</th>
+              <th>課本及工作紙例字</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>上中下相等</td><td>意、荒、舅、器、莫、茶、章、算</td></tr>
+            <tr><td>上中下不相等</td><td>亭、畫、魯、量</td></tr>
+            <tr><td>左小右大</td><td>像、穩、臉、明、快、結</td></tr>
+            <tr><td>左大右小</td><td>影、到、郵</td></tr>
+            <tr><td>左右相等</td><td>非、門、顧</td></tr>
+            <tr><td>左中右大約相等</td><td>仰、謝、獅、做、倒、湖、樹、粥</td></tr>
+            <tr><td>左右大中間小</td><td>班、候、辨、衍、辯</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: POEMS & IDIOMS -->
+    <section id="tab-poems" class="panel">
+      <div class="card">
+        <h2>古詩兩首 — 背誦練習</h2>
+        <div class="pill-row">
+          <button class="pill-btn active" id="poemBtn0">《小兒垂釣》七言絕句</button>
+          <button class="pill-btn" id="poemBtn1">《江雪》五言絕句</button>
+        </div>
+        <div class="pill-row">
+          <button class="btn-secondary" id="modeFull">全文顯示</button>
+          <button class="btn-secondary" id="modeBlank">遮蓋關鍵字（考背誦）</button>
+          <button class="btn-secondary" id="toggleTrans">顯示／隱藏詩譯</button>
+        </div>
+        <p class="small-muted" id="poemModeTip">直排閱讀順序：由右至左、由上至下。</p>
+        <div class="poem-stage" id="poemStage"></div>
+        <div class="example" id="poemTransBox" style="display:none;"></div>
+      </div>
+
+      <div class="card">
+        <h2>成語六個 — 點擊查看意思</h2>
+        <div class="idiom-grid" id="idiomGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: INTERACTIVE QUIZ -->
+    <section id="tab-quiz" class="panel">
+      <div class="card">
+        <h2>互動小測驗（練兵場）</h2>
+        <div class="pill-row" id="quizFilterRow"></div>
+        <div class="quiz-bar">
+          <span id="quizCounter">第 1 / 1 題</span>
+          <span id="quizScore">得分：0</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="quizProgress"></div></div>
+        <div id="quizBody"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "p2_chi_test2_progress_v1";
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            vocab: Array.isArray(parsed.vocab) ? parsed.vocab : [],
+            bestScore: typeof parsed.bestScore === "number" ? parsed.bestScore : 0
+          };
+        }
+      } catch (e) {}
+      return { vocab: [], bestScore: 0 };
+    }
+
+    function saveProgress(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    const state = {
+      progress: loadProgress(),
+      activeLesson: 0,
+      activePoem: 0,
+      poemBlankMode: false,
+      showTrans: false,
+      quizCat: "全部",
+      quizList: [],
+      quizIndex: 0,
+      quizScore: 0,
+      quizAnswered: false,
+      wrongIds: []
+    };
+
+    const LESSONS = [
+      {
+        id: "L5",
+        title: "第五課《我的名字叫貓熊》",
+        unit: "單元三・我們的自述（葉永烈）",
+        points: [
+          "熊貓的學名本來叫「貓熊」，意思是「像貓的熊」。",
+          "「熊貓」這個名字是不對的，因為這樣就成了「像熊的貓」，變成貓的親戚。",
+          "幾十年前曾有科學家寫文章希望大家改正，但大家已經叫習慣了，只好將錯就錯，連熊貓專家也叫牠熊貓。",
+          "小熊貓絕不是大熊貓的子女，牠們也不是親戚。"
+        ],
+        table: {
+          headers: ["比較項目", "小熊貓", "熊貓（大熊貓）"],
+          rows: [
+            ["個子", "個子小", "個子大"],
+            ["毛色", "長着深紅色的毛", "長着黑白色的毛"],
+            ["尾巴", "長尾巴上面有黃白相間的環紋", "白色短尾巴"]
+          ]
+        },
+        vocab: ["熊貓", "曾經", "寫", "已經", "樣子", "親戚", "環紋"],
+        extraVocab: "運用字詞：不對、改正、記住",
+        qas: [
+          { q: "1. 熊貓原本的名字是甚麼？為甚麼叫「熊貓」不對？", a: "原本應該叫「貓熊」（像貓的熊）；叫「熊貓」就變成「像熊的貓」，成了貓的親戚。" },
+          { q: "2. 為甚麼連熊貓專家也把「貓熊」叫作「熊貓」？", a: "因為大家已經叫習慣了，只好將錯就錯。" }
+        ]
+      },
+      {
+        id: "L7",
+        title: "第七課《很大很大的爸爸》",
+        unit: "單元四・多看多想像（鄭春華）",
+        points: [
+          "爸爸站着的時候像一座樓：腳是第一層，手是第二層，肩是第三層。",
+          "爸爸躺着的時候像一條船：腳是船尾，頭是駕駛台，身體是又寬又大的甲板。",
+          "無論「我」在甲板上翻跟頭、跑步、跳高，爸爸這艘船總是穩穩的。",
+          "摁一摁爸爸的鼻子，他還會發出和大輪船一樣的汽笛聲。",
+          "進門時要千萬小心，不要光顧着抬頭看爸爸的臉，而不當心自己往後倒地。"
+        ],
+        vocab: ["爬山", "躺", "身體", "艘", "輪船", "穩", "駕駛", "光顧", "翻跟頭"],
+        extraVocab: "運用字詞：跑步、跳高、進、小心、當心",
+        qas: [
+          { q: "1. 爸爸站着像甚麼？三層分別是甚麼？", a: "像一座樓。腳是第一層，手是第二層，肩是第三層。" },
+          { q: "2. 爸爸躺着像甚麼？各部分分別是甚麼？", a: "像一條船。腳是船尾，頭是駕駛台，身體是又寬又大的甲板。" },
+          { q: "3. 為甚麼來「我」家時要當心不要往後倒地？", a: "因為爸爸非常高大，光顧着抬頭看爸爸的臉，就容易往後倒地。" }
+        ]
+      },
+      {
+        id: "L8",
+        title: "第八課《鞋》",
+        unit: "單元四・多看多想像（林武憲）",
+        points: [
+          "「我」、姊姊、哥哥、爸爸回家後，都把鞋脫下。",
+          "擬人寫法：大大小小的鞋是一家人，依偎在一起，說着一天的見聞。",
+          "比喻寫法：大大小小的鞋，就像大大小小的船，回到安靜的港灣，享受家的溫暖。",
+          "「大大小小的鞋」除了指鞋子，更代表一家人團聚與家的溫暖。"
+        ],
+        vocab: ["鞋", "脫", "姊姊", "溫暖", "港灣", "依偎"],
+        extraVocab: "運用字詞：回家、哥哥、安靜",
+        qas: [
+          { q: "1. 課文中把「大大小小的鞋」比喻成甚麼？回到哪裏？", a: "比喻成大大小小的船，回到安靜的港灣（家）。" },
+          { q: "2. 課文中哪一句用了擬人手法？", a: "「大大小小的鞋，是一家人，依偎在一起，說着一天的見聞。」" }
+        ]
+      },
+      {
+        id: "L9",
+        title: "第九課《小貓刮鬍子》",
+        unit: "單元五・真奇妙（葉永烈）",
+        points: [
+          "起因：小花貓看見主人刮鬍子，覺得自己的鬍子老長老長太難看，就把鬍子刮得乾乾淨淨。",
+          "經過：晚上追捕老鼠時，老鼠從牆上的小洞鑽過去，小花貓追過去卻一頭撞在牆上，碰得頭破血流。",
+          "結果：貓媽媽耐心告訴小花貓，貓的鬍子好比一把尺子，要先量一量能不能從洞裏鑽過去。從那以後，小花貓再也不刮鬍子了。",
+          "道理：做事要先了解事物的用處，不要盲目模仿別人。"
+        ],
+        vocab: ["鏡子", "難看", "以後", "眨", "碰", "腦袋", "碧綠", "追捕", "耐心", "乾乾淨淨", "老鼠", "刮", "牆"],
+        extraVocab: "運用字詞：泡、撞、尺子、量",
+        qas: [
+          { q: "1. 為甚麼小花貓刮掉鬍子後會碰得頭破血流？", a: "因為貓的鬍子像尺子，用來量洞口大小；刮掉後量不到洞口，就一頭撞在牆上。" },
+          { q: "2. 小花貓聽完貓媽媽的話後怎樣做？", a: "從那以後，小花貓再也不刮鬍子了。" }
+        ]
+      }
+    ];
+
+    const TOTAL_VOCAB = LESSONS.reduce((sum, l) => sum + l.vocab.length, 0);
+
+    const NOTES_QA = [
+      {
+        unit: "單元三　我們的自述",
+        q: "問：關鍵句在段落或文章中有何作用？",
+        a: "答：段落中的關鍵句，可以幫助我們掌握段落或文章的主要內容。"
+      },
+      {
+        unit: "單元四　多看多想像",
+        q: "問：甚麼是擬人？",
+        a: "答：把動物、植物或其他物件當作人來寫，讓這些事物帶有人的表情、動作、思想或感情等。"
+      },
+      {
+        unit: "單元五　真奇妙",
+        q: "問：甚麼是助詞？",
+        a: "答：助詞是附着在詞、詞組或句子上，表示某些附加意義或結構關係的詞。例如：「的」、「地」或「得」等。"
+      }
+    ];
+
+    const POEMS = [
+      {
+        title: "小兒垂釣",
+        meta: "唐　胡令能（七言絕句）",
+        titleCol: ["小", "兒", "垂", "釣", "　", "唐", "　", "胡", "令", "能"],
+        lines: [
+          ["蓬", "頭", "稚", "子", "學", "垂", "綸", "，"],
+          ["側", "坐", "莓", "苔", "草", "映", "身", "。"],
+          ["路", "人", "借", "問", "遙", "招", "手", "，"],
+          ["怕", "得", "魚", "驚", "不", "應", "人", "。"]
+        ],
+        blanks: ["0-2", "0-6", "1-2", "1-5", "2-4", "2-5", "3-3", "3-5"],
+        trans: "詩譯：一個頭髮蓬亂的小孩兒正在學着釣魚，他側身坐在河邊長滿青苔的草叢中。聽到有過路的人問路，他就擺手示意，生怕驚跑了魚才不向路人回話。"
+      },
+      {
+        title: "江雪",
+        meta: "唐　柳宗元（五言絕句）",
+        titleCol: ["江", "雪", "　", "唐", "　", "柳", "宗", "元"],
+        lines: [
+          ["千", "山", "鳥", "飛", "絕", "，"],
+          ["萬", "徑", "人", "蹤", "滅", "。"],
+          ["孤", "舟", "蓑", "笠", "翁", "，"],
+          ["獨", "釣", "寒", "江", "雪", "。"]
+        ],
+        blanks: ["0-4", "1-1", "1-3", "2-2", "2-3", "3-2"],
+        trans: "詩譯：山峰被厚厚的雪籠罩住，一隻飛鳥也看不到。遠近的小路都被厚厚的雪覆蓋，一個腳印也找不到。一隻小船停泊在江中；船上正坐着一位頭戴斗笠、身上披着蓑衣的漁翁，在那冰天雪地的江邊垂釣。"
+      }
+    ];
+
+    const IDIOMS = [
+      { word: "魚目混珠", meaning: "拿魚眼睛冒充珍珠，比喻用假的東西冒充真的，使人分不清好壞。" },
+      { word: "乘風破浪", meaning: "船隻順着風勢破開大浪前進，比喻不怕困難，勇敢向前。" },
+      { word: "兩敗俱傷", meaning: "互相爭鬥的雙方都受到損傷，誰也沒有得到好處。" },
+      { word: "孺子可教", meaning: "稱讚年輕人或小朋友聰明懂事，值得好好教導培養。" },
+      { word: "城門失火", meaning: "比喻無辜受到牽連而遭殃（常說「城門失火，殃及池魚」）。" },
+      { word: "指鹿為馬", meaning: "指着鹿硬說是馬，比喻故意顛倒黑白、混淆是非。" }
+    ];
+
+    const QUESTIONS = [
+      { id: 1, cat: "曾經與已經", q: "爺爺年輕時（　　）當過軍人。", opts: ["曾經", "已經"], ans: 0, exp: "「曾經」表示從前有過某種經歷（現在已不是）。" },
+      { id: 2, cat: "曾經與已經", q: "雨（　　）停了，我們可以到公園玩耍了。", opts: ["曾經", "已經"], ans: 1, exp: "「已經」表示動作或狀況現在已經完成。" },
+      { id: 3, cat: "曾經與已經", q: "這裏（　　）是一個公園，現在卻變成了商業區。", opts: ["曾經", "已經"], ans: 0, exp: "從前是公園、現在變了，所以用「曾經」。" },
+      { id: 4, cat: "曾經與已經", q: "現在（　　）八時了，你快點起床。", opts: ["曾經", "已經"], ans: 1, exp: "達到八時這個程度，用「已經」。" },
+      { id: 5, cat: "曾經與已經", q: "爸爸（　　）是澳門羽毛球隊的隊長，現在已經退役了。", opts: ["曾經", "已經"], ans: 0, exp: "以前是隊長、現在退役了，前面用「曾經」。" },
+
+      { id: 6, cat: "比喻與擬人", q: "「大廈的升降機生病了，需要停下來好好休息。」這句用了甚麼修辭？", opts: ["比喻", "擬人"], ans: 1, exp: "升降機會「生病」、「休息」，把它當作人來寫，是擬人。" },
+      { id: 7, cat: "比喻與擬人", q: "「遠處的山峰彷彿一位穿着綠衣的巨人。」這句用了甚麼修辭？", opts: ["比喻", "擬人"], ans: 0, exp: "有比喻詞「彷彿」，把山峰比作巨人，是比喻。" },
+      { id: 8, cat: "比喻與擬人", q: "「風弟弟輕輕地撫摸我的臉。」這句用了甚麼修辭？", opts: ["比喻", "擬人"], ans: 1, exp: "把風叫做「弟弟」，還會「撫摸」，是擬人。" },
+      { id: 9, cat: "比喻與擬人", q: "「我手上的番茄好像一個小小的紅燈籠。」這句用了甚麼修辭？", opts: ["比喻", "擬人"], ans: 0, exp: "用「好像」把番茄比作紅燈籠，是比喻。" },
+      { id: 10, cat: "比喻與擬人", q: "「春天到了，春風向小草問好，小草向它點頭。」這句用了甚麼修辭？", opts: ["比喻", "擬人"], ans: 1, exp: "春風會「問好」、小草會「點頭」，是擬人。" },
+
+      { id: 11, cat: "的・地・得", q: "公園裏開滿了五顏六色（　　）鮮花。", opts: ["的", "地", "得"], ans: 0, exp: "「鮮花」是名詞，名詞前面用「的」。" },
+      { id: 12, cat: "的・地・得", q: "小鳥在樹枝上快樂（　　）唱歌。", opts: ["的", "地", "得"], ans: 1, exp: "「唱歌」是動詞，動詞前面用「地」。" },
+      { id: 13, cat: "的・地・得", q: "弟弟跑（　　）像兔子一樣快。", opts: ["的", "地", "得"], ans: 2, exp: "用在動詞「跑」後面補充說明程度，用「得」。" },
+      { id: 14, cat: "的・地・得", q: "今天的天氣熱（　　）讓人受不了。", opts: ["的", "地", "得"], ans: 2, exp: "用在形容詞「熱」後面補充說明結果，用「得」。" },
+      { id: 15, cat: "的・地・得", q: "同學們在教室裏認真（　　）寫字。", opts: ["的", "地", "得"], ans: 1, exp: "「寫字」是動詞，動詞前面用「地」。" },
+      { id: 16, cat: "的・地・得", q: "爸爸說的笑話把大家逗（　　）哈哈大笑。", opts: ["的", "地", "得"], ans: 2, exp: "補充說明「逗」的結果，用「得」。" },
+
+      { id: 17, cat: "X一X與詞語", q: "小妹妹很（　　）吃巧克力。", opts: ["愛", "愛一愛"], ans: 0, exp: "「愛」不能說「愛一愛」，直接用「愛」。" },
+      { id: 18, cat: "X一X與詞語", q: "你可以（　　）這雙鞋子合不合穿。", opts: ["試", "試一試"], ans: 1, exp: "表示時間短和嘗試的意思，用「試一試」。" },
+      { id: 19, cat: "X一X與詞語", q: "姐姐（　　）了一首詩歌送給媽媽。", opts: ["寫", "寫一寫"], ans: 0, exp: "後面已有「了一首」，應該用「寫」。" },
+      { id: 20, cat: "X一X與詞語", q: "在重疊的動詞中間加上「一」字（如：摁一摁），表示甚麼意思？", opts: ["動作時間很長", "動作時間很短，包含嘗試的意思", "表示已經完成"], ans: 1, exp: "課本重點：X一X 表示動作時間很短，也包含嘗試的意思。" },
+
+      { id: 21, cat: "標點與字形結構", q: "下列哪一個句子正確使用頓號？", opts: ["哥哥，爸爸回家也都把鞋脫下。", "哥哥、爸爸回家也都把鞋脫下。", "哥哥。爸爸回家也都把鞋脫下。"], ans: 1, exp: "同類詞語「哥哥」、「爸爸」之間應用頓號（、）。" },
+      { id: 22, cat: "標點與字形結構", q: "下列哪一個字屬於「左右大、中間小」的左中右結構？", opts: ["做", "湖", "班", "樹"], ans: 2, exp: "「班」（還有衍、辯、候、辨）屬於左右大中間小；做、湖、樹是左中右大約相等。" },
+      { id: 23, cat: "標點與字形結構", q: "下列哪一個字屬於「上中下結構」？", opts: ["明", "快", "結", "意"], ans: 3, exp: "「意」（立＋日＋心）是上中下結構；明、快、結都是左右結構。" },
+      { id: 24, cat: "標點與字形結構", q: "下列哪一組字全部都包含「刀」部件？", opts: ["切、別、剪", "加、男、切", "奶、叮、前"], ans: 0, exp: "切、別、剪（還有劃、前）都含「刀」部件；加、男是「力」部件。" },
+
+      { id: 25, cat: "課文・筆記・古詩", q: "【筆記問答】關鍵句在段落或文章中有甚麼作用？", opts: ["幫助我們認識形近字", "幫助我們掌握段落或文章的主要內容", "用來表示同類詞語之間的停頓"], ans: 1, exp: "單元三筆記：段落中的關鍵句，可以幫助我們掌握段落或文章的主要內容。" },
+      { id: 26, cat: "課文・筆記・古詩", q: "《我的名字叫貓熊》中，小熊貓長着甚麼顏色的毛？", opts: ["黑白色", "深紅色", "純白色"], ans: 1, exp: "課文重點：小熊貓個子小，長着深紅色的毛，長尾巴上有黃白相間的環紋。" },
+      { id: 27, cat: "課文・筆記・古詩", q: "《很大很大的爸爸》中，爸爸躺着像一條船，他的「頭」是甚麼？", opts: ["船尾", "甲板", "駕駛台"], ans: 2, exp: "腳是船尾，頭是駕駛台，身體是又寬又大的甲板。" },
+      { id: 28, cat: "課文・筆記・古詩", q: "《小貓刮鬍子》中，貓媽媽說貓的鬍子好比甚麼？", opts: ["一把剪刀", "一把尺子", "一面鏡子"], ans: 1, exp: "鬍子好比一把尺子，用來量一量能不能從洞裏鑽過去。" },
+      { id: 29, cat: "課文・筆記・古詩", q: "《小兒垂釣》中，小孩兒為甚麼不回應路人問路？", opts: ["因為聽不見", "怕驚跑了魚", "不認識路"], ans: 1, exp: "「路人借問遙招手，怕得魚驚不應人。」" },
+      { id: 30, cat: "課文・筆記・古詩", q: "《江雪》的作者是誰？屬於哪種體裁？", opts: ["胡令能・七言絕句", "柳宗元・五言絕句", "柳宗元・七言絕句"], ans: 1, exp: "《江雪》是唐代柳宗元的五言絕句；《小兒垂釣》才是胡令能的七言絕句。" }
+    ];
+
+    function updateStarBanner() {
+      const el = document.getElementById("starSummary");
+      el.textContent = "★ 已掌握詞語 " + state.progress.vocab.length + " / " + TOTAL_VOCAB + " ｜ 測驗最高分 " + state.progress.bestScore;
+    }
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        const target = document.getElementById("tab-" + btn.dataset.tab);
+        if (target) target.classList.add("active");
+      });
+    });
+
+    // Tab 1: Lessons
+    function renderLessonPills() {
+      const row = document.getElementById("lessonPills");
+      row.innerHTML = "";
+      LESSONS.forEach((l, idx) => {
+        const b = document.createElement("button");
+        b.className = "pill-btn" + (idx === state.activeLesson ? " active" : "");
+        b.textContent = l.title.replace(/《.*》/, "");
+        b.addEventListener("click", () => {
+          state.activeLesson = idx;
+          renderLessonPills();
+          renderLessonBody();
+        });
+        row.appendChild(b);
+      });
+    }
+
+    function renderLessonBody() {
+      const l = LESSONS[state.activeLesson];
+      const box = document.getElementById("lessonBody");
+      let html = "<h3>" + l.title + "</h3>";
+      html += "<p class='small-muted'>" + l.unit + "</p>";
+      html += "<ul class='point-list'>" + l.points.map(p => "<li>" + p + "</li>").join("") + "</ul>";
+
+      if (l.table) {
+        html += "<table class='cmp-table'><thead><tr>" +
+          l.table.headers.map(h => "<th>" + h + "</th>").join("") +
+          "</tr></thead><tbody>" +
+          l.table.rows.map(r => "<tr>" + r.map(c => "<td>" + c + "</td>").join("") + "</tr>").join("") +
+          "</tbody></table>";
+      }
+
+      html += "<h3>寫字冊生字詞（點擊標記「已識寫 ✓」）</h3>";
+      html += "<div class='vocab-chips' id='vocabChipsWrap'></div>";
+      html += "<p class='small-muted' style='margin-top:8px;'>" + l.extraVocab + "</p>";
+
+      html += "<h3>課文討論問答（點擊睇答案）</h3>";
+      html += "<div id='lessonQaWrap'></div>";
+
+      box.innerHTML = html;
+
+      const vw = document.getElementById("vocabChipsWrap");
+      l.vocab.forEach(w => {
+        const key = l.id + ":" + w;
+        const done = state.progress.vocab.includes(key);
+        const chip = document.createElement("button");
+        chip.className = "vocab-chip" + (done ? " done" : "");
+        chip.textContent = (done ? "✓ " : "○ ") + w;
+        chip.addEventListener("click", () => {
+          const i = state.progress.vocab.indexOf(key);
+          if (i >= 0) state.progress.vocab.splice(i, 1);
+          else state.progress.vocab.push(key);
+          saveProgress(state.progress);
+          updateStarBanner();
+          renderLessonBody();
+        });
+        vw.appendChild(chip);
+      });
+
+      const qw = document.getElementById("lessonQaWrap");
+      l.qas.forEach(item => {
+        const btn = document.createElement("button");
+        btn.className = "qa-toggle";
+        btn.innerHTML = "<div>" + item.q + "</div><div class='ans'>答：" + item.a + "</div>";
+        btn.addEventListener("click", () => btn.classList.toggle("open"));
+        qw.appendChild(btn);
+      });
+    }
+
+    // Tab 2: Flip cards
+    function renderNoteFlips() {
+      const grid = document.getElementById("noteFlipGrid");
+      grid.innerHTML = "";
+      NOTES_QA.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "flip-card";
+        let flipped = false;
+        function paint() {
+          card.className = "flip-card" + (flipped ? " flipped" : "");
+          card.innerHTML =
+            "<div><div class='flip-tag'>" + item.unit + "</div>" +
+            "<div>" + (flipped ? item.a : item.q) + "</div></div>" +
+            "<div class='flip-hint'>" + (flipped ? "點擊返轉睇題目 ↺" : "點擊翻牌睇答案 ↻") + "</div>";
+        }
+        paint();
+        card.addEventListener("click", () => {
+          flipped = !flipped;
+          paint();
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    // Tab 3: Poems & Idioms
+    function renderPoem() {
+      const p = POEMS[state.activePoem];
+      document.getElementById("poemBtn0").classList.toggle("active", state.activePoem === 0);
+      document.getElementById("poemBtn1").classList.toggle("active", state.activePoem === 1);
+      document.getElementById("poemModeTip").textContent =
+        p.meta + " — " + (state.poemBlankMode ? "點一下黃色虛線格就可以偷睇答案！" : "直排閱讀順序：由右至左、由上至下。");
+
+      const maxRows = Math.max(p.titleCol.length, ...p.lines.map(l => l.length));
+      const tbl = document.createElement("table");
+      tbl.className = "poem-v";
+
+      for (let r = 0; r < maxRows; r++) {
+        const tr = document.createElement("tr");
+        // Lines right-to-left: line 3, 2, 1, 0, gap, titleCol
+        for (let c = p.lines.length - 1; c >= 0; c--) {
+          const td = document.createElement("td");
+          const ch = p.lines[c][r] || "";
+          td.textContent = ch;
+          const coord = c + "-" + r;
+          if (state.poemBlankMode && ch && p.blanks.includes(coord)) {
+            td.className = "blank-char";
+            td.addEventListener("click", () => td.classList.toggle("revealed"));
+          }
+          tr.appendChild(td);
+        }
+        const gap = document.createElement("td");
+        gap.className = "gap-col";
+        tr.appendChild(gap);
+
+        const ttd = document.createElement("td");
+        ttd.textContent = p.titleCol[r] || "";
+        tr.appendChild(ttd);
+        tbl.appendChild(tr);
+      }
+
+      const stage = document.getElementById("poemStage");
+      stage.innerHTML = "";
+      stage.appendChild(tbl);
+
+      const tbox = document.getElementById("poemTransBox");
+      tbox.textContent = p.trans;
+      tbox.style.display = state.showTrans ? "block" : "none";
+    }
+
+    document.getElementById("poemBtn0").addEventListener("click", () => { state.activePoem = 0; renderPoem(); });
+    document.getElementById("poemBtn1").addEventListener("click", () => { state.activePoem = 1; renderPoem(); });
+    document.getElementById("modeFull").addEventListener("click", () => { state.poemBlankMode = false; renderPoem(); });
+    document.getElementById("modeBlank").addEventListener("click", () => { state.poemBlankMode = true; renderPoem(); });
+    document.getElementById("toggleTrans").addEventListener("click", () => { state.showTrans = !state.showTrans; renderPoem(); });
+
+    function renderIdioms() {
+      const grid = document.getElementById("idiomGrid");
+      grid.innerHTML = "";
+      IDIOMS.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "idiom-card";
+        card.innerHTML =
+          "<div class='idiom-title'>" + item.word + "</div>" +
+          "<div class='idiom-meaning'>" + item.meaning + "</div>";
+        card.addEventListener("click", () => card.classList.toggle("open"));
+        grid.appendChild(card);
+      });
+    }
+
+    // Tab 4: Quiz
+    const QUIZ_CATS = ["全部", "曾經與已經", "比喻與擬人", "的・地・得", "X一X與詞語", "標點與字形結構", "課文・筆記・古詩"];
+
+    function shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function startQuiz(cat, onlyWrong) {
+      state.quizCat = cat;
+      let pool = QUESTIONS;
+      if (onlyWrong && state.wrongIds.length > 0) {
+        pool = QUESTIONS.filter(q => state.wrongIds.includes(q.id));
+      } else if (cat !== "全部") {
+        pool = QUESTIONS.filter(q => q.cat === cat);
+      }
+      state.quizList = shuffle(pool);
+      state.quizIndex = 0;
+      state.quizScore = 0;
+      state.quizAnswered = false;
+      if (!onlyWrong) state.wrongIds = [];
+      renderQuizFilters();
+      renderQuizQuestion();
+    }
+
+    function renderQuizFilters() {
+      const row = document.getElementById("quizFilterRow");
+      row.innerHTML = "";
+      QUIZ_CATS.forEach(cat => {
+        const b = document.createElement("button");
+        b.className = "pill-btn" + (cat === state.quizCat ? " active" : "");
+        b.textContent = cat;
+        b.addEventListener("click", () => startQuiz(cat, false));
+        row.appendChild(b);
+      });
+    }
+
+    function renderQuizQuestion() {
+      const total = state.quizList.length;
+      const counter = document.getElementById("quizCounter");
+      const scoreEl = document.getElementById("quizScore");
+      const prog = document.getElementById("quizProgress");
+      const body = document.getElementById("quizBody");
+
+      if (state.quizIndex >= total) {
+        counter.textContent = "完成！共 " + total + " 題";
+        scoreEl.textContent = "總分：" + state.quizScore + " / " + total;
+        prog.style.width = "100%";
+        if (state.quizScore > state.progress.bestScore) {
+          state.progress.bestScore = state.quizScore;
+          saveProgress(state.progress);
+          updateStarBanner();
+        }
+        const pct = total > 0 ? Math.round((state.quizScore / total) * 100) : 0;
+        const msg = pct === 100 ? "滿分！好叻呀，測驗一定無問題！" :
+                    pct >= 80 ? "表現好好！再睇一睇錯題就完美喇！" :
+                    "做得唔錯！可以重練錯題鞏固一下！";
+        body.innerHTML =
+          "<h3 style='margin-top:0;'>" + msg + "</h3>" +
+          "<p>今次答對 <strong>" + state.quizScore + "</strong> / " + total + " 題（正確率 " + pct + "%）。</p>" +
+          "<div class='action-row'>" +
+          "<button class='btn-primary' id='retryAllBtn'>重新再做一次</button>" +
+          (state.wrongIds.length > 0 ? "<button class='btn-secondary' id='retryWrongBtn'>只練錯題（" + state.wrongIds.length + " 題）</button>" : "") +
+          "</div>";
+        document.getElementById("retryAllBtn").addEventListener("click", () => startQuiz(state.quizCat, false));
+        const rw = document.getElementById("retryWrongBtn");
+        if (rw) rw.addEventListener("click", () => startQuiz(state.quizCat, true));
+        return;
+      }
+
+      const q = state.quizList[state.quizIndex];
+      counter.textContent = "第 " + (state.quizIndex + 1) + " / " + total + " 題";
+      scoreEl.textContent = "得分：" + state.quizScore;
+      prog.style.width = Math.round((state.quizIndex / total) * 100) + "%";
+
+      body.innerHTML =
+        "<div class='q-cat'>" + q.cat + "</div>" +
+        "<p class='q-text'>" + q.q + "</p>" +
+        "<div class='opt-list' id='optList'></div>" +
+        "<div class='feedback' id='quizFeedback'></div>" +
+        "<div class='action-row' id='nextRow' style='display:none;'>" +
+        "<button class='btn-primary' id='nextQBtn'>" + (state.quizIndex + 1 === total ? "睇成績" : "下一題 →") + "</button>" +
+        "</div>";
+
+      const optList = document.getElementById("optList");
+      const fb = document.getElementById("quizFeedback");
+      const nextRow = document.getElementById("nextRow");
+      state.quizAnswered = false;
+
+      q.opts.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = String.fromCharCode(65 + idx) + ". " + opt;
+        btn.addEventListener("click", () => {
+          if (state.quizAnswered) return;
+          state.quizAnswered = true;
+          const allBtns = optList.querySelectorAll(".opt-btn");
+          allBtns.forEach(b => { b.disabled = true; });
+          if (idx === q.ans) {
+            btn.classList.add("correct");
+            state.quizScore += 1;
+            fb.className = "feedback show ok";
+            fb.textContent = "✓ 答啱啦！" + q.exp;
+          } else {
+            btn.classList.add("wrong");
+            allBtns[q.ans].classList.add("correct");
+            if (!state.wrongIds.includes(q.id)) state.wrongIds.push(q.id);
+            fb.className = "feedback show no";
+            fb.textContent = "再記一記：正確答案係「" + q.opts[q.ans] + "」。" + q.exp;
+          }
+          scoreEl.textContent = "得分：" + state.quizScore;
+          nextRow.style.display = "flex";
+        });
+        optList.appendChild(btn);
+      });
+
+      document.getElementById("nextQBtn").addEventListener("click", () => {
+        state.quizIndex += 1;
+        renderQuizQuestion();
+      });
+    }
+
+    window.safeBack = function () {
+      if (document.referrer && document.referrer.startsWith(window.location.origin) && window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = "../";
+      }
+    };
+
+    // Init
+    updateStarBanner();
+    renderLessonPills();
+    renderLessonBody();
+    renderNoteFlips();
+    renderPoem();
+    renderIdioms();
+    startQuiz("全部", false);
+  </script>
+</body>
+</html>
