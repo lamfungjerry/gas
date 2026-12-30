@@ -24,6 +24,8 @@
       --ok-bg: #dcfce7;
       --err: #dc2626;
       --err-bg: #fee2e2;
+      --purple: #7c3aed;
+      --purple-bg: #f3e8ff;
       --border: #e5e0d5;
       --radius: 14px;
     }
@@ -111,13 +113,13 @@
     }
     .stop-pill.show { display: inline-flex; align-items: center; gap: 3px; }
 
-    /* Navigation Tabs */
+    /* Navigation Tabs (7 clean tabs) */
     nav.tabs {
       max-width: 760px;
       margin: 10px auto 0;
       padding: 0 10px;
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(7, 1fr);
       gap: 6px;
     }
     .tab-btn {
@@ -127,11 +129,12 @@
       color: var(--ink);
       padding: 9px 4px;
       border-radius: 11px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
       text-align: center;
+      white-space: nowrap;
     }
     .tab-btn.active {
       background: var(--primary);
@@ -547,7 +550,194 @@
       gap: 8px;
     }
 
-    /* Tab 6: Quiz */
+    /* Tab 6: Interactive 比喻 vs 擬人 Animated Lab */
+    .rhet-stage {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      margin-bottom: 12px;
+      cursor: pointer;
+      user-select: none;
+      background: linear-gradient(180deg, #e0f2fe 0%, #f0fdf4 100%);
+      transition: transform 0.15s ease;
+    }
+    .rhet-stage:active { transform: scale(0.985); }
+    .rhet-stage svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 185px;
+    }
+    .stage-tap-hint {
+      position: absolute;
+      right: 8px;
+      bottom: 6px;
+      background: rgba(255, 255, 255, 0.84);
+      color: var(--primary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .rhet-sentence {
+      font-size: 1.16rem;
+      font-weight: 700;
+      line-height: 1.6;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+    .hl-simile {
+      background: #fde68a;
+      color: #92400e;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border-bottom: 2px solid #d97706;
+    }
+    .hl-person {
+      background: #e9d5ff;
+      color: #6b21a8;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border-bottom: 2px solid #7c3aed;
+    }
+    .rhet-choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .rhet-choice-btn {
+      appearance: none;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 14px 10px;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.16s ease;
+    }
+    .rhet-choice-btn .choice-emoji { font-size: 1.6rem; line-height: 1; }
+    .rhet-choice-btn .choice-title { font-size: 1.08rem; font-weight: 700; color: var(--ink); }
+    .rhet-choice-btn .choice-sub { font-size: 0.78rem; color: var(--muted); }
+    .rhet-choice-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      animation: popWin 0.35s ease;
+    }
+    .rhet-choice-btn.wrong {
+      background: var(--err-bg);
+      border-color: var(--err);
+      animation: shakeNo 0.35s ease;
+    }
+    .clue-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .clue-pill.simile { background: var(--accent-light); color: #92400e; }
+    .clue-pill.person { background: var(--purple-bg); color: #6b21a8; }
+    .streak-badge {
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* Contrast Interactive Cards */
+    .contrast-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fffdf9;
+    }
+    .contrast-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .contrast-switch {
+      display: inline-flex;
+      background: #f1f5f9;
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .contrast-switch button {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .contrast-switch button.act-s { background: var(--accent); color: #ffffff; }
+    .contrast-switch button.act-p { background: var(--purple); color: #ffffff; }
+
+    /* SVG Animations */
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes sway {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+    @keyframes pulseScale {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-8deg); }
+      75% { transform: rotate(8deg); }
+    }
+    @keyframes popWin {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    @keyframes shakeNo {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    @keyframes bubbleIn {
+      0% { opacity: 0; transform: scale(0.6) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .anim-float { animation: floatY 2.4s ease-in-out infinite; transform-origin: center; }
+    .anim-sway { animation: sway 2.2s ease-in-out infinite; transform-origin: bottom center; }
+    .anim-pulse { animation: pulseScale 1.8s ease-in-out infinite; transform-origin: center; }
+    .anim-twinkle { animation: twinkle 1.6s ease-in-out infinite; transform-origin: center; }
+    .anim-wiggle { animation: wiggle 0.6s ease-in-out infinite; transform-origin: center; }
+    .anim-bubble { animation: bubbleIn 0.35s ease forwards; transform-origin: bottom left; }
+    .stage-boing { animation: popWin 0.35s ease; }
+
+    /* Tab 7: Quiz */
     .quiz-bar {
       display: flex;
       justify-content: space-between;
@@ -714,8 +904,8 @@
       .poem-lines-audio { grid-template-columns: repeat(2, 1fr); }
       table.poem-v td { width: 42px; height: 42px; font-size: 1.6rem; }
     }
-    @media (max-width: 520px) {
-      nav.tabs { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 560px) {
+      nav.tabs { grid-template-columns: repeat(4, 1fr); }
       .vocab-list { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
@@ -739,6 +929,7 @@
     <button class="tab-btn" data-tab="poems" type="button">古詩</button>
     <button class="tab-btn" data-tab="lessons" type="button">課文</button>
     <button class="tab-btn" data-tab="grammar" type="button">語文</button>
+    <button class="tab-btn" data-tab="rhetoric" type="button">比喻擬人</button>
     <button class="tab-btn" data-tab="quiz" type="button">小測</button>
   </nav>
 
@@ -898,7 +1089,30 @@
       </div>
     </section>
 
-    <!-- TAB 6: 互動小測驗 -->
+    <!-- TAB 6: 比喻 vs 擬人 動畫互動闖關 (24 題 + 對比圖卡) -->
+    <section id="tab-rhetoric" class="panel">
+      <div class="card">
+        <div class="card-head">
+          <h2>比喻 vs 擬人</h2>
+          <span class="streak-badge" id="rhetStreak">★ 0</span>
+        </div>
+        <div class="pill-row">
+          <button class="pill-btn active" id="rhetModeGame" type="button">動畫闖關（24題）</button>
+          <button class="pill-btn" id="rhetModeContrast" type="button">同物對比睇清</button>
+        </div>
+        <div id="rhetGameView">
+          <div class="quiz-bar">
+            <span id="rhetCounter">1 / 24</span>
+            <span id="rhetScore">答對 0</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="rhetProgress"></div></div>
+          <div id="rhetBody"></div>
+        </div>
+        <div id="rhetContrastView" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 7: 互動小測驗 -->
     <section id="tab-quiz" class="panel">
       <div class="card">
         <div class="card-head">
@@ -982,6 +1196,14 @@
       activeLesson: 0,
       activePoem: 0,
       poemBlankMode: false,
+      rhetMode: "game",
+      rhetList: [],
+      rhetIndex: 0,
+      rhetScore: 0,
+      rhetStreak: 0,
+      rhetAnswered: false,
+      rhetClueShown: false,
+      rhetWrongIds: [],
       quizCat: "全部",
       quizList: [],
       quizIndex: 0,
@@ -1286,6 +1508,261 @@
       }
     ];
 
+    // ===== 24 Interactive Visual 比喻 vs 擬人 Questions =====
+    const RHETORIC_QUESTIONS = [
+      // 12 比喻 (type: "simile")
+      {
+        id: 1, type: "simile", bg: "sky",
+        q: "天上的白雲軟綿綿的，好像棉花糖。",
+        clue: "好像", leftIcon: "☁️", leftLabel: "白雲", rightIcon: "🍭", rightLabel: "棉花糖", anim: "anim-float",
+        exp: "有比喻詞「好像」，將「白雲」比作「棉花糖」。"
+      },
+      {
+        id: 2, type: "simile", bg: "meadow",
+        q: "遠處的山峰彷彿一位穿着綠衣的巨人。",
+        clue: "彷彿", leftIcon: "⛰️", leftLabel: "山峰", rightIcon: "🧍", rightLabel: "綠衣巨人", anim: "anim-pulse",
+        exp: "有比喻詞「彷彿」，就算比作「巨人」，有「彷彿」就係比喻！"
+      },
+      {
+        id: 3, type: "simile", bg: "sea",
+        q: "大大小小的鞋，就像大大小小的船。",
+        clue: "就像", leftIcon: "👟", leftLabel: "鞋", rightIcon: "⛵", rightLabel: "小船", anim: "anim-float",
+        exp: "有比喻詞「就像」，把「鞋」比作「船」。"
+      },
+      {
+        id: 4, type: "simile", bg: "warm",
+        q: "貓的鬍子好比一把尺子，用來量洞口大小。",
+        clue: "好比", leftIcon: "🐱", leftLabel: "貓鬍子", rightIcon: "📏", rightLabel: "尺子", anim: "anim-wiggle",
+        exp: "有比喻詞「好比」，把「鬍子」比作「尺子」。"
+      },
+      {
+        id: 5, type: "simile", bg: "sky",
+        q: "爸爸站着的時候，就像一座高高的大樓。",
+        clue: "就像", leftIcon: "👨", leftLabel: "爸爸", rightIcon: "🏢", rightLabel: "大樓", anim: "anim-pulse",
+        exp: "有比喻詞「就像」，把高大的「爸爸」比作「大樓」。"
+      },
+      {
+        id: 6, type: "simile", bg: "warm",
+        q: "我手上的番茄好像一個小小的紅燈籠。",
+        clue: "好像", leftIcon: "🍅", leftLabel: "番茄", rightIcon: "🏮", rightLabel: "紅燈籠", anim: "anim-sway",
+        exp: "有比喻詞「好像」，把圓紅的「番茄」比作「紅燈籠」。"
+      },
+      {
+        id: 7, type: "simile", bg: "night",
+        q: "夜空中彎彎的月亮，像一隻金色的小船。",
+        clue: "像", leftIcon: "🌙", leftLabel: "彎月", rightIcon: "🛶", rightLabel: "小船", anim: "anim-float",
+        exp: "有比喻詞「像」，把彎彎的「月亮」比作「小船」。"
+      },
+      {
+        id: 8, type: "simile", bg: "sky",
+        q: "雨後的彩虹彷彿一座七彩的拱橋。",
+        clue: "彷彿", leftIcon: "🌈", leftLabel: "彩虹", rightIcon: "🌉", rightLabel: "拱橋", anim: "anim-pulse",
+        exp: "有比喻詞「彷彿」，把「彩虹」比作「拱橋」。"
+      },
+      {
+        id: 9, type: "simile", bg: "meadow",
+        q: "馬路兩旁的大樹，好像一排忠心的衛士。",
+        clue: "好像", leftIcon: "🌳", leftLabel: "大樹", rightIcon: "💂", rightLabel: "衛士", anim: "anim-sway",
+        exp: "有比喻詞「好像」，把「大樹」比作「衛士」，係比喻！"
+      },
+      {
+        id: 10, type: "simile", bg: "warm",
+        q: "秋天的落葉飄下來，像一隻隻黃色的蝴蝶。",
+        clue: "像", leftIcon: "🍂", leftLabel: "落葉", rightIcon: "🦋", rightLabel: "蝴蝶", anim: "anim-float",
+        exp: "有比喻詞「像」，把飛舞的「落葉」比作「蝴蝶」。"
+      },
+      {
+        id: 11, type: "simile", bg: "night",
+        q: "天上的星星一閃一閃，好像無數顆閃亮的鑽石。",
+        clue: "好像", leftIcon: "⭐", leftLabel: "星星", rightIcon: "💎", rightLabel: "鑽石", anim: "anim-twinkle",
+        exp: "有比喻詞「好像」，把閃亮的「星星」比作「鑽石」。"
+      },
+      {
+        id: 12, type: "simile", bg: "sea",
+        q: "池塘裏圓圓的荷葉，就像一把把綠色的小雨傘。",
+        clue: "就像", leftIcon: "🪷", leftLabel: "荷葉", rightIcon: "☂️", rightLabel: "小雨傘", anim: "anim-sway",
+        exp: "有比喻詞「就像」，把圓圓的「荷葉」比作「小雨傘」。"
+      },
+
+      // 12 擬人 (type: "person")
+      {
+        id: 13, type: "person", bg: "sky",
+        q: "風弟弟輕輕地撫摸我的臉。",
+        clue: "撫摸", icon: "🌬️", bubble: "呼～輕輕摸下你", mood: "😊", anim: "anim-float",
+        exp: "把風叫作「弟弟」仲會「撫摸」，直接當作人來寫，係擬人。"
+      },
+      {
+        id: 14, type: "person", bg: "warm",
+        q: "大廈的升降機生病了，需要停下來好好休息。",
+        clue: "生病", icon: "🛗", bubble: "咳咳…要休息", mood: "🤒", anim: "anim-wiggle",
+        exp: "升降機會「生病」同「休息」，有人的狀態，係擬人。"
+      },
+      {
+        id: 15, type: "person", bg: "warm",
+        q: "大大小小的鞋是一家人，依偎在一起，說着一天的見聞。",
+        clue: "依偎", icon: "👟", bubble: "今日返學好好玩！", mood: "😄", anim: "anim-pulse",
+        exp: "鞋會「依偎」同「說着見聞」，有人的動作，係擬人。"
+      },
+      {
+        id: 16, type: "person", bg: "meadow",
+        q: "春風向小草問好，小草開心地向它點頭。",
+        clue: "問好", icon: "🌱", bubble: "早晨呀！", mood: "😊", anim: "anim-sway",
+        exp: "春風會「問好」、小草會「開心點頭」，係擬人。"
+      },
+      {
+        id: 17, type: "person", bg: "sky",
+        q: "早晨，太陽公公伸了個懶腰，露出溫暖的笑臉。",
+        clue: "伸了個懶腰", icon: "☀️", bubble: "早晨各位！", mood: "😄", anim: "anim-pulse",
+        exp: "太陽公公會「伸懶腰」同「露出笑臉」，係擬人。"
+      },
+      {
+        id: 18, type: "person", bg: "meadow",
+        q: "微風吹過，公園裏的小花一起快樂地唱歌跳舞。",
+        clue: "唱歌跳舞", icon: "🌸", bubble: "啦啦啦♪", mood: "🎶", anim: "anim-sway",
+        exp: "小花會「快樂地唱歌跳舞」，有人的動作同心情，係擬人。"
+      },
+      {
+        id: 19, type: "person", bg: "warm",
+        q: "每天早上，小鬧鐘都準時大聲叫我起床。",
+        clue: "叫我起床", icon: "⏰", bubble: "快啲起身返學！", mood: "📢", anim: "anim-wiggle",
+        exp: "小鬧鐘會「大聲叫我起床」，當作人來寫，係擬人。"
+      },
+      {
+        id: 20, type: "person", bg: "night",
+        q: "天空中的烏雲生氣了，嘩啦嘩啦地哭起來。",
+        clue: "哭起來", icon: "🌧️", bubble: "嗚嗚嗚…好嬲！", mood: "😢", anim: "anim-float",
+        exp: "烏雲會「生氣」同「哭起來」，有人的情緒，係擬人。"
+      },
+      {
+        id: 21, type: "person", bg: "night",
+        q: "晚上，調皮的小星星在天上眨着眼睛說悄悄話。",
+        clue: "眨着眼睛", icon: "🌟", bubble: "噓～話你知個秘密", mood: "😉", anim: "anim-twinkle",
+        exp: "星星會「調皮」、「眨眼睛」同「說悄悄話」，係擬人。"
+      },
+      {
+        id: 22, type: "person", bg: "sea",
+        q: "山上的小溪一路歡快地唱着歌，奔向大海。",
+        clue: "唱着歌", icon: "🌊", bubble: "衝向大海♪", mood: "😆", anim: "anim-float",
+        exp: "小溪會「歡快地唱着歌」，有人的心情同動作，係擬人。"
+      },
+      {
+        id: 23, type: "person", bg: "meadow",
+        q: "下雨了，小樹苗張開嘴巴，大口大口地喝着雨水。",
+        clue: "喝着雨水", icon: "🌿", bubble: "咕嚕咕嚕～好飲！", mood: "😋", anim: "anim-pulse",
+        exp: "小樹苗會「張開嘴巴喝水」，把植物當人寫，係擬人。"
+      },
+      {
+        id: 24, type: "person", bg: "night",
+        q: "害羞的月亮悄悄地躲進雲層後面，跟我玩捉迷藏。",
+        clue: "玩捉迷藏", icon: "🌕", bubble: "你搵我唔到～", mood: "🙈", anim: "anim-float",
+        exp: "月亮會「害羞」同「玩捉迷藏」，有人的情感同遊戲動作，係擬人。"
+      }
+    ];
+
+    const CONTRAST_PAIRS = [
+      {
+        subject: "⛰️ 山峰",
+        simile: { bg: "meadow", q: "遠處的山峰彷彿一位穿着綠衣的巨人。", clue: "彷彿", leftIcon: "⛰️", leftLabel: "山峰", rightIcon: "🧍", rightLabel: "巨人", anim: "anim-pulse" },
+        person: { bg: "meadow", q: "遠處的山峰穿着綠衣，靜靜地守護着村莊。", clue: "守護", icon: "⛰️", bubble: "我會保護村莊！", mood: "😌", anim: "anim-pulse" }
+      },
+      {
+        subject: "👟 鞋子",
+        simile: { bg: "sea", q: "大大小小的鞋，就像大大小小的船。", clue: "就像", leftIcon: "👟", leftLabel: "鞋", rightIcon: "⛵", rightLabel: "小船", anim: "anim-float" },
+        person: { bg: "warm", q: "大大小小的鞋依偎在一起，說着一天的見聞。", clue: "說着", icon: "👟", bubble: "今日好開心！", mood: "😄", anim: "anim-pulse" }
+      },
+      {
+        subject: "☁️ 白雲",
+        simile: { bg: "sky", q: "天上的白雲軟綿綿的，好像棉花糖。", clue: "好像", leftIcon: "☁️", leftLabel: "白雲", rightIcon: "🍭", rightLabel: "棉花糖", anim: "anim-float" },
+        person: { bg: "sky", q: "白雲在藍天上悠閒地散步，向大家招手。", clue: "散步", icon: "☁️", bubble: "行街好寫意～", mood: "😊", anim: "anim-float" }
+      },
+      {
+        subject: "☀️ 太陽",
+        simile: { bg: "warm", q: "夏天的太陽，像一個紅通通的大火球。", clue: "像", leftIcon: "☀️", leftLabel: "太陽", rightIcon: "🔥", rightLabel: "大火球", anim: "anim-pulse" },
+        person: { bg: "sky", q: "太陽公公伸了個懶腰，露出溫暖的笑臉。", clue: "笑臉", icon: "☀️", bubble: "早晨呀！", mood: "😄", anim: "anim-pulse" }
+      }
+    ];
+
+    function buildSceneSvg(item, revealClue) {
+      const bgMap = {
+        sky: ["#bae6fd", "#e0f2fe", "#fefce8"],
+        meadow: ["#bae6fd", "#dcfce7", "#bbf7d0"],
+        sea: ["#bae6fd", "#cffafe", "#a5f3fc"],
+        warm: ["#fef3c7", "#ffedd5", "#fef9c3"],
+        night: ["#1e1b4b", "#312e81", "#1e293b"]
+      };
+      const cols = bgMap[item.bg] || bgMap.sky;
+      const isNight = item.bg === "night";
+      const labelColor = isNight ? "#f8fafc" : "#1e293b";
+      const deco = isNight
+        ? "<circle cx='40' cy='26' r='2' fill='#fde047' class='anim-twinkle'/><circle cx='285' cy='30' r='2.5' fill='#fde047' class='anim-twinkle'/><circle cx='160' cy='20' r='1.8' fill='#ffffff' class='anim-twinkle'/>"
+        : "<circle cx='275' cy='28' r='14' fill='#fde047' opacity='0.55'/><ellipse cx='55' cy='26' rx='22' ry='9' fill='#ffffff' opacity='0.7'/>";
+
+      if (item.type === "simile" || item.leftIcon) {
+        const badgeFill = revealClue ? "#f59e0b" : "#ffffff";
+        const badgeText = revealClue ? "#ffffff" : "#92400e";
+        const bridgeLabel = revealClue ? item.clue : "？";
+        return (
+          "<svg viewBox='0 0 320 148' xmlns='http://www.w3.org/2000/svg' aria-hidden='true'>" +
+            "<defs><linearGradient id='g_" + (item.id || "c") + "' x1='0' y1='0' x2='0' y2='1'>" +
+              "<stop offset='0%' stop-color='" + cols[0] + "'/>" +
+              "<stop offset='65%' stop-color='" + cols[1] + "'/>" +
+              "<stop offset='100%' stop-color='" + cols[2] + "'/>" +
+            "</linearGradient></defs>" +
+            "<rect width='320' height='148' fill='url(#g_" + (item.id || "c") + ")'/>" +
+            deco +
+            "<g class='" + (item.anim || "anim-float") + "'>" +
+              "<circle cx='78' cy='72' r='36' fill='rgba(255,255,255,0.86)'/>" +
+              "<text x='78' y='84' text-anchor='middle' font-size='40'>" + item.leftIcon + "</text>" +
+            "</g>" +
+            "<text x='78' y='128' text-anchor='middle' font-size='13' font-weight='700' fill='" + labelColor + "'>" + item.leftLabel + "</text>" +
+            "<g class='" + (revealClue ? "anim-pulse" : "") + "'>" +
+              "<rect x='132' y='55' width='56' height='32' rx='16' fill='" + badgeFill + "' stroke='#f59e0b' stroke-width='2'/>" +
+              "<text x='160' y='76' text-anchor='middle' font-size='15' font-weight='700' fill='" + badgeText + "'>" + bridgeLabel + "</text>" +
+            "</g>" +
+            "<g class='" + (item.anim || "anim-float") + "'>" +
+              "<circle cx='242' cy='72' r='36' fill='rgba(255,255,255,0.86)'/>" +
+              "<text x='242' y='84' text-anchor='middle' font-size='40'>" + item.rightIcon + "</text>" +
+            "</g>" +
+            "<text x='242' y='128' text-anchor='middle' font-size='13' font-weight='700' fill='" + labelColor + "'>" + item.rightLabel + "</text>" +
+          "</svg>"
+        );
+      } else {
+        const bubbleBlock = revealClue
+          ? "<g class='anim-bubble'>" +
+              "<rect x='146' y='26' width='156' height='42' rx='14' fill='#ffffff' stroke='#7c3aed' stroke-width='2.2'/>" +
+              "<polygon points='156,68 144,78 168,68' fill='#ffffff' stroke='#7c3aed' stroke-width='2'/>" +
+              "<text x='224' y='52' text-anchor='middle' font-size='14' font-weight='700' fill='#5b21b6'>" + item.bubble + "</text>" +
+            "</g>" +
+            "<text x='122' y='48' text-anchor='middle' font-size='26' class='anim-pulse'>" + item.mood + "</text>"
+          : "<g class='anim-pulse'>" +
+              "<rect x='166' y='40' width='120' height='36' rx='14' fill='rgba(255,255,255,0.82)' stroke='#94a3b8' stroke-width='1.5' stroke-dasharray='4 3'/>" +
+              "<text x='226' y='63' text-anchor='middle' font-size='14' font-weight='700' fill='#64748b'>在做甚麼？</text>" +
+            "</g>";
+        return (
+          "<svg viewBox='0 0 320 148' xmlns='http://www.w3.org/2000/svg' aria-hidden='true'>" +
+            "<defs><linearGradient id='gp_" + (item.id || "p") + "' x1='0' y1='0' x2='0' y2='1'>" +
+              "<stop offset='0%' stop-color='" + cols[0] + "'/>" +
+              "<stop offset='65%' stop-color='" + cols[1] + "'/>" +
+              "<stop offset='100%' stop-color='" + cols[2] + "'/>" +
+            "</linearGradient></defs>" +
+            "<rect width='320' height='148' fill='url(#gp_" + (item.id || "p") + ")'/>" +
+            deco +
+            "<g class='" + (item.anim || "anim-float") + "'>" +
+              "<circle cx='92' cy='82' r='42' fill='rgba(255,255,255,0.88)'/>" +
+              "<text x='92' y='96' text-anchor='middle' font-size='46'>" + item.icon + "</text>" +
+            "</g>" +
+            bubbleBlock +
+          "</svg>"
+        );
+      }
+    }
+
+    function highlightClueHtml(text, clue, type, show) {
+      if (!show || !clue) return text;
+      const cls = type === "simile" ? "hl-simile" : "hl-person";
+      return text.replace(clue, "<span class='" + cls + "'>" + clue + "</span>");
+    }
+
     const QUESTIONS = [
       { id: 1, cat: "曾經/已經", q: "爺爺年輕時（　　）當過軍人。", opts: ["曾經", "已經"], ans: 0, exp: "從前有過經歷（現在已不是），用「曾經」。" },
       { id: 2, cat: "曾經/已經", q: "雨（　　）停了，我們可以到公園玩耍了。", opts: ["曾經", "已經"], ans: 1, exp: "動作已經完成，用「已經」。" },
@@ -1398,7 +1875,7 @@
       speakSequence(seq, 700);
     });
 
-    // Tab 2: 寫字冊生字（✓ 識寫 / ✗ 默錯）
+    // Tab 2: 寫字冊生字
     function getWrongWordsList() {
       const res = [];
       VOCAB_GROUPS.forEach(g => {
@@ -1699,9 +2176,7 @@
       speakSequence([l.title, ...l.points], 600);
     });
 
-    // Tab 6: Quiz
-    const QUIZ_CATS = ["全部", "曾經/已經", "比喻/擬人", "的/地/得", "X一X", "標點/結構", "課文/古詩"];
-
+    // ===== Tab 6: 比喻 vs 擬人 Interactive Lab =====
     function shuffle(arr) {
       const copy = arr.slice();
       for (let i = copy.length - 1; i > 0; i--) {
@@ -1710,6 +2185,199 @@
       }
       return copy;
     }
+
+    function startRhetoricGame(onlyWrong) {
+      stopSpeaking();
+      const pool = (onlyWrong && state.rhetWrongIds.length > 0)
+        ? RHETORIC_QUESTIONS.filter(x => state.rhetWrongIds.includes(x.id))
+        : RHETORIC_QUESTIONS;
+      state.rhetList = shuffle(pool);
+      state.rhetIndex = 0;
+      state.rhetScore = 0;
+      state.rhetStreak = 0;
+      state.rhetAnswered = false;
+      state.rhetClueShown = false;
+      if (!onlyWrong) state.rhetWrongIds = [];
+      renderRhetoricQuestion();
+    }
+
+    function renderRhetoricQuestion() {
+      const total = state.rhetList.length;
+      const counter = document.getElementById("rhetCounter");
+      const scoreEl = document.getElementById("rhetScore");
+      const streakEl = document.getElementById("rhetStreak");
+      const prog = document.getElementById("rhetProgress");
+      const body = document.getElementById("rhetBody");
+
+      streakEl.textContent = state.rhetStreak >= 2 ? ("🔥 連對 " + state.rhetStreak) : ("★ " + state.rhetScore);
+
+      if (state.rhetIndex >= total) {
+        counter.textContent = "完成";
+        scoreEl.textContent = state.rhetScore + " / " + total;
+        prog.style.width = "100%";
+        const pct = total > 0 ? Math.round((state.rhetScore / total) * 100) : 0;
+        body.innerHTML =
+          "<h3 style='margin-top:0;'>完成 " + total + " 題！答對 " + state.rhetScore + " 題（" + pct + "%）</h3>" +
+          "<div class='action-row'>" +
+            "<button class='btn-primary' id='rhetRetryAll' type='button'>再玩一次</button>" +
+            (state.rhetWrongIds.length > 0 ? "<button class='btn-secondary' id='rhetRetryWrong' type='button'>重練錯題（" + state.rhetWrongIds.length + "）</button>" : "") +
+          "</div>";
+        document.getElementById("rhetRetryAll").addEventListener("click", () => startRhetoricGame(false));
+        const rw = document.getElementById("rhetRetryWrong");
+        if (rw) rw.addEventListener("click", () => startRhetoricGame(true));
+        return;
+      }
+
+      const item = state.rhetList[state.rhetIndex];
+      counter.textContent = (state.rhetIndex + 1) + " / " + total;
+      scoreEl.textContent = "答對 " + state.rhetScore;
+      prog.style.width = Math.round((state.rhetIndex / total) * 100) + "%";
+
+      const showClue = state.rhetClueShown || state.rhetAnswered;
+
+      body.innerHTML =
+        "<div class='rhet-stage' id='rhetStage'>" +
+          buildSceneSvg(item, showClue) +
+          "<span class='stage-tap-hint'>🔊 點畫面聽句子</span>" +
+        "</div>" +
+        "<div class='q-head-row'>" +
+          "<button class='speak-btn' id='rhetClueBtn' type='button'>💡 搵線索</button>" +
+          "<button class='speak-icon-btn' id='rhetSpeakBtn' type='button' aria-label='朗讀'>🔊</button>" +
+        "</div>" +
+        "<p class='rhet-sentence' id='rhetSentence'>" + highlightClueHtml(item.q, item.clue, item.type, showClue) + "</p>" +
+        "<div class='rhet-choices'>" +
+          "<button class='rhet-choice-btn' id='pickSimile' type='button'>" +
+            "<span class='choice-emoji'>✨</span>" +
+            "<span class='choice-title'>比喻</span>" +
+            "<span class='choice-sub'>像 / 好像 / 彷彿</span>" +
+          "</button>" +
+          "<button class='rhet-choice-btn' id='pickPerson' type='button'>" +
+            "<span class='choice-emoji'>🗣️</span>" +
+            "<span class='choice-title'>擬人</span>" +
+            "<span class='choice-sub'>人的動作 / 表情</span>" +
+          "</button>" +
+        "</div>" +
+        "<div class='feedback' id='rhetFeedback'></div>" +
+        "<div class='action-row' id='rhetNextRow' style='display:none;'>" +
+          "<button class='btn-primary' id='rhetNextBtn' type='button'>" + (state.rhetIndex + 1 === total ? "睇成績" : "下一題 →") + "</button>" +
+        "</div>";
+
+      const stage = document.getElementById("rhetStage");
+      stage.addEventListener("click", () => {
+        stage.classList.remove("stage-boing");
+        void stage.offsetWidth;
+        stage.classList.add("stage-boing");
+        speakText(item.q);
+      });
+
+      document.getElementById("rhetSpeakBtn").addEventListener("click", () => speakText(item.q));
+
+      document.getElementById("rhetClueBtn").addEventListener("click", () => {
+        if (state.rhetClueShown) return;
+        state.rhetClueShown = true;
+        stage.innerHTML = buildSceneSvg(item, true) + "<span class='stage-tap-hint'>🔊 點畫面聽句子</span>";
+        document.getElementById("rhetSentence").innerHTML = highlightClueHtml(item.q, item.clue, item.type, true);
+      });
+
+      function handlePick(choice) {
+        if (state.rhetAnswered) return;
+        state.rhetAnswered = true;
+        const btnS = document.getElementById("pickSimile");
+        const btnP = document.getElementById("pickPerson");
+        btnS.disabled = true;
+        btnP.disabled = true;
+
+        stage.innerHTML = buildSceneSvg(item, true) + "<span class='stage-tap-hint'>🔊 點畫面聽句子</span>";
+        document.getElementById("rhetSentence").innerHTML = highlightClueHtml(item.q, item.clue, item.type, true);
+
+        const fb = document.getElementById("rhetFeedback");
+        const isCorrect = choice === item.type;
+        if (isCorrect) {
+          (choice === "simile" ? btnS : btnP).classList.add("correct");
+          state.rhetScore += 1;
+          state.rhetStreak += 1;
+          fb.className = "feedback show ok";
+          fb.innerHTML = "<span class='clue-pill " + item.type + "'>" + (item.type === "simile" ? "✨ 比喻詞：" : "🗣️ 擬人動作：") + item.clue + "</span><br>✓ 答啱啦！" + item.exp;
+        } else {
+          (choice === "simile" ? btnS : btnP).classList.add("wrong");
+          (item.type === "simile" ? btnS : btnP).classList.add("correct");
+          state.rhetStreak = 0;
+          if (!state.rhetWrongIds.includes(item.id)) state.rhetWrongIds.push(item.id);
+          fb.className = "feedback show no";
+          fb.innerHTML = "<span class='clue-pill " + item.type + "'>" + (item.type === "simile" ? "✨ 比喻詞：" : "🗣️ 擬人動作：") + item.clue + "</span><br>正確係「" + (item.type === "simile" ? "比喻" : "擬人") + "」。" + item.exp;
+        }
+        scoreEl.textContent = "答對 " + state.rhetScore;
+        streakEl.textContent = state.rhetStreak >= 2 ? ("🔥 連對 " + state.rhetStreak) : ("★ " + state.rhetScore);
+        document.getElementById("rhetNextRow").style.display = "flex";
+      }
+
+      document.getElementById("pickSimile").addEventListener("click", () => handlePick("simile"));
+      document.getElementById("pickPerson").addEventListener("click", () => handlePick("person"));
+      document.getElementById("rhetNextBtn").addEventListener("click", () => {
+        stopSpeaking();
+        state.rhetIndex += 1;
+        state.rhetAnswered = false;
+        state.rhetClueShown = false;
+        renderRhetoricQuestion();
+      });
+    }
+
+    function renderContrastView() {
+      const wrap = document.getElementById("rhetContrastView");
+      wrap.innerHTML = "";
+      CONTRAST_PAIRS.forEach((pair, idx) => {
+        let mode = "simile";
+        const card = document.createElement("div");
+        card.className = "contrast-card";
+
+        function paint() {
+          const cur = mode === "simile" ? pair.simile : pair.person;
+          const sceneObj = Object.assign({ id: "cmp_" + idx + "_" + mode, type: mode }, cur);
+          card.innerHTML =
+            "<div class='contrast-head'>" +
+              "<strong>" + pair.subject + "</strong>" +
+              "<div class='contrast-switch'>" +
+                "<button type='button' class='" + (mode === "simile" ? "act-s" : "") + "' data-m='simile'>比喻</button>" +
+                "<button type='button' class='" + (mode === "person" ? "act-p" : "") + "' data-m='person'>擬人</button>" +
+              "</div>" +
+            "</div>" +
+            "<div class='rhet-stage' style='margin-bottom:8px;'>" + buildSceneSvg(sceneObj, true) + "</div>" +
+            "<div style='display:flex;align-items:center;justify-content:space-between;gap:8px;'>" +
+              "<div style='font-weight:700;font-size:0.98rem;'>" + highlightClueHtml(cur.q, cur.clue, mode, true) + "</div>" +
+              "<button class='speak-icon-btn' type='button' aria-label='朗讀'>🔊</button>" +
+            "</div>";
+
+          card.querySelectorAll("[data-m]").forEach(b => {
+            b.addEventListener("click", () => {
+              mode = b.getAttribute("data-m");
+              paint();
+            });
+          });
+          card.querySelector(".speak-icon-btn").addEventListener("click", () => speakText(cur.q));
+          card.querySelector(".rhet-stage").addEventListener("click", () => speakText(cur.q));
+        }
+        paint();
+        wrap.appendChild(card);
+      });
+    }
+
+    document.getElementById("rhetModeGame").addEventListener("click", () => {
+      state.rhetMode = "game";
+      document.getElementById("rhetModeGame").classList.add("active");
+      document.getElementById("rhetModeContrast").classList.remove("active");
+      document.getElementById("rhetGameView").style.display = "block";
+      document.getElementById("rhetContrastView").style.display = "none";
+    });
+    document.getElementById("rhetModeContrast").addEventListener("click", () => {
+      state.rhetMode = "contrast";
+      document.getElementById("rhetModeContrast").classList.add("active");
+      document.getElementById("rhetModeGame").classList.remove("active");
+      document.getElementById("rhetGameView").style.display = "none";
+      document.getElementById("rhetContrastView").style.display = "block";
+    });
+
+    // Tab 7: Quiz
+    const QUIZ_CATS = ["全部", "曾經/已經", "比喻/擬人", "的/地/得", "X一X", "標點/結構", "課文/古詩"];
 
     function startQuiz(cat, onlyWrong) {
       stopSpeaking();
@@ -1832,7 +2500,7 @@
 
     window.safeBack = function () {
       if (typeof stopSpeaking === "function") stopSpeaking();
-      if (document.referrer && document.referrer.startsWith(window.location.origin) && window.history.length > 1) {
+      if (document.referrer && document.referrer.indexOf(window.location.origin) === 0 && window.history.length > 1) {
         window.history.back();
       } else {
         window.location.href = "../";
@@ -1846,6 +2514,8 @@
     renderPoem();
     renderLessonPills();
     renderLessonBody();
+    startRhetoricGame(false);
+    renderContrastView();
     startQuiz("全部", false);
   </script>
 </body>
