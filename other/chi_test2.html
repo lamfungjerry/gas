@@ -42,11 +42,11 @@
     header {
       background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
       color: #ffffff;
-      padding: calc(20px + env(safe-area-inset-top, 0px)) 16px 18px;
+      padding: calc(18px + env(safe-area-inset-top, 0px)) 16px 16px;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
     }
     .header-inner {
-      max-width: 940px;
+      max-width: 960px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -62,23 +62,139 @@
     }
     .subtitle {
       margin: 4px 0 0;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       opacity: 0.92;
+    }
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
     .star-badge {
       background: rgba(255, 255, 255, 0.16);
       border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: 999px;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
+      gap: 6px;
+    }
+    .voice-bar {
+      max-width: 960px;
+      margin: 12px auto 0;
+      padding: 10px 14px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+    .voice-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       gap: 8px;
     }
+    .voice-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .seg-btn {
+      border: 1.5px solid var(--border);
+      background: #faf8f4;
+      color: var(--ink);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .stop-btn {
+      border: 1.5px solid #dc2626;
+      background: #fef2f2;
+      color: #b91c1c;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: none;
+    }
+    .stop-btn.show { display: inline-flex; align-items: center; gap: 4px; }
+    .voice-status {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Speaker button */
+    .speak-btn {
+      appearance: none;
+      border: 1.5px solid #99f6e4;
+      background: var(--primary-light);
+      color: #0f766e;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .speak-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .speak-btn.speaking {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .speak-icon-btn {
+      appearance: none;
+      border: 1.5px solid #99f6e4;
+      background: var(--primary-light);
+      color: #0f766e;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .speak-icon-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
     nav.tabs {
-      max-width: 940px;
-      margin: 16px auto 0;
+      max-width: 960px;
+      margin: 12px auto 0;
       padding: 0 12px;
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -106,7 +222,7 @@
       box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
     }
     main {
-      max-width: 940px;
+      max-width: 960px;
       margin: 16px auto 48px;
       padding: 0 12px;
     }
@@ -124,6 +240,14 @@
       margin-bottom: 16px;
       box-shadow: var(--shadow);
     }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
     .card h2 {
       margin: 0 0 12px;
       font-size: 1.24rem;
@@ -132,6 +256,7 @@
       align-items: center;
       gap: 8px;
     }
+    .card-head h2 { margin-bottom: 0; }
     .card h3 {
       margin: 14px 0 8px;
       font-size: 1.08rem;
@@ -161,11 +286,20 @@
       border-color: var(--accent);
     }
     .point-list {
-      margin: 0 0 12px;
-      padding-left: 22px;
+      margin: 0 0 14px;
+      padding: 0;
+      list-style: none;
     }
     .point-list li {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
       margin-bottom: 8px;
+      background: #faf8f4;
+      border: 1px solid var(--border);
+      border-radius: 12px;
     }
     table.cmp-table {
       width: 100%;
@@ -186,7 +320,7 @@
     }
     .vocab-group {
       margin-bottom: 18px;
-      padding-bottom: 14px;
+      padding-bottom: 16px;
       border-bottom: 1px dashed var(--border);
     }
     .vocab-group:last-child {
@@ -194,45 +328,80 @@
       margin-bottom: 0;
       padding-bottom: 0;
     }
+    .vocab-group-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .vocab-group-head h3 { margin: 0; }
     .vocab-chips {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 8px;
     }
-    .vocab-chip {
+    .vocab-item {
+      display: inline-flex;
+      align-items: stretch;
       border: 2px solid var(--border);
       background: #fffdf9;
-      color: var(--ink);
-      padding: 10px 18px;
       border-radius: 12px;
-      font-size: 1.15rem;
+      overflow: hidden;
+      transition: all 0.15s ease;
+    }
+    .vocab-item.done {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+    }
+    .vocab-word-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      padding: 10px 12px 10px 14px;
+      font-size: 1.18rem;
       font-family: inherit;
       cursor: pointer;
-      transition: all 0.15s ease;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
-    .vocab-chip.done {
-      background: var(--ok-bg);
-      border-color: var(--ok);
+    .vocab-item.done .vocab-word-btn { color: #14532d; }
+    .vocab-word-btn:hover { background: rgba(15, 118, 110, 0.08); }
+    .vocab-check-btn {
+      appearance: none;
+      border: none;
+      border-left: 1.5px solid var(--border);
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--muted);
+      padding: 0 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .vocab-item.done .vocab-check-btn {
+      border-left-color: #86efac;
+      background: #bbf7d0;
       color: #14532d;
     }
-    .qa-toggle {
-      width: 100%;
-      text-align: left;
+    .qa-row {
       border: 1.5px solid var(--border);
       background: #faf8f4;
       border-radius: 12px;
       padding: 12px 15px;
       margin-bottom: 10px;
-      font-family: inherit;
-      font-size: 1rem;
-      color: var(--ink);
       cursor: pointer;
     }
-    .qa-toggle .ans {
+    .qa-row-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .qa-row .ans {
       display: none;
       margin-top: 8px;
       padding-top: 8px;
@@ -240,7 +409,12 @@
       color: var(--primary);
       font-weight: 600;
     }
-    .qa-toggle.open .ans { display: block; }
+    .qa-row.open .ans {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
 
     /* Flip cards for 筆記問答 */
     .flip-grid {
@@ -254,7 +428,7 @@
       border-radius: 14px;
       padding: 16px;
       cursor: pointer;
-      min-height: 160px;
+      min-height: 185px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -272,17 +446,24 @@
       margin-bottom: 6px;
     }
     .flip-card.flipped .flip-tag { color: var(--primary); }
+    .flip-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(0, 0, 0, 0.12);
+    }
     .flip-hint {
       font-size: 0.82rem;
       color: var(--muted);
-      margin-top: 10px;
-      text-align: right;
     }
 
     /* Knowledge cards */
     .rule-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 14px;
     }
     .rule-box {
@@ -299,10 +480,14 @@
     .example {
       background: #f8fafc;
       border-left: 4px solid var(--accent);
-      padding: 7px 11px;
-      border-radius: 6px;
-      margin: 6px 0;
+      padding: 8px 11px;
+      border-radius: 8px;
+      margin: 7px 0;
       font-size: 0.96rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     /* Poem vertical grid (no writing-mode) */
@@ -321,11 +506,11 @@
       border-spacing: 6px 4px;
     }
     table.poem-v td {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       text-align: center;
       vertical-align: middle;
-      font-size: 1.55rem;
+      font-size: 1.6rem;
       border-radius: 8px;
     }
     table.poem-v td.gap-col { width: 18px; }
@@ -340,6 +525,32 @@
       background: var(--ok-bg);
       border-color: var(--ok);
       color: var(--ink);
+    }
+    .poem-lines-audio {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .poem-line-btn {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: #faf8f4;
+      color: var(--ink);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+    .poem-line-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
     }
 
     /* Quiz */
@@ -367,6 +578,14 @@
       width: 0%;
       transition: width 0.25s ease;
     }
+    .q-head-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
     .q-cat {
       display: inline-block;
       background: var(--accent-light);
@@ -375,7 +594,6 @@
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 10px;
     }
     .q-text {
       font-size: 1.2rem;
@@ -435,29 +653,20 @@
       background: #ffffff;
       color: var(--primary);
       border: 2px solid var(--primary);
-      padding: 10px 18px;
+      padding: 9px 16px;
       border-radius: 12px;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
     }
     .small-muted { font-size: 0.9rem; color: var(--muted); }
-    .extra-badge {
-      display: inline-block;
-      background: #f3f4f6;
-      color: #4b5563;
-      border: 1px solid #d1d5db;
-      font-size: 0.82rem;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
 
     @media (max-width: 720px) {
       nav.tabs { grid-template-columns: repeat(3, 1fr); }
       header h1 { font-size: 1.25rem; }
       table.poem-v td { width: 34px; height: 34px; font-size: 1.35rem; }
+      .voice-bar { margin: 10px 12px 0; }
     }
     @media (max-width: 480px) {
       nav.tabs { grid-template-columns: repeat(2, 1fr); }
@@ -471,25 +680,47 @@
         <h1 onclick="window.safeBack()" style="cursor:pointer;" title="返回主頁">小二中文測驗二・互動溫習站</h1>
         <p class="subtitle">100% 貼緊測驗範圍：第五、七、八、九課｜寫字冊｜筆記問答（單元3–5）｜工作紙（二、三）｜古詩兩首</p>
       </div>
-      <div class="star-badge" id="starSummary">★ 寫字冊生字 0 / 35 ｜ 測驗最高分 0</div>
+      <div class="header-right">
+        <div class="star-badge" id="starSummary">★ 寫字冊生字 0 / 35 ｜ 測驗最高分 0</div>
+      </div>
     </div>
   </header>
 
+  <div style="padding: 0 12px;">
+    <div class="voice-bar" aria-label="語音發音設定">
+      <div class="voice-group">
+        <span class="voice-label">🔊 朗讀語音：</span>
+        <button class="seg-btn active" id="langYueBtn" type="button">粵語</button>
+        <button class="seg-btn" id="langPutongBtn" type="button">普通話</button>
+        <span class="voice-label" style="margin-left:6px;">語速：</span>
+        <button class="seg-btn active" id="rateNormalBtn" type="button">正常</button>
+        <button class="seg-btn" id="rateSlowBtn" type="button">慢讀</button>
+      </div>
+      <div class="voice-group">
+        <span class="voice-status" id="voiceStatus">點擊 🔊 即可聽發音</span>
+        <button class="stop-btn" id="stopSpeakBtn" type="button">■ 停止</button>
+      </div>
+    </div>
+  </div>
+
   <nav class="tabs" aria-label="溫習分頁">
-    <button class="tab-btn active" data-tab="qa">1. 筆記問答</button>
-    <button class="tab-btn" data-tab="vocab">2. 寫字冊生字</button>
-    <button class="tab-btn" data-tab="poems">3. 古詩與課文</button>
-    <button class="tab-btn" data-tab="grammar">4. 語文與句式</button>
-    <button class="tab-btn" data-tab="quiz">5. 互動小測驗</button>
-    <button class="tab-btn" data-tab="appendix">6. 附錄參考</button>
+    <button class="tab-btn active" data-tab="qa" type="button">1. 筆記問答</button>
+    <button class="tab-btn" data-tab="vocab" type="button">2. 寫字冊生字</button>
+    <button class="tab-btn" data-tab="poems" type="button">3. 古詩兩首</button>
+    <button class="tab-btn" data-tab="lessons" type="button">4. 課文內容</button>
+    <button class="tab-btn" data-tab="grammar" type="button">5. 語文與句式</button>
+    <button class="tab-btn" data-tab="quiz" type="button">6. 互動小測驗</button>
   </nav>
 
   <main>
     <!-- TAB 1: 筆記問答 -->
     <section id="tab-qa" class="panel active">
       <div class="card">
-        <h2>一、筆記問答（單元三至五）— 點擊翻牌背誦</h2>
-        <p class="small-muted">點一下卡片可以切換「題目」同「標準答案」，100% 貼緊學校筆記原句。</p>
+        <div class="card-head">
+          <h2>一、筆記問答（單元三至五）— 點擊翻牌背誦</h2>
+          <button class="speak-btn" id="speakAllNotesBtn" type="button">🔊 順次朗讀全部問答</button>
+        </div>
+        <p class="small-muted">點一下卡片可以切換「題目」同「標準答案」，點 🔊 可以聽發音跟讀。</p>
         <div class="flip-grid" id="noteFlipGrid"></div>
       </div>
     </section>
@@ -497,86 +728,134 @@
     <!-- TAB 2: 寫字冊生字（精準 35 個） -->
     <section id="tab-vocab" class="panel">
       <div class="card">
-        <h2>二、寫字冊生字詞（共 35 個）</h2>
-        <p class="small-muted">只收錄寫字冊第五、七、八、九課正本詞語。點擊詞語可以標記「已識寫 ✓」，進度會自動儲存。</p>
-        <div class="action-row" style="margin-top:0; margin-bottom:14px;">
-          <button class="btn-secondary" id="resetVocabBtn">重設全部打卡</button>
+        <div class="card-head">
+          <h2>二、寫字冊生字詞（共 35 個）</h2>
+          <button class="btn-secondary" id="resetVocabBtn" type="button">重設全部打卡</button>
         </div>
+        <p class="small-muted">點詞語（🔊）即可聽發音；點右邊「○」標記「已識寫 ✓」，進度會自動儲存。</p>
         <div id="vocabAllWrap"></div>
       </div>
     </section>
 
-    <!-- TAB 3: 古詩兩首 + 四課課文內容 -->
+    <!-- TAB 3: 古詩兩首（獨立分頁，不含詩譯） -->
     <section id="tab-poems" class="panel">
       <div class="card">
-        <h2>三、古詩兩首 — 直排背誦</h2>
-        <div class="pill-row">
-          <button class="pill-btn active" id="poemBtn0">《小兒垂釣》</button>
-          <button class="pill-btn" id="poemBtn1">《江雪》</button>
+        <div class="card-head">
+          <h2>三、古詩兩首 — 直排背誦</h2>
+          <button class="speak-btn" id="speakPoemBtn" type="button">🔊 朗讀全詩</button>
         </div>
         <div class="pill-row">
-          <button class="btn-secondary" id="modeFull">全文顯示</button>
-          <button class="btn-secondary" id="modeBlank">遮蓋關鍵字（考背誦）</button>
+          <button class="pill-btn active" id="poemBtn0" type="button">《小兒垂釣》</button>
+          <button class="pill-btn" id="poemBtn1" type="button">《江雪》</button>
+        </div>
+        <div class="pill-row">
+          <button class="btn-secondary" id="modeFull" type="button">全文顯示</button>
+          <button class="btn-secondary" id="modeBlank" type="button">遮蓋關鍵字（考背誦）</button>
         </div>
         <p class="small-muted" id="poemModeTip">直排閱讀順序：由右至左、由上至下。</p>
         <div class="poem-stage" id="poemStage"></div>
+        <h3>逐句跟讀</h3>
+        <div class="poem-lines-audio" id="poemLinesAudio"></div>
       </div>
+    </section>
 
+    <!-- TAB 4: 課文內容（獨立分頁） -->
+    <section id="tab-lessons" class="panel">
       <div class="card">
-        <h2>四、課文內容重點（第五、七、八、九課）</h2>
+        <div class="card-head">
+          <h2>四、課文內容重點（第五、七、八、九課）</h2>
+          <button class="speak-btn" id="speakLessonBtn" type="button">🔊 朗讀本課重點</button>
+        </div>
         <div class="pill-row" id="lessonPills"></div>
         <div id="lessonBody"></div>
       </div>
     </section>
 
-    <!-- TAB 4: 語文知識與句式 -->
+    <!-- TAB 5: 語文知識與句式 -->
     <section id="tab-grammar" class="panel">
       <div class="card">
         <h2>五、語文基礎知識與句式（課後練習、作業、工作紙二、三）</h2>
+        <p class="small-muted">點擊每個例句旁邊的 🔊，可以聽朗讀學造句。</p>
         <div class="rule-grid">
           <div class="rule-box">
             <h4>1. 時間副詞：曾經 ／ 已經</h4>
             <p><strong>曾經</strong>：從前有過某種行為或情況（現在未必如此）。</p>
-            <div class="example">爺爺年輕時<strong>曾經</strong>當過軍人。</div>
+            <div class="example">
+              <span>爺爺年輕時<strong>曾經</strong>當過軍人。</span>
+              <button class="speak-icon-btn" type="button" data-speak="爺爺年輕時曾經當過軍人。" aria-label="朗讀例句">🔊</button>
+            </div>
             <p><strong>已經</strong>：動作或狀況在某時間之前完成或達到某種程度。</p>
-            <div class="example">雨<strong>已經</strong>停了，我們可以到公園玩耍了。</div>
+            <div class="example">
+              <span>雨<strong>已經</strong>停了，我們可以到公園玩耍了。</span>
+              <button class="speak-icon-btn" type="button" data-speak="雨已經停了，我們可以到公園玩耍了。" aria-label="朗讀例句">🔊</button>
+            </div>
           </div>
 
           <div class="rule-box">
             <h4>2. 動詞重疊：X 一 X</h4>
             <p>在重疊的動詞中間加上「一」字，表示動作進行的時間很短，也包含嘗試的意思。</p>
-            <div class="example">想一想、試一試、嚐一嚐、聽一聽、摁一摁</div>
+            <div class="example">
+              <span>想一想、試一試、嚐一嚐、聽一聽、摁一摁</span>
+              <button class="speak-icon-btn" type="button" data-speak="想一想，試一試，嚐一嚐，聽一聽，摁一摁。" aria-label="朗讀詞語">🔊</button>
+            </div>
             <p class="small-muted">留意：「愛」不能用「愛一愛」；「寫了一首詩」不用「寫一寫」。</p>
           </div>
 
           <div class="rule-box">
             <h4>3. 修辭：比喻 vs 擬人</h4>
             <p><strong>比喻</strong>：把某事物比作另一種相似的事物（常用：像、好像、彷彿）。</p>
-            <div class="example">天上的白雲軟綿綿的，<strong>好像</strong>棉花糖。</div>
+            <div class="example">
+              <span>天上的白雲軟綿綿的，<strong>好像</strong>棉花糖。</span>
+              <button class="speak-icon-btn" type="button" data-speak="天上的白雲軟綿綿的，好像棉花糖。" aria-label="朗讀例句">🔊</button>
+            </div>
             <p><strong>擬人</strong>：把事物當作人來寫，加入人的動作、表情或感情。</p>
-            <div class="example">風弟弟輕輕地<strong>撫摸</strong>我的臉。</div>
+            <div class="example">
+              <span>風弟弟輕輕地<strong>撫摸</strong>我的臉。</span>
+              <button class="speak-icon-btn" type="button" data-speak="風弟弟輕輕地撫摸我的臉。" aria-label="朗讀例句">🔊</button>
+            </div>
           </div>
 
           <div class="rule-box">
             <h4>4. 結構助詞：的、地、得</h4>
-            <p><strong>的</strong> ＋ 名詞：碧綠<strong>的</strong>大眼睛</p>
-            <p><strong>地</strong> ＋ 動詞：一眨不眨<strong>地</strong>看着主人</p>
-            <p>動詞／形容詞 ＋ <strong>得</strong> ＋ 程度或結果：刮<strong>得</strong>乾乾淨淨的 ／ 痛<strong>得</strong>哭了</p>
+            <div class="example">
+              <span><strong>的</strong> ＋ 名詞：小花貓有碧綠<strong>的</strong>大眼睛。</span>
+              <button class="speak-icon-btn" type="button" data-speak="小花貓有碧綠的大眼睛。" aria-label="朗讀例句">🔊</button>
+            </div>
+            <div class="example">
+              <span><strong>地</strong> ＋ 動詞：小花貓一眨不眨<strong>地</strong>看着主人。</span>
+              <button class="speak-icon-btn" type="button" data-speak="小花貓一眨不眨地看着主人。" aria-label="朗讀例句">🔊</button>
+            </div>
+            <div class="example">
+              <span>動詞／形容詞 ＋ <strong>得</strong>：刮<strong>得</strong>乾乾淨淨的。／ 痛<strong>得</strong>哭了。</span>
+              <button class="speak-icon-btn" type="button" data-speak="刮得乾乾淨淨的。痛得哭了。" aria-label="朗讀例句">🔊</button>
+            </div>
           </div>
 
           <div class="rule-box">
             <h4>5. 頓號（、）與部件「刀」</h4>
             <p><strong>頓號（、）</strong>：用在兩個或以上的同類詞語之間，停頓比逗號短。</p>
-            <div class="example">爸爸<strong>、</strong>哥哥回家也都把鞋脫下。</div>
+            <div class="example">
+              <span>爸爸<strong>、</strong>哥哥回家也都把鞋脫下。</span>
+              <button class="speak-icon-btn" type="button" data-speak="爸爸、哥哥回家也都把鞋脫下。" aria-label="朗讀例句">🔊</button>
+            </div>
             <p><strong>包含「刀」部件</strong>：劃（划）、切、別、前、剪</p>
             <p class="small-muted">陷阱字：加、男是「力」，不是「刀」。</p>
           </div>
 
           <div class="rule-box">
-            <h4>6. 三大重點句式</h4>
-            <div class="example"><strong>除了……還……</strong>：班長除了努力學習，還常常幫助同學。</div>
-            <div class="example"><strong>要是……就……</strong>：要是每個人都愛護環境，家園就會越來越美麗。</div>
-            <div class="example"><strong>……被……</strong>：明亮的太陽被烏雲遮住了。</div>
+            <h4>6. 三大重點句式（造句練習）</h4>
+            <div class="example">
+              <span><strong>除了……還……</strong>：班長除了努力學習，還常常幫助同學。</span>
+              <button class="speak-icon-btn" type="button" data-speak="班長除了努力學習，還常常幫助同學。" aria-label="朗讀造句">🔊</button>
+            </div>
+            <div class="example">
+              <span><strong>要是……就……</strong>：要是每個人都愛護環境，家園就會越來越美麗。</span>
+              <button class="speak-icon-btn" type="button" data-speak="要是每個人都愛護環境，家園就會越來越美麗。" aria-label="朗讀造句">🔊</button>
+            </div>
+            <div class="example">
+              <span><strong>……被……</strong>：明亮的太陽被烏雲遮住了。</span>
+              <button class="speak-icon-btn" type="button" data-speak="明亮的太陽被烏雲遮住了。" aria-label="朗讀造句">🔊</button>
+            </div>
           </div>
         </div>
       </div>
@@ -603,7 +882,7 @@
       </div>
     </section>
 
-    <!-- TAB 5: 互動小測驗 -->
+    <!-- TAB 6: 互動小測驗 -->
     <section id="tab-quiz" class="panel">
       <div class="card">
         <h2>互動小測驗（30 題精選範圍練習）</h2>
@@ -616,36 +895,25 @@
         <div id="quizBody"></div>
       </div>
     </section>
-
-    <!-- TAB 6: 附錄（額外參考，放最後） -->
-    <section id="tab-appendix" class="panel">
-      <div class="card">
-        <span class="extra-badge">額外參考・非測驗範圍必考</span>
-        <h2>附錄：古詩體裁與詩譯</h2>
-        <p class="small-muted">範圍未有列明要求詩譯，以下內容放於最後供家長講解或小朋友理解詩意之用。</p>
-        <h3>《小兒垂釣》唐　胡令能（七言絕句）</h3>
-        <div class="example">一個頭髮蓬亂的小孩兒正在學着釣魚，他側身坐在河邊長滿青苔的草叢中。聽到有過路的人問路，他就擺手示意，生怕驚跑了魚才不向路人回話。</div>
-        <h3>《江雪》唐　柳宗元（五言絕句）</h3>
-        <div class="example">山峰被厚厚的雪籠罩住，一隻飛鳥也看不到。遠近的小路都被厚厚的雪覆蓋，一個腳印也找不到。一隻小船停泊在江中；船上正坐着一位頭戴斗笠、身上披着蓑衣的漁翁，在那冰天雪地的江邊垂釣。</div>
-      </div>
-    </section>
   </main>
 
   <script>
-    const STORAGE_KEY = "p2_chi_test2_progress_v2";
+    const STORAGE_KEY = "p2_chi_test2_progress_v3";
 
     function loadProgress() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("p2_chi_test2_progress_v2");
         if (raw) {
           const parsed = JSON.parse(raw);
           return {
             vocab: Array.isArray(parsed.vocab) ? parsed.vocab : [],
-            bestScore: typeof parsed.bestScore === "number" ? parsed.bestScore : 0
+            bestScore: typeof parsed.bestScore === "number" ? parsed.bestScore : 0,
+            voiceLang: parsed.voiceLang === "zh-TW" ? "zh-TW" : "zh-HK",
+            voiceRate: parsed.voiceRate === "slow" ? "slow" : "normal"
           };
         }
       } catch (e) {}
-      return { vocab: [], bestScore: 0 };
+      return { vocab: [], bestScore: 0, voiceLang: "zh-HK", voiceRate: "normal" };
     }
 
     function saveProgress(data) {
@@ -667,6 +935,173 @@
       wrongIds: []
     };
 
+    // ===== Speech Synthesis (粵語 / 普通話) =====
+    const ttsSupported = typeof window !== "undefined" && "speechSynthesis" in window;
+    let cachedVoices = [];
+    let speakQueueTimer = null;
+
+    function refreshVoices() {
+      if (!ttsSupported) return;
+      cachedVoices = window.speechSynthesis.getVoices() || [];
+    }
+    if (ttsSupported) {
+      refreshVoices();
+      if (typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
+        window.speechSynthesis.onvoiceschanged = refreshVoices;
+      }
+    }
+
+    function pickVoice(targetLang) {
+      if (!cachedVoices.length) refreshVoices();
+      if (targetLang === "zh-HK") {
+        return (
+          cachedVoices.find(v => /zh[-_]HK/i.test(v.lang)) ||
+          cachedVoices.find(v => /yue/i.test(v.lang)) ||
+          cachedVoices.find(v => /cantonese|sin-?ji|香港|粵/i.test(v.name)) ||
+          cachedVoices.find(v => /zh/i.test(v.lang)) ||
+          null
+        );
+      } else {
+        return (
+          cachedVoices.find(v => /zh[-_]TW/i.test(v.lang)) ||
+          cachedVoices.find(v => /zh[-_]CN/i.test(v.lang)) ||
+          cachedVoices.find(v => /zh/i.test(v.lang) && !/HK|yue/i.test(v.lang)) ||
+          cachedVoices.find(v => /zh/i.test(v.lang)) ||
+          null
+        );
+      }
+    }
+
+    function setVoiceUi(isSpeaking, label) {
+      const statusEl = document.getElementById("voiceStatus");
+      const stopBtn = document.getElementById("stopSpeakBtn");
+      if (!ttsSupported) {
+        statusEl.textContent = "此瀏覽器未支援語音朗讀";
+        stopBtn.classList.remove("show");
+        return;
+      }
+      if (isSpeaking) {
+        statusEl.textContent = label || "正在朗讀中…";
+        stopBtn.classList.add("show");
+      } else {
+        statusEl.textContent = "點擊 🔊 即可聽發音";
+        stopBtn.classList.remove("show");
+      }
+    }
+
+    function stopSpeaking() {
+      if (speakQueueTimer) {
+        clearTimeout(speakQueueTimer);
+        speakQueueTimer = null;
+      }
+      if (ttsSupported) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      setVoiceUi(false);
+    }
+
+    function speakText(text, label) {
+      if (!ttsSupported || !text) {
+        setVoiceUi(false);
+        return;
+      }
+      stopSpeaking();
+      const cleaned = String(text).replace(/（\s*）/g, "，空位，").trim();
+      const utter = new SpeechSynthesisUtterance(cleaned);
+      const lang = state.progress.voiceLang || "zh-HK";
+      utter.lang = lang;
+      const v = pickVoice(lang);
+      if (v) utter.voice = v;
+      utter.rate = state.progress.voiceRate === "slow" ? 0.68 : 0.92;
+      utter.pitch = 1.0;
+      utter.onstart = () => setVoiceUi(true, label || "正在朗讀…");
+      utter.onend = () => setVoiceUi(false);
+      utter.onerror = () => setVoiceUi(false);
+      try {
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        setVoiceUi(false);
+      }
+    }
+
+    function speakSequence(items, gapMs) {
+      if (!ttsSupported || !items.length) return;
+      stopSpeaking();
+      let idx = 0;
+      const pause = typeof gapMs === "number" ? gapMs : 650;
+
+      function next() {
+        if (idx >= items.length) {
+          setVoiceUi(false);
+          return;
+        }
+        const current = items[idx];
+        const utter = new SpeechSynthesisUtterance(current.text);
+        const lang = state.progress.voiceLang || "zh-HK";
+        utter.lang = lang;
+        const v = pickVoice(lang);
+        if (v) utter.voice = v;
+        utter.rate = state.progress.voiceRate === "slow" ? 0.68 : 0.92;
+        utter.onstart = () => setVoiceUi(true, current.label || ("朗讀中 " + (idx + 1) + "/" + items.length));
+        utter.onend = () => {
+          idx += 1;
+          if (idx < items.length) {
+            speakQueueTimer = setTimeout(next, pause);
+          } else {
+            setVoiceUi(false);
+          }
+        };
+        utter.onerror = () => setVoiceUi(false);
+        try {
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          setVoiceUi(false);
+        }
+      }
+      next();
+    }
+
+    function syncVoiceButtons() {
+      document.getElementById("langYueBtn").classList.toggle("active", state.progress.voiceLang === "zh-HK");
+      document.getElementById("langPutongBtn").classList.toggle("active", state.progress.voiceLang === "zh-TW");
+      document.getElementById("rateNormalBtn").classList.toggle("active", state.progress.voiceRate === "normal");
+      document.getElementById("rateSlowBtn").classList.toggle("active", state.progress.voiceRate === "slow");
+      if (!ttsSupported) setVoiceUi(false);
+    }
+
+    document.getElementById("langYueBtn").addEventListener("click", () => {
+      state.progress.voiceLang = "zh-HK";
+      saveProgress(state.progress);
+      syncVoiceButtons();
+      speakText("粵語發音", "切換至粵語");
+    });
+    document.getElementById("langPutongBtn").addEventListener("click", () => {
+      state.progress.voiceLang = "zh-TW";
+      saveProgress(state.progress);
+      syncVoiceButtons();
+      speakText("普通話發音", "切換至普通話");
+    });
+    document.getElementById("rateNormalBtn").addEventListener("click", () => {
+      state.progress.voiceRate = "normal";
+      saveProgress(state.progress);
+      syncVoiceButtons();
+    });
+    document.getElementById("rateSlowBtn").addEventListener("click", () => {
+      state.progress.voiceRate = "slow";
+      saveProgress(state.progress);
+      syncVoiceButtons();
+    });
+    document.getElementById("stopSpeakBtn").addEventListener("click", stopSpeaking);
+
+    // Delegate static data-speak buttons (Grammar examples)
+    document.querySelectorAll("[data-speak]").forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.stopPropagation();
+        speakText(btn.getAttribute("data-speak"), "朗讀例句");
+      });
+    });
+
+    // ===== Data =====
     const VOCAB_GROUPS = [
       { id: "L5", title: "第五課《我的名字叫貓熊》（7 個）", words: ["熊貓", "曾經", "寫", "已經", "樣子", "親戚", "環紋"] },
       { id: "L7", title: "第七課《很大很大的爸爸》（9 個）", words: ["爬山", "躺", "身體", "艘", "輪船", "穩", "駕駛", "光顧", "翻跟頭"] },
@@ -778,6 +1213,12 @@
           ["路", "人", "借", "問", "遙", "招", "手", "，"],
           ["怕", "得", "魚", "驚", "不", "應", "人", "。"]
         ],
+        lineTexts: [
+          "蓬頭稚子學垂綸，",
+          "側坐莓苔草映身。",
+          "路人借問遙招手，",
+          "怕得魚驚不應人。"
+        ],
         blanks: ["0-2", "0-6", "1-2", "1-5", "2-4", "2-5", "3-3", "3-5"]
       },
       {
@@ -789,6 +1230,12 @@
           ["萬", "徑", "人", "蹤", "滅", "。"],
           ["孤", "舟", "蓑", "笠", "翁", "，"],
           ["獨", "釣", "寒", "江", "雪", "。"]
+        ],
+        lineTexts: [
+          "千山鳥飛絕，",
+          "萬徑人蹤滅。",
+          "孤舟蓑笠翁，",
+          "獨釣寒江雪。"
         ],
         blanks: ["0-4", "1-1", "1-3", "2-2", "2-3", "3-2"]
       }
@@ -840,6 +1287,7 @@
     // Tabs
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
+        stopSpeaking();
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
         btn.classList.add("active");
@@ -848,7 +1296,7 @@
       });
     });
 
-    // Tab 1: 筆記問答翻牌
+    // Tab 1: 筆記問答翻牌 + 發音
     function renderNoteFlips() {
       const grid = document.getElementById("noteFlipGrid");
       grid.innerHTML = "";
@@ -861,7 +1309,16 @@
           card.innerHTML =
             "<div><div class='flip-tag'>" + item.unit + "</div>" +
             "<div>" + (flipped ? item.a : item.q) + "</div></div>" +
-            "<div class='flip-hint'>" + (flipped ? "點擊返轉睇題目 ↺" : "點擊翻牌睇答案 ↻") + "</div>";
+            "<div class='flip-footer'>" +
+              "<button class='speak-btn' type='button'>🔊 " + (flipped ? "朗讀答案" : "朗讀題目") + "</button>" +
+              "<span class='flip-hint'>" + (flipped ? "返轉睇題目 ↺" : "翻牌睇答案 ↻") + "</span>" +
+            "</div>";
+          const sbtn = card.querySelector(".speak-btn");
+          sbtn.addEventListener("click", e => {
+            e.stopPropagation();
+            const textToRead = flipped ? item.a.replace(/^答：/, "") : item.q.replace(/^問：/, "");
+            speakText(textToRead, item.unit);
+          });
         }
         paint();
         card.addEventListener("click", () => {
@@ -872,26 +1329,66 @@
       });
     }
 
-    // Tab 2: 寫字冊生字（精準 35 個）
+    document.getElementById("speakAllNotesBtn").addEventListener("click", () => {
+      const seq = [];
+      NOTES_QA.forEach(item => {
+        seq.push({ text: item.unit + "。" + item.q, label: "朗讀：" + item.unit });
+        seq.push({ text: item.a, label: "朗讀答案：" + item.unit });
+      });
+      speakSequence(seq, 700);
+    });
+
+    // Tab 2: 寫字冊生字（精準 35 個 + 單字發音 + 順次朗讀默書）
     function renderAllVocab() {
       const wrap = document.getElementById("vocabAllWrap");
       wrap.innerHTML = "";
       VOCAB_GROUPS.forEach(g => {
         const block = document.createElement("div");
         block.className = "vocab-group";
+
+        const head = document.createElement("div");
+        head.className = "vocab-group-head";
         const h3 = document.createElement("h3");
         h3.textContent = g.title;
-        block.appendChild(h3);
+        head.appendChild(h3);
+
+        const playAll = document.createElement("button");
+        playAll.className = "speak-btn";
+        playAll.type = "button";
+        playAll.textContent = "🔊 順次讀本課生字";
+        playAll.addEventListener("click", () => {
+          const seq = g.words.map((w, i) => ({
+            text: w,
+            label: "生字 " + (i + 1) + "/" + g.words.length + "：" + w
+          }));
+          speakSequence(seq, 1100);
+        });
+        head.appendChild(playAll);
+        block.appendChild(head);
 
         const chips = document.createElement("div");
         chips.className = "vocab-chips";
         g.words.forEach(w => {
           const key = g.id + ":" + w;
           const done = state.progress.vocab.includes(key);
-          const chip = document.createElement("button");
-          chip.className = "vocab-chip" + (done ? " done" : "");
-          chip.textContent = (done ? "✓ " : "○ ") + w;
-          chip.addEventListener("click", () => {
+
+          const item = document.createElement("div");
+          item.className = "vocab-item" + (done ? " done" : "");
+
+          const wordBtn = document.createElement("button");
+          wordBtn.className = "vocab-word-btn";
+          wordBtn.type = "button";
+          wordBtn.innerHTML = "<span>🔊</span><span>" + w + "</span>";
+          wordBtn.addEventListener("click", () => {
+            speakText(w, "朗讀生字：" + w);
+          });
+
+          const chkBtn = document.createElement("button");
+          chkBtn.className = "vocab-check-btn";
+          chkBtn.type = "button";
+          chkBtn.setAttribute("aria-label", "標記已識寫");
+          chkBtn.textContent = done ? "✓" : "○";
+          chkBtn.addEventListener("click", () => {
             const i = state.progress.vocab.indexOf(key);
             if (i >= 0) state.progress.vocab.splice(i, 1);
             else state.progress.vocab.push(key);
@@ -899,7 +1396,10 @@
             updateStarBanner();
             renderAllVocab();
           });
-          chips.appendChild(chip);
+
+          item.appendChild(wordBtn);
+          item.appendChild(chkBtn);
+          chips.appendChild(item);
         });
         block.appendChild(chips);
         wrap.appendChild(block);
@@ -913,7 +1413,7 @@
       renderAllVocab();
     });
 
-    // Tab 3: 古詩 + 課文內容
+    // Tab 3: 古詩兩首（獨立分頁 + 全詩及逐句朗讀）
     function renderPoem() {
       const p = POEMS[state.activePoem];
       document.getElementById("poemBtn0").classList.toggle("active", state.activePoem === 0);
@@ -951,21 +1451,48 @@
       const stage = document.getElementById("poemStage");
       stage.innerHTML = "";
       stage.appendChild(tbl);
+
+      // Line-by-line audio buttons
+      const linesWrap = document.getElementById("poemLinesAudio");
+      linesWrap.innerHTML = "";
+      p.lineTexts.forEach((line, idx) => {
+        const b = document.createElement("button");
+        b.className = "poem-line-btn";
+        b.type = "button";
+        b.textContent = state.poemBlankMode
+          ? ("🔊 第 " + (idx + 1) + " 句（提示朗讀）")
+          : ("🔊 " + line);
+        b.addEventListener("click", () => {
+          speakText(line, "《" + p.title + "》第 " + (idx + 1) + " 句");
+        });
+        linesWrap.appendChild(b);
+      });
     }
 
-    document.getElementById("poemBtn0").addEventListener("click", () => { state.activePoem = 0; renderPoem(); });
-    document.getElementById("poemBtn1").addEventListener("click", () => { state.activePoem = 1; renderPoem(); });
+    document.getElementById("poemBtn0").addEventListener("click", () => { stopSpeaking(); state.activePoem = 0; renderPoem(); });
+    document.getElementById("poemBtn1").addEventListener("click", () => { stopSpeaking(); state.activePoem = 1; renderPoem(); });
     document.getElementById("modeFull").addEventListener("click", () => { state.poemBlankMode = false; renderPoem(); });
     document.getElementById("modeBlank").addEventListener("click", () => { state.poemBlankMode = true; renderPoem(); });
+    document.getElementById("speakPoemBtn").addEventListener("click", () => {
+      const p = POEMS[state.activePoem];
+      const seq = [
+        { text: p.title + "，" + p.meta.replace(/\s+/g, "，"), label: "朗讀：《" + p.title + "》" },
+        ...p.lineTexts.map((line, i) => ({ text: line, label: "《" + p.title + "》第 " + (i + 1) + " 句" }))
+      ];
+      speakSequence(seq, 550);
+    });
 
+    // Tab 4: 課文內容（獨立分頁 + 朗讀重點與問答）
     function renderLessonPills() {
       const row = document.getElementById("lessonPills");
       row.innerHTML = "";
       LESSONS.forEach((l, idx) => {
         const b = document.createElement("button");
         b.className = "pill-btn" + (idx === state.activeLesson ? " active" : "");
+        b.type = "button";
         b.textContent = l.title.replace(/《.*》/, "");
         b.addEventListener("click", () => {
+          stopSpeaking();
           state.activeLesson = idx;
           renderLessonPills();
           renderLessonBody();
@@ -977,33 +1504,103 @@
     function renderLessonBody() {
       const l = LESSONS[state.activeLesson];
       const box = document.getElementById("lessonBody");
-      let html = "<h3>" + l.title + "</h3>";
-      html += "<p class='small-muted'>" + l.unit + "</p>";
-      html += "<ul class='point-list'>" + l.points.map(p => "<li>" + p + "</li>").join("") + "</ul>";
+      box.innerHTML = "";
+
+      const h3 = document.createElement("h3");
+      h3.textContent = l.title;
+      box.appendChild(h3);
+
+      const unitP = document.createElement("p");
+      unitP.className = "small-muted";
+      unitP.textContent = l.unit;
+      box.appendChild(unitP);
+
+      const ul = document.createElement("ul");
+      ul.className = "point-list";
+      l.points.forEach(pt => {
+        const li = document.createElement("li");
+        const span = document.createElement("span");
+        span.textContent = pt;
+        const sb = document.createElement("button");
+        sb.className = "speak-icon-btn";
+        sb.type = "button";
+        sb.setAttribute("aria-label", "朗讀重點");
+        sb.textContent = "🔊";
+        sb.addEventListener("click", () => speakText(pt, l.title));
+        li.appendChild(span);
+        li.appendChild(sb);
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
 
       if (l.table) {
-        html += "<table class='cmp-table'><thead><tr>" +
-          l.table.headers.map(h => "<th>" + h + "</th>").join("") +
-          "</tr></thead><tbody>" +
-          l.table.rows.map(r => "<tr>" + r.map(c => "<td>" + c + "</td>").join("") + "</tr>").join("") +
-          "</tbody></table>";
+        const tbl = document.createElement("table");
+        tbl.className = "cmp-table";
+        tbl.innerHTML =
+          "<thead><tr>" + l.table.headers.map(h => "<th>" + h + "</th>").join("") + "</tr></thead>" +
+          "<tbody>" + l.table.rows.map(r => "<tr>" + r.map(c => "<td>" + c + "</td>").join("") + "</tr>").join("") + "</tbody>";
+        box.appendChild(tbl);
       }
 
-      html += "<h3>課文討論問答（點擊睇答案）</h3>";
-      html += "<div id='lessonQaWrap'></div>";
-      box.innerHTML = html;
+      const qaH = document.createElement("h3");
+      qaH.textContent = "課文討論問答（點擊睇答案，點 🔊 聽朗讀）";
+      box.appendChild(qaH);
 
-      const qw = document.getElementById("lessonQaWrap");
+      const qw = document.createElement("div");
       l.qas.forEach(item => {
-        const btn = document.createElement("button");
-        btn.className = "qa-toggle";
-        btn.innerHTML = "<div>" + item.q + "</div><div class='ans'>答：" + item.a + "</div>";
-        btn.addEventListener("click", () => btn.classList.toggle("open"));
-        qw.appendChild(btn);
+        const row = document.createElement("div");
+        row.className = "qa-row";
+
+        const top = document.createElement("div");
+        top.className = "qa-row-top";
+        const qText = document.createElement("div");
+        qText.textContent = item.q;
+        const qSpeak = document.createElement("button");
+        qSpeak.className = "speak-icon-btn";
+        qSpeak.type = "button";
+        qSpeak.setAttribute("aria-label", "朗讀問題");
+        qSpeak.textContent = "🔊";
+        qSpeak.addEventListener("click", e => {
+          e.stopPropagation();
+          speakText(item.q.replace(/^\d+\.\s*/, ""), "朗讀課文問題");
+        });
+        top.appendChild(qText);
+        top.appendChild(qSpeak);
+
+        const ans = document.createElement("div");
+        ans.className = "ans";
+        const aText = document.createElement("span");
+        aText.textContent = "答：" + item.a;
+        const aSpeak = document.createElement("button");
+        aSpeak.className = "speak-icon-btn";
+        aSpeak.type = "button";
+        aSpeak.setAttribute("aria-label", "朗讀答案");
+        aSpeak.textContent = "🔊";
+        aSpeak.addEventListener("click", e => {
+          e.stopPropagation();
+          speakText(item.a, "朗讀課文答案");
+        });
+        ans.appendChild(aText);
+        ans.appendChild(aSpeak);
+
+        row.appendChild(top);
+        row.appendChild(ans);
+        row.addEventListener("click", () => row.classList.toggle("open"));
+        qw.appendChild(row);
       });
+      box.appendChild(qw);
     }
 
-    // Tab 5: Quiz
+    document.getElementById("speakLessonBtn").addEventListener("click", () => {
+      const l = LESSONS[state.activeLesson];
+      const seq = [
+        { text: l.title, label: "朗讀：" + l.title },
+        ...l.points.map((pt, i) => ({ text: pt, label: l.title + " 重點 " + (i + 1) }))
+      ];
+      speakSequence(seq, 600);
+    });
+
+    // Tab 6: Quiz (+ 題目朗讀)
     const QUIZ_CATS = ["全部", "曾經與已經", "比喻與擬人", "的・地・得", "X一X與詞語", "標點與字形結構", "課文・筆記・古詩"];
 
     function shuffle(arr) {
@@ -1016,6 +1613,7 @@
     }
 
     function startQuiz(cat, onlyWrong) {
+      stopSpeaking();
       state.quizCat = cat;
       let pool = QUESTIONS;
       if (onlyWrong && state.wrongIds.length > 0) {
@@ -1038,6 +1636,7 @@
       QUIZ_CATS.forEach(cat => {
         const b = document.createElement("button");
         b.className = "pill-btn" + (cat === state.quizCat ? " active" : "");
+        b.type = "button";
         b.textContent = cat;
         b.addEventListener("click", () => startQuiz(cat, false));
         row.appendChild(b);
@@ -1068,8 +1667,8 @@
           "<h3 style='margin-top:0;'>" + msg + "</h3>" +
           "<p>今次答對 <strong>" + state.quizScore + "</strong> / " + total + " 題（正確率 " + pct + "%）。</p>" +
           "<div class='action-row'>" +
-          "<button class='btn-primary' id='retryAllBtn'>重新再做一次</button>" +
-          (state.wrongIds.length > 0 ? "<button class='btn-secondary' id='retryWrongBtn'>只練錯題（" + state.wrongIds.length + " 題）</button>" : "") +
+          "<button class='btn-primary' id='retryAllBtn' type='button'>重新再做一次</button>" +
+          (state.wrongIds.length > 0 ? "<button class='btn-secondary' id='retryWrongBtn' type='button'>只練錯題（" + state.wrongIds.length + " 題）</button>" : "") +
           "</div>";
         document.getElementById("retryAllBtn").addEventListener("click", () => startQuiz(state.quizCat, false));
         const rw = document.getElementById("retryWrongBtn");
@@ -1083,13 +1682,20 @@
       prog.style.width = Math.round((state.quizIndex / total) * 100) + "%";
 
       body.innerHTML =
-        "<div class='q-cat'>" + q.cat + "</div>" +
+        "<div class='q-head-row'>" +
+          "<span class='q-cat'>" + q.cat + "</span>" +
+          "<button class='speak-btn' id='speakQuizBtn' type='button'>🔊 朗讀題目</button>" +
+        "</div>" +
         "<p class='q-text'>" + q.q + "</p>" +
         "<div class='opt-list' id='optList'></div>" +
         "<div class='feedback' id='quizFeedback'></div>" +
         "<div class='action-row' id='nextRow' style='display:none;'>" +
-        "<button class='btn-primary' id='nextQBtn'>" + (state.quizIndex + 1 === total ? "睇成績" : "下一題 →") + "</button>" +
+        "<button class='btn-primary' id='nextQBtn' type='button'>" + (state.quizIndex + 1 === total ? "睇成績" : "下一題 →") + "</button>" +
         "</div>";
+
+      document.getElementById("speakQuizBtn").addEventListener("click", () => {
+        speakText(q.q, "朗讀第 " + (state.quizIndex + 1) + " 題");
+      });
 
       const optList = document.getElementById("optList");
       const fb = document.getElementById("quizFeedback");
@@ -1099,6 +1705,7 @@
       q.opts.forEach((opt, idx) => {
         const btn = document.createElement("button");
         btn.className = "opt-btn";
+        btn.type = "button";
         btn.textContent = String.fromCharCode(65 + idx) + ". " + opt;
         btn.addEventListener("click", () => {
           if (state.quizAnswered) return;
@@ -1124,12 +1731,14 @@
       });
 
       document.getElementById("nextQBtn").addEventListener("click", () => {
+        stopSpeaking();
         state.quizIndex += 1;
         renderQuizQuestion();
       });
     }
 
     window.safeBack = function () {
+      if (typeof stopSpeaking === "function") stopSpeaking();
       if (document.referrer && document.referrer.startsWith(window.location.origin) && window.history.length > 1) {
         window.history.back();
       } else {
@@ -1138,6 +1747,7 @@
     };
 
     // Init
+    syncVoiceButtons();
     updateStarBanner();
     renderNoteFlips();
     renderAllVocab();
